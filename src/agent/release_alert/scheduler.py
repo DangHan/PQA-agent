@@ -109,9 +109,26 @@ def _run_reminder_job(alert_log_id: int) -> None:
 def schedule_reminder(
     alert_log_id: int,
     reminder_days: int,
+    release_date: Optional[str] = None,
 ) -> None:
-    """Schedule a reminder job to run after reminder_days."""
-    run_at = datetime.now() + timedelta(days=reminder_days)
+    """Schedule a reminder job to run after reminder_days.
+
+    If ``release_date`` (ISO format) is provided, the reminder time will be
+    calculated as ``release_date - reminder_days`` (clamped to now if that
+    date is already past). Otherwise it uses ``now + reminder_days`` as before.
+    """
+    now = datetime.now()
+    run_at = now + timedelta(days=reminder_days)
+    if release_date:
+        try:
+            rd = datetime.fromisoformat(release_date)
+            candidate = rd - timedelta(days=reminder_days)
+            # do not schedule in the past; fall back to now
+            if candidate > now:
+                run_at = candidate
+        except Exception:
+            # if parsing fails, just use default
+            pass
     sched = get_scheduler()
     job_id = f"release_alert_reminder_{alert_log_id}"
     sched.add_job(
@@ -121,4 +138,10 @@ def schedule_reminder(
         id=job_id,
         replace_existing=True,
     )
-    logger.info("Scheduled reminder for alert_log_id=%s in %s days (run_at=%s)", alert_log_id, reminder_days, run_at)
+    logger.info(
+        "Scheduled reminder for alert_log_id=%s in %s days (run_at=%s, release_date=%s)",
+        alert_log_id,
+        reminder_days,
+        run_at,
+        release_date,
+    )

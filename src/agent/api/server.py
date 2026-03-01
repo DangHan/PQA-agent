@@ -325,6 +325,8 @@ class SendAlertRequest(BaseModel):
     language: str = Field(default="vi", description="vi | en")
     schedule_reminder: bool = Field(default=False, description="Schedule reminder email")
     reminder_days: int = Field(default=1, description="Days until reminder (1, 3, or 7)")
+    # new field: optionally schedule relative to a release date instead of now
+    release_date: Optional[str] = Field(default=None, description="Release date (YYYY-MM-DD) used for computing reminder time")
     sent_by: str = Field(description="User who triggered the alert")
     full_report: Optional[dict] = Field(default=None, description="Full project evaluation (releases, project_summary) for single-email summary")
 
@@ -414,7 +416,8 @@ def send_release_alert(req: SendAlertRequest):
             alert_id = log.id
 
         if req.schedule_reminder:
-            schedule_reminder(alert_id, req.reminder_days)
+            # pass release_date through; schedule_reminder will interpret it
+            schedule_reminder(alert_id, req.reminder_days, req.release_date)
 
         return {
             "status": "ok",

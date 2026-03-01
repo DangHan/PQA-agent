@@ -241,7 +241,7 @@
       governanceCc: "CC (tùy chọn)",
       governanceLanguage: "Ngôn ngữ",
       governanceScheduleReminder: "Lên lịch nhắc nhở",
-      governanceReminderDays: "Sau bao nhiêu ngày",
+      governanceReminderDays: "Trước thời hạn phát hành",
       governanceSendAlert: "Gửi cảnh báo",
       governanceCancel: "Hủy",
       governanceSuccess: "Đã gửi cảnh báo thành công.",
@@ -540,6 +540,7 @@
         language: panel.querySelector('.gov-lang').value,
         schedule_reminder: scheduleCb.checked,
         reminder_days: parseInt(panel.querySelector('.gov-reminder-days').value, 10),
+        release_date: releaseInfo.length ? releaseInfo[0].release_date : null,
         sent_by: 'chat-ui'
       };
       fetch(getApiBase() + '/api/release/send-alert', {
