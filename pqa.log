@@ -877,3 +877,210 @@ MỐ
 2026-03-01 22:24:39,131 INFO agent.release_alert.database: Database engine created: sqlite:///./release_alert.db
 2026-03-01 22:24:39,131 INFO agent.release_alert.database: Database engine created: sqlite:///./release_alert.db
 2026-03-01 22:27:22,301 INFO apscheduler.scheduler: Scheduler has been shut down
+2026-03-01 22:53:25,542 INFO apscheduler.scheduler: Scheduler started
+2026-03-01 22:53:25,542 INFO agent.release_alert.scheduler: APScheduler started for release alert reminders
+2026-03-01 22:53:34,521 INFO agent.release_alert.database: Database engine created: sqlite:///./release_alert.db
+2026-03-01 22:53:34,521 INFO agent.release_alert.database: Database engine created: sqlite:///./release_alert.db
+2026-03-01 22:54:30,738 INFO agent.llm.parsers: [PARSER] LLM config: api_key=EMPTY, model=gemini-4-gemini-3-flash-preview, base_url=https://llm-gateway.rikkei.org
+2026-03-01 22:54:30,738 INFO agent.llm.parsers: [PARSER] Using FALLBACK (no LLM_API_KEY)
+2026-03-01 22:54:30,740 INFO agent.llm.parsers: [PARSER] Fallback result: project_name=DEMOPROJECT, releases=1
+2026-03-01 22:54:30,774 INFO agent.graph.workflow: [WORKFLOW] parse_input_llm: input_text=Tên dự án: DEMOPROJECT
+Thời gian thực hiện: 01/01/2026 – 12/06/2026
+Scope: DD, Coding, UT, IT, ST
+MỐ
+2026-03-01 22:54:30,775 INFO agent.llm.parsers: [PARSER] LLM config: api_key=EMPTY, model=gemini-4-gemini-3-flash-preview, base_url=https://llm-gateway.rikkei.org
+2026-03-01 22:54:30,776 INFO agent.llm.parsers: [PARSER] Using FALLBACK (no LLM_API_KEY)
+2026-03-01 22:54:30,776 INFO agent.llm.parsers: [PARSER] Fallback result: project_name=DEMOPROJECT, releases=1
+2026-03-01 22:54:30,777 INFO agent.graph.workflow: [WORKFLOW] Parsed spec: project_name=DEMOPROJECT, releases=1
+2026-03-01 22:54:30,778 INFO agent.graph.workflow: [WORKFLOW] validate_project_spec: need_more_info=False, missing=[]
+2026-03-01 22:54:30,778 INFO agent.graph.workflow: [WORKFLOW] Spec complete -> traverse_sharepoint
+2026-03-01 22:54:30,778 INFO agent.graph.workflow: [WORKFLOW] check_if_spec_complete -> continue_processing (has project_spec)
+2026-03-01 22:54:30,779 INFO agent.graph.workflow: [WORKFLOW] traverse_sharepoint (mock): releases=1
+2026-03-01 22:54:30,780 INFO agent.graph.workflow: [WORKFLOW] traverse_sharepoint (mock): returned 1 release file lists
+2026-03-01 22:54:30,783 INFO agent.graph.workflow: [WORKFLOW] run_validations: has_spec=True has_files=True has_classified=True
+2026-03-01 22:54:30,805 INFO agent.graph.workflow: [WORKFLOW] aggregate_result: ran validate_project fallback, releases=1
+2026-03-01 22:54:30,806 INFO agent.graph.workflow: Aggregate result: overall=FAIL, releases=1, pass=0 warn=0 fail=1
+2026-03-01 22:54:30,815 INFO agent.api.server: Report saved to C:\Users\USER\Documents\AI-agent-master\reports\PQA_Report_20260301_225430.json
+2026-03-01 22:54:30,837 INFO agent.governance.audit_log: Validation log saved: run_id=7f363a53-4f8e-428e-b794-583001e08b5f project=DEMOPROJECT release=Release 1 – DD status=FAIL
+2026-03-01 22:55:56,268 INFO agent.release_alert.service: Release alert email sent to ['danghanbk2@gmail.com']
+2026-03-01 22:55:56,305 INFO apscheduler.scheduler: Added job "_run_reminder_job" to job store "default"
+2026-03-01 22:55:56,306 INFO agent.release_alert.scheduler: Scheduled reminder for alert_log_id=8 in 3 days (run_at=2026-03-04 22:55:56.304925, release_date=None)
+2026-03-01 23:17:35,272 INFO apscheduler.scheduler: Scheduler has been shut down
+2026-03-01 23:47:01,638 INFO apscheduler.scheduler: Scheduler started
+2026-03-01 23:47:01,638 INFO agent.release_alert.scheduler: APScheduler started for release alert reminders
+2026-03-01 23:47:09,434 INFO agent.release_alert.database: Database engine created: sqlite:///./release_alert.db
+2026-03-01 23:47:09,434 INFO agent.release_alert.database: Database engine created: sqlite:///./release_alert.db
+2026-03-01 23:47:29,919 INFO agent.llm.parsers: [PARSER] LLM config: api_key=EMPTY, model=gemini-4-gemini-3-flash-preview, base_url=https://llm-gateway.rikkei.org
+2026-03-01 23:47:29,919 INFO agent.llm.parsers: [PARSER] Using FALLBACK (no LLM_API_KEY)
+2026-03-01 23:47:29,919 INFO agent.llm.parsers: [PARSER] Fallback result: project_name=DEMOPROJECT, releases=1
+2026-03-01 23:47:29,993 INFO agent.graph.workflow: [WORKFLOW] parse_input_llm: input_text=Tên dự án: DEMOPROJECT
+Thời gian thực hiện: 01/01/2026 – 12/06/2026
+Scope: DD, Coding, UT, IT, ST
+MỐ
+2026-03-01 23:47:29,994 INFO agent.llm.parsers: [PARSER] LLM config: api_key=EMPTY, model=gemini-4-gemini-3-flash-preview, base_url=https://llm-gateway.rikkei.org
+2026-03-01 23:47:29,995 INFO agent.llm.parsers: [PARSER] Using FALLBACK (no LLM_API_KEY)
+2026-03-01 23:47:29,995 INFO agent.llm.parsers: [PARSER] Fallback result: project_name=DEMOPROJECT, releases=1
+2026-03-01 23:47:29,995 INFO agent.graph.workflow: [WORKFLOW] Parsed spec: project_name=DEMOPROJECT, releases=1
+2026-03-01 23:47:29,995 INFO agent.graph.workflow: [WORKFLOW] validate_project_spec: need_more_info=False, missing=[]
+2026-03-01 23:47:29,996 INFO agent.graph.workflow: [WORKFLOW] Spec complete -> traverse_sharepoint
+2026-03-01 23:47:29,996 INFO agent.graph.workflow: [WORKFLOW] check_if_spec_complete -> continue_processing (has project_spec)
+2026-03-01 23:47:29,997 INFO agent.graph.workflow: [WORKFLOW] traverse_sharepoint (mock): releases=1
+2026-03-01 23:47:30,000 INFO agent.graph.workflow: [WORKFLOW] traverse_sharepoint (mock): returned 1 release file lists
+2026-03-01 23:47:30,002 INFO agent.graph.workflow: [WORKFLOW] run_validations: has_spec=True has_files=True has_classified=True
+2026-03-01 23:47:30,023 INFO agent.graph.workflow: [WORKFLOW] aggregate_result: ran validate_project fallback, releases=1
+2026-03-01 23:47:30,024 INFO agent.graph.workflow: Aggregate result: overall=FAIL, releases=1, pass=0 warn=0 fail=1
+2026-03-01 23:47:30,030 INFO agent.api.server: Report saved to C:\Users\USER\Documents\AI-agent-master\reports\PQA_Report_20260301_234730.json
+2026-03-01 23:47:30,051 INFO agent.governance.audit_log: Validation log saved: run_id=2c45c159-5e9a-4531-90ac-a0fa41cbc547 project=DEMOPROJECT release=Release 1 – DD status=FAIL
+2026-03-01 23:48:14,768 INFO agent.llm.parsers: [PARSER] LLM config: api_key=EMPTY, model=gemini-4-gemini-3-flash-preview, base_url=https://llm-gateway.rikkei.org
+2026-03-01 23:48:14,768 INFO agent.llm.parsers: [PARSER] Using FALLBACK (no LLM_API_KEY)
+2026-03-01 23:48:14,768 INFO agent.llm.parsers: [PARSER] Fallback result: project_name=Unknown, releases=0
+2026-03-01 23:49:45,007 INFO apscheduler.scheduler: Scheduler has been shut down
+2026-03-01 23:49:49,025 INFO apscheduler.scheduler: Scheduler started
+2026-03-01 23:49:49,025 INFO agent.release_alert.scheduler: APScheduler started for release alert reminders
+2026-03-01 23:49:53,205 INFO apscheduler.scheduler: Scheduler has been shut down
+2026-03-01 23:54:07,778 INFO apscheduler.scheduler: Scheduler started
+2026-03-01 23:54:07,778 INFO agent.release_alert.scheduler: APScheduler started for release alert reminders
+2026-03-01 23:54:33,875 INFO agent.release_alert.database: Database engine created: sqlite:///./release_alert.db
+2026-03-01 23:54:33,875 INFO agent.release_alert.database: Database engine created: sqlite:///./release_alert.db
+2026-03-01 23:54:52,369 INFO agent.llm.parsers: [PARSER] LLM config: api_key=SET, model=gemini-4-gemini-3-flash-preview, base_url=https://llm-gateway.rikkei.org
+2026-03-01 23:54:52,369 INFO agent.llm.parsers: [PARSER] Using ChatOpenAI: model=gemini-4-gemini-3-flash-preview, base_url=https://llm-gateway.rikkei.org/v1
+2026-03-01 23:55:26,724 INFO httpx: HTTP Request: POST https://llm-gateway.rikkei.org/v1/chat/completions "HTTP/1.1 403 Forbidden"
+2026-03-01 23:55:26,724 WARNING agent.llm.parsers: [PARSER] LLM FAILED (using fallback): Your request was blocked.
+Traceback (most recent call last):
+  File "C:\Users\USER\Documents\AI-agent-master\src\agent\llm\parsers.py", line 130, in parse_input_to_spec
+    response = chain.invoke({"input_text": input_text})
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\Documents\AI-agent-master\.venv\Lib\site-packages\langchain_core\runnables\base.py", line 3157, in invoke
+    input_ = context.run(step.invoke, input_, config)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\Documents\AI-agent-master\.venv\Lib\site-packages\langchain_core\language_models\chat_models.py", line 402, in invoke
+    self.generate_prompt(
+  File "C:\Users\USER\Documents\AI-agent-master\.venv\Lib\site-packages\langchain_core\language_models\chat_models.py", line 1123, in generate_prompt
+    return self.generate(prompt_messages, stop=stop, callbacks=callbacks, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\Documents\AI-agent-master\.venv\Lib\site-packages\langchain_core\language_models\chat_models.py", line 933, in generate
+    self._generate_with_cache(
+  File "C:\Users\USER\Documents\AI-agent-master\.venv\Lib\site-packages\langchain_core\language_models\chat_models.py", line 1235, in _generate_with_cache
+    result = self._generate(
+             ^^^^^^^^^^^^^^^
+  File "C:\Users\USER\Documents\AI-agent-master\.venv\Lib\site-packages\langchain_openai\chat_models\base.py", line 1473, in _generate
+    _handle_openai_api_error(e)
+  File "C:\Users\USER\Documents\AI-agent-master\.venv\Lib\site-packages\langchain_openai\chat_models\base.py", line 1468, in _generate
+    raw_response = self.client.with_raw_response.create(**payload)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\Documents\AI-agent-master\.venv\Lib\site-packages\openai\_legacy_response.py", line 364, in wrapped
+    return cast(LegacyAPIResponse[R], func(*args, **kwargs))
+                                      ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\Documents\AI-agent-master\.venv\Lib\site-packages\openai\_utils\_utils.py", line 286, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\Documents\AI-agent-master\.venv\Lib\site-packages\openai\resources\chat\completions\completions.py", line 1192, in create
+    return self._post(
+           ^^^^^^^^^^^
+  File "C:\Users\USER\Documents\AI-agent-master\.venv\Lib\site-packages\openai\_base_client.py", line 1297, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\Documents\AI-agent-master\.venv\Lib\site-packages\openai\_base_client.py", line 1070, in request
+    raise self._make_status_error_from_response(err.response) from None
+openai.PermissionDeniedError: Your request was blocked.
+2026-03-01 23:55:26,834 INFO agent.llm.parsers: [PARSER] Fallback result: project_name=DEMOPROJECT, releases=1
+2026-03-01 23:55:26,841 INFO agent.graph.workflow: [WORKFLOW] parse_input_llm: input_text=Tên dự án: DEMOPROJECT
+Thời gian thực hiện: 01/01/2026 – 12/06/2026
+Scope: DD, Coding, UT, IT, ST
+MỐ
+2026-03-01 23:55:26,841 INFO agent.llm.parsers: [PARSER] LLM config: api_key=SET, model=gemini-4-gemini-3-flash-preview, base_url=https://llm-gateway.rikkei.org
+2026-03-01 23:55:26,856 INFO agent.llm.parsers: [PARSER] Using ChatOpenAI: model=gemini-4-gemini-3-flash-preview, base_url=https://llm-gateway.rikkei.org/v1
+2026-03-01 23:55:26,893 INFO httpx: HTTP Request: POST https://llm-gateway.rikkei.org/v1/chat/completions "HTTP/1.1 403 Forbidden"
+2026-03-01 23:55:26,895 WARNING agent.llm.parsers: [PARSER] LLM FAILED (using fallback): Your request was blocked.
+Traceback (most recent call last):
+  File "C:\Users\USER\Documents\AI-agent-master\src\agent\llm\parsers.py", line 130, in parse_input_to_spec
+    response = chain.invoke({"input_text": input_text})
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\Documents\AI-agent-master\.venv\Lib\site-packages\langchain_core\runnables\base.py", line 3157, in invoke
+    input_ = context.run(step.invoke, input_, config)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\Documents\AI-agent-master\.venv\Lib\site-packages\langchain_core\language_models\chat_models.py", line 402, in invoke
+    self.generate_prompt(
+  File "C:\Users\USER\Documents\AI-agent-master\.venv\Lib\site-packages\langchain_core\language_models\chat_models.py", line 1123, in generate_prompt
+    return self.generate(prompt_messages, stop=stop, callbacks=callbacks, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\Documents\AI-agent-master\.venv\Lib\site-packages\langchain_core\language_models\chat_models.py", line 933, in generate
+    self._generate_with_cache(
+  File "C:\Users\USER\Documents\AI-agent-master\.venv\Lib\site-packages\langchain_core\language_models\chat_models.py", line 1235, in _generate_with_cache
+    result = self._generate(
+             ^^^^^^^^^^^^^^^
+  File "C:\Users\USER\Documents\AI-agent-master\.venv\Lib\site-packages\langchain_openai\chat_models\base.py", line 1473, in _generate
+    _handle_openai_api_error(e)
+  File "C:\Users\USER\Documents\AI-agent-master\.venv\Lib\site-packages\langchain_openai\chat_models\base.py", line 1468, in _generate
+    raw_response = self.client.with_raw_response.create(**payload)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\Documents\AI-agent-master\.venv\Lib\site-packages\openai\_legacy_response.py", line 364, in wrapped
+    return cast(LegacyAPIResponse[R], func(*args, **kwargs))
+                                      ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\Documents\AI-agent-master\.venv\Lib\site-packages\openai\_utils\_utils.py", line 286, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\Documents\AI-agent-master\.venv\Lib\site-packages\openai\resources\chat\completions\completions.py", line 1192, in create
+    return self._post(
+           ^^^^^^^^^^^
+  File "C:\Users\USER\Documents\AI-agent-master\.venv\Lib\site-packages\openai\_base_client.py", line 1297, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\Documents\AI-agent-master\.venv\Lib\site-packages\openai\_base_client.py", line 1070, in request
+    raise self._make_status_error_from_response(err.response) from None
+openai.PermissionDeniedError: Your request was blocked.
+2026-03-01 23:55:26,897 INFO agent.llm.parsers: [PARSER] Fallback result: project_name=DEMOPROJECT, releases=1
+2026-03-01 23:55:26,897 INFO agent.graph.workflow: [WORKFLOW] Parsed spec: project_name=DEMOPROJECT, releases=1
+2026-03-01 23:55:26,898 INFO agent.graph.workflow: [WORKFLOW] validate_project_spec: need_more_info=False, missing=[]
+2026-03-01 23:55:26,898 INFO agent.graph.workflow: [WORKFLOW] Spec complete -> traverse_sharepoint
+2026-03-01 23:55:26,898 INFO agent.graph.workflow: [WORKFLOW] check_if_spec_complete -> continue_processing (has project_spec)
+2026-03-01 23:55:26,900 INFO agent.graph.workflow: [WORKFLOW] traverse_sharepoint (mock): releases=1
+2026-03-01 23:55:26,900 INFO agent.graph.workflow: [WORKFLOW] traverse_sharepoint (mock): returned 1 release file lists
+2026-03-01 23:55:26,901 INFO agent.graph.workflow: [WORKFLOW] run_validations: has_spec=True has_files=True has_classified=True
+2026-03-01 23:55:26,908 INFO agent.graph.workflow: [WORKFLOW] aggregate_result: ran validate_project fallback, releases=1
+2026-03-01 23:55:26,909 INFO agent.graph.workflow: Aggregate result: overall=FAIL, releases=1, pass=0 warn=0 fail=1
+2026-03-01 23:55:26,910 INFO agent.api.server: Report saved to C:\Users\USER\Documents\AI-agent-master\reports\PQA_Report_20260301_235526.json
+2026-03-01 23:55:26,917 INFO agent.governance.audit_log: Validation log saved: run_id=ccae2d1b-cce5-48ad-bf1a-2f410eac3ea0 project=DEMOPROJECT release=Release 1 – DD status=FAIL
+2026-03-01 23:56:01,184 INFO agent.llm.parsers: [PARSER] LLM config: api_key=SET, model=gemini-4-gemini-3-flash-preview, base_url=https://llm-gateway.rikkei.org
+2026-03-01 23:56:01,184 INFO agent.llm.parsers: [PARSER] Using ChatOpenAI: model=gemini-4-gemini-3-flash-preview, base_url=https://llm-gateway.rikkei.org/v1
+2026-03-01 23:56:01,342 INFO httpx: HTTP Request: POST https://llm-gateway.rikkei.org/v1/chat/completions "HTTP/1.1 403 Forbidden"
+2026-03-01 23:56:01,342 WARNING agent.llm.parsers: [PARSER] LLM FAILED (using fallback): Your request was blocked.
+Traceback (most recent call last):
+  File "C:\Users\USER\Documents\AI-agent-master\src\agent\llm\parsers.py", line 130, in parse_input_to_spec
+    response = chain.invoke({"input_text": input_text})
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\Documents\AI-agent-master\.venv\Lib\site-packages\langchain_core\runnables\base.py", line 3157, in invoke
+    input_ = context.run(step.invoke, input_, config)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\Documents\AI-agent-master\.venv\Lib\site-packages\langchain_core\language_models\chat_models.py", line 402, in invoke
+    self.generate_prompt(
+  File "C:\Users\USER\Documents\AI-agent-master\.venv\Lib\site-packages\langchain_core\language_models\chat_models.py", line 1123, in generate_prompt
+    return self.generate(prompt_messages, stop=stop, callbacks=callbacks, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\Documents\AI-agent-master\.venv\Lib\site-packages\langchain_core\language_models\chat_models.py", line 933, in generate
+    self._generate_with_cache(
+  File "C:\Users\USER\Documents\AI-agent-master\.venv\Lib\site-packages\langchain_core\language_models\chat_models.py", line 1235, in _generate_with_cache
+    result = self._generate(
+             ^^^^^^^^^^^^^^^
+  File "C:\Users\USER\Documents\AI-agent-master\.venv\Lib\site-packages\langchain_openai\chat_models\base.py", line 1473, in _generate
+    _handle_openai_api_error(e)
+  File "C:\Users\USER\Documents\AI-agent-master\.venv\Lib\site-packages\langchain_openai\chat_models\base.py", line 1468, in _generate
+    raw_response = self.client.with_raw_response.create(**payload)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\Documents\AI-agent-master\.venv\Lib\site-packages\openai\_legacy_response.py", line 364, in wrapped
+    return cast(LegacyAPIResponse[R], func(*args, **kwargs))
+                                      ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\Documents\AI-agent-master\.venv\Lib\site-packages\openai\_utils\_utils.py", line 286, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\Documents\AI-agent-master\.venv\Lib\site-packages\openai\resources\chat\completions\completions.py", line 1192, in create
+    return self._post(
+           ^^^^^^^^^^^
+  File "C:\Users\USER\Documents\AI-agent-master\.venv\Lib\site-packages\openai\_base_client.py", line 1297, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\Documents\AI-agent-master\.venv\Lib\site-packages\openai\_base_client.py", line 1070, in request
+    raise self._make_status_error_from_response(err.response) from None
+openai.PermissionDeniedError: Your request was blocked.
+2026-03-01 23:56:01,342 INFO agent.llm.parsers: [PARSER] Fallback result: project_name=Unknown, releases=0
+2026-03-02 00:01:59,105 INFO apscheduler.scheduler: Scheduler has been shut down

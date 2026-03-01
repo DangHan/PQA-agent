@@ -1,0 +1,82 @@
+{
+  "overall_status": "FAIL",
+  "project_name": "DEMOPROJECT",
+  "evaluation_date": "01/03/2026 23:55",
+  "releases": [
+    {
+      "release_name": "Release 1 – DD",
+      "release_date": "2026-03-02",
+      "total_checks": 2,
+      "failed_checks": 1,
+      "health_score": 66,
+      "status": "FAIL",
+      "failed_items": [
+        {
+          "category": "Release Note",
+          "severity": "Critical",
+          "description": "Thiếu tài liệu bắt buộc"
+        }
+      ],
+      "violations": [
+        {
+          "category": "Release Note",
+          "code": "MISSING_FILE",
+          "message": "Release Note file missing",
+          "file_paths": [],
+          "details": null
+        }
+      ]
+    }
+  ],
+  "project_summary": {
+    "total_releases": 1,
+    "pass_count": 0,
+    "warning_count": 0,
+    "fail_count": 1
+  },
+  "scope": "DD, Coding, UT, IT, ST",
+  "violations": [
+    {
+      "category": "Release Note",
+      "code": "MISSING_FILE",
+      "message": "Release Note file missing",
+      "file_paths": [],
+      "details": null
+    }
+  ],
+  "enterprise_report": "==================================\nĐÁNH GIÁ SẴN SÀNG PHÁT HÀNH\n==================================\n\nTên dự án: DEMOPROJECT\nNgày đánh giá: 01/03/2026 23:55\n\n----------------------------------\n🔹 Release 1 – DD (2026-03-02)\n----------------------------------\nTrạng thái: Không đạt\nTỷ lệ hoàn thành tiêu chí: 66%\n\nLỗi theo hạng mục:\n- Ghi chú phát hành: Thiếu tài liệu bắt buộc (Mức độ: Nghiêm trọng)\n\n==================================\nTỔNG QUAN DỰ ÁN\n==================================\nTổng số release: 1\nĐạt: 0\nCần bổ sung: 0\nKhông đạt: 1",
+  "release_info": [
+    {
+      "name": "Release 1 – DD",
+      "release_date": "2026-03-02"
+    }
+  ],
+  "DD": "PASS",
+  "Source": "N/A",
+  "IT/ST": "N/A",
+  "User_Guide": "N/A",
+  "Release_Note": "FAIL",
+  "Overview": "PASS",
+  "validation_summary": {
+    "total_checks": 2,
+    "passed_checks": 1,
+    "failed_checks": 1,
+    "release_readiness_status": "FAIL",
+    "health_score": 50
+  },
+  "has_fail_or_warning": true,
+  "category_results": [],
+  "grouped_violations": [
+    {
+      "category": "Release Note",
+      "category_label": "Ghi chú phát hành",
+      "items": [
+        {
+          "message": "Thiếu tài liệu bắt buộc",
+          "severity": "Critical"
+        }
+      ]
+    }
+  ],
+  "lang": "vi"
+}
