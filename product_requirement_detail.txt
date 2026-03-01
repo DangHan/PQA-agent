@@ -1,0 +1,234 @@
+1. Mục tiêu sản phẩm
+
+Xây dựng AI Agent hỗ trợ PQA tự động kiểm tra sản phẩm release trên SharePoint dựa trên input chuẩn, giảm effort manual check.
+
+Agent sẽ:
+
+Tự động duyệt thư mục Deliverables
+
+Kiểm tra file theo tiêu chí PQA
+
+Kiểm tra commit time
+
+Gửi email cảnh báo nếu vi phạm
+
+Trả về báo cáo pass/fail theo từng hạng mục
+
+2. Phạm vi Phase 1
+2.1 Những gì hệ thống SẼ làm
+A. SharePoint Integration
+
+Kết nối Microsoft Graph
+
+Duyệt thư mục Deliverables theo project
+
+Lấy metadata file:
+
+lastModifiedDateTime
+
+lastModifiedBy
+
+Tải file cần phân tích (Excel/Zip)
+
+B. Overview Check
+
+Kiểm tra sản phẩm được commit trước ngày release ≥ 1 ngày
+
+Nếu commit trễ:
+
+Gửi Warning email cho PM
+
+CC người commit (optional)
+
+C. Detail Design (DD)
+
+Agent sẽ kiểm tra:
+
+Có đủ file:
+
+DD
+
+DB Design
+
+API Design
+
+Format tên file đúng:
+
+XXXXXXXX_TênTínhNăng_Version
+
+Có mục Record of Change (tồn tại và có nội dung)
+
+Nội dung trong từng sheet bắt đầu tại ô A1
+
+D. Source Code
+
+Có file zip bàn giao
+
+File zip đã được mã hóa mật khẩu
+
+E. IT / ST
+
+Có đủ:
+
+IT report
+
+ST report
+
+Test evidence
+
+Format tên file đúng chuẩn
+
+Có Record of Change
+
+Nội dung bắt đầu tại A1
+
+Tất cả test case = Pass
+Không tồn tại Fail hoặc Not Tested
+
+F. Tài liệu hướng dẫn sử dụng
+
+Có file
+
+Format tên file đúng chuẩn
+
+Có Record of Change
+
+Nội dung bắt đầu tại A1
+
+G. Release Note
+
+Có file Release Note
+
+Kiểm tra Release Note có liệt kê đầy đủ sản phẩm gửi
+
+Nếu phát hiện thiếu:
+→ Gửi Warning email cho PM
+
+3. Những gì KHÔNG thuộc Phase 1
+
+4. Input từ người dùng
+Ví dụ input từ người dùng có format như sau:
+
+Tên dự án: XXXXXXXX 
+Thời gian thực hiện: 01/01/2026 – 12/06/2026 
+Scope: DD, Coding, UT, IT, ST 
+MỐC RELEASE 
+🔹 Release 1 – DD 
+Ngày release: 02/03/2026 
+Sản phẩm bàn giao: Detail Design (DD) 
+🔹 Release 2 – Trước UAT 
+Ngày release: 12/05/2026 
+Sản phẩm bàn giao: 
+Source code 
+IT report
+ST report
+Test evidence 
+Tài liệu hướng dẫn sử dụng sản phẩm DD (có cập nhật thay đổi) 
+🔹 Release 3 – Sau khi fix UAT 
+Ngày release: 12/06/2026 
+Sản phẩm bàn giao:
+Source code (đã cập nhật thay đổi) 
+IT report (đã cập nhật thay đổi)
+ ST report (đã cập nhật thay đổi) 
+ Test evidence (đã cập nhật thay đổi) 
+ Tài liệu hướng dẫn sử dụng sản phẩm (đã cập nhật thay đổi) 
+ DD (đã cập nhật thay đổi)
+
+5. Output hệ thống
+
+Agent trả về:
+
+5.1 Báo cáo kiểm tra
+
+Overall Status: PASS / FAIL
+
+Danh sách từng hạng mục:
+
+DD: PASS / FAIL
+
+Source: PASS / FAIL
+
+IT/ST: PASS / FAIL
+
+User Guide: PASS / FAIL
+
+Release Note: PASS / FAIL
+
+Danh sách lỗi chi tiết
+
+5.2 Email Notification (khi có vi phạm)
+
+Trigger khi:
+
+Commit trễ
+
+Thiếu tài liệu
+
+Test case Fail
+
+Release Note thiếu sản phẩm
+
+6. Kiến trúc hệ thống
+6.1 Thành phần chính
+
+LangChain: xử lý logic
+
+LangGraph: orchestration workflow
+
+Microsoft Graph API:
+
+SharePoint file access
+
+Mail send
+
+Excel parsing module
+
+Zip password check module
+
+Validation engine
+
+6.2 Flow xử lý LangGraph
+
+Receive Input
+
+Validate Input
+
+Traverse SharePoint
+
+Classify Files
+
+Run Validation Modules
+
+Aggregate Result
+
+Decision Node:
+
+If violation → Send Email
+
+Return Report
+
+7. Ràng buộc kỹ thuật
+
+Sử dụng Azure App Registration
+
+Cấp quyền:
+
+Sites.Read.All
+
+Files.Read.All
+
+Mail.Send
+
+Tenant test riêng cho Phase 1
+
+8. Tiêu chí thành công Phase 1
+
+Agent chạy thành công với input chuẩn
+
+Hoạt động ổn định trên tenant test
+
+Phát hiện đúng các lỗi theo kịch bản chuẩn
+
+Gửi email thành công
+
+Không yêu cầu manual check bổ sung

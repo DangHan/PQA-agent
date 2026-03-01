@@ -1,0 +1,77 @@
+{
+  "overall_status": "FAIL",
+  "DD": "FAIL",
+  "Source": "N/A",
+  "IT/ST": "N/A",
+  "User_Guide": "N/A",
+  "Release_Note": "N/A",
+  "Overview": "FAIL",
+  "violations": [
+    {
+      "category": "DD",
+      "code": "MISSING_FILE",
+      "message": "Missing DD file",
+      "file_paths": [],
+      "details": null
+    },
+    {
+      "category": "Overview",
+      "code": "COMMIT_LATE",
+      "message": "File committed on or after release date 2024-05-05",
+      "file_paths": [
+        "Deliverables/DEMOPROJ/Release_2/DEMOPROJ_SourceCode_v2.0.zip"
+      ],
+      "details": "lastModified: 2026-02-25 20:24:40.969280, release: 2024-05-05"
+    }
+  ],
+  "category_results": [
+    {
+      "category": "Overview",
+      "status": "FAIL",
+      "violations": [
+        {
+          "category": "Overview",
+          "code": "COMMIT_LATE",
+          "message": "File committed on or after release date 2024-05-05",
+          "file_paths": [
+            "Deliverables/DEMOPROJ/Release_2/DEMOPROJ_SourceCode_v2.0.zip"
+          ],
+          "details": "lastModified: 2026-02-25 20:24:40.969280, release: 2024-05-05"
+        }
+      ]
+    },
+    {
+      "category": "DD",
+      "status": "FAIL",
+      "violations": [
+        {
+          "category": "DD",
+          "code": "MISSING_FILE",
+          "message": "Missing DD file",
+          "file_paths": [],
+          "details": null
+        }
+      ]
+    },
+    {
+      "category": "Source",
+      "status": "N/A",
+      "violations": []
+    },
+    {
+      "category": "IT/ST",
+      "status": "N/A",
+      "violations": []
+    },
+    {
+      "category": "User Guide",
+      "status": "N/A",
+      "violations": []
+    },
+    {
+      "category": "Release Note",
+      "status": "N/A",
+      "violations": []
+    }
+  ]
+}

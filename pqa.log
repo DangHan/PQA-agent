@@ -1,0 +1,879 @@
+2026-02-28 18:24:33,736 INFO apscheduler.scheduler: Scheduler has been shut down
+2026-02-28 18:24:39,044 INFO apscheduler.scheduler: Scheduler started
+2026-02-28 18:24:39,046 INFO agent.release_alert.scheduler: APScheduler started for release alert reminders
+2026-02-28 18:25:06,071 INFO agent.release_alert.database: Database engine created: sqlite:///./release_alert.db
+2026-02-28 18:25:06,071 INFO agent.release_alert.database: Database engine created: sqlite:///./release_alert.db
+2026-02-28 18:25:22,008 INFO agent.graph.workflow: [WORKFLOW] parse_input_llm: input_text=Tên dự án: DEMOPROJ
+Thời gian thực hiện: 01/01/2026 – 12/06/2026
+Scope: DD, Coding, UT, IT, ST
+MỐC R
+2026-02-28 18:25:22,008 INFO agent.llm.parsers: [PARSER] LLM config: api_key=EMPTY, model=gemini-4-gemini-3-flash-preview, base_url=https://llm-gateway.rikkei.org
+2026-02-28 18:25:22,008 INFO agent.llm.parsers: [PARSER] Using FALLBACK (no LLM_API_KEY)
+2026-02-28 18:25:22,009 INFO agent.llm.parsers: [PARSER] Fallback result: project_name=DEMOPROJ, releases=1
+2026-02-28 18:25:22,010 INFO agent.graph.workflow: [WORKFLOW] Parsed spec: project_name=DEMOPROJ, releases=1
+2026-02-28 18:25:22,010 INFO agent.graph.workflow: [WORKFLOW] validate_project_spec: need_more_info=False, missing=[]
+2026-02-28 18:25:22,010 INFO agent.graph.workflow: [WORKFLOW] Spec complete -> traverse_sharepoint
+2026-02-28 18:25:22,010 INFO agent.graph.workflow: [WORKFLOW] check_if_spec_complete -> continue_processing (has project_spec)
+2026-02-28 18:25:22,011 INFO agent.graph.workflow: [WORKFLOW] Project not found: DEMOPROJ -> REQUEST_MORE_INFO
+2026-02-28 18:25:22,011 INFO agent.graph.workflow: [WORKFLOW] Returning REQUEST_MORE_INFO to caller
+2026-02-28 18:25:30,129 INFO agent.graph.workflow: [WORKFLOW] parse_input_llm: input_text=Tên dự án: DEMOPROJECT
+Thời gian thực hiện: 01/01/2026 – 12/06/2026
+Scope: DD, Coding, UT, IT, ST
+MỐ
+2026-02-28 18:25:30,129 INFO agent.llm.parsers: [PARSER] LLM config: api_key=EMPTY, model=gemini-4-gemini-3-flash-preview, base_url=https://llm-gateway.rikkei.org
+2026-02-28 18:25:30,129 INFO agent.llm.parsers: [PARSER] Using FALLBACK (no LLM_API_KEY)
+2026-02-28 18:25:30,130 INFO agent.llm.parsers: [PARSER] Fallback result: project_name=DEMOPROJECT, releases=3
+2026-02-28 18:25:30,130 INFO agent.graph.workflow: [WORKFLOW] Parsed spec: project_name=DEMOPROJECT, releases=3
+2026-02-28 18:25:30,130 INFO agent.graph.workflow: [WORKFLOW] validate_project_spec: need_more_info=False, missing=[]
+2026-02-28 18:25:30,130 INFO agent.graph.workflow: [WORKFLOW] Spec complete -> traverse_sharepoint
+2026-02-28 18:25:30,130 INFO agent.graph.workflow: [WORKFLOW] check_if_spec_complete -> continue_processing (has project_spec)
+2026-02-28 18:25:30,131 INFO agent.graph.workflow: [WORKFLOW] traverse_sharepoint (mock): releases=3
+2026-02-28 18:25:30,135 INFO agent.graph.workflow: [WORKFLOW] traverse_sharepoint (mock): returned 3 release file lists
+2026-02-28 18:25:30,136 INFO agent.graph.workflow: [WORKFLOW] run_validations: has_spec=True has_files=True has_classified=True
+2026-02-28 18:25:30,183 INFO agent.graph.workflow: [WORKFLOW] aggregate_result: ran validate_project fallback, releases=3
+2026-02-28 18:25:30,184 INFO agent.graph.workflow: Aggregate result: overall=WARNING, releases=3, pass=2 warn=1 fail=0
+2026-02-28 18:25:30,187 INFO agent.api.server: Report saved to C:\Users\HanDT\Downloads\AI-agent-master\AI-agent-master\reports\PQA_Report_20260228_182530.json
+2026-02-28 18:25:30,203 INFO agent.governance.audit_log: Validation log saved: run_id=36c5f274-9b3a-4168-83dc-9f546fd22148 project=DEMOPROJECT release=Release 1 – DD status=WARNING
+2026-02-28 18:25:49,656 INFO agent.graph.workflow: [WORKFLOW] parse_input_llm: input_text=Tên dự án: DEMOPROJ
+Thời gian thực hiện: 01/01/2026 – 12/06/2026
+Scope: DD, Coding, UT, IT, ST
+MỐC R
+2026-02-28 18:25:49,657 INFO agent.llm.parsers: [PARSER] LLM config: api_key=EMPTY, model=gemini-4-gemini-3-flash-preview, base_url=https://llm-gateway.rikkei.org
+2026-02-28 18:25:49,657 INFO agent.llm.parsers: [PARSER] Using FALLBACK (no LLM_API_KEY)
+2026-02-28 18:25:49,657 INFO agent.llm.parsers: [PARSER] Fallback result: project_name=DEMOPROJ, releases=1
+2026-02-28 18:25:49,657 INFO agent.graph.workflow: [WORKFLOW] Parsed spec: project_name=DEMOPROJ, releases=1
+2026-02-28 18:25:49,657 INFO agent.graph.workflow: [WORKFLOW] validate_project_spec: need_more_info=False, missing=[]
+2026-02-28 18:25:49,657 INFO agent.graph.workflow: [WORKFLOW] Spec complete -> traverse_sharepoint
+2026-02-28 18:25:49,659 INFO agent.graph.workflow: [WORKFLOW] check_if_spec_complete -> continue_processing (has project_spec)
+2026-02-28 18:25:49,659 INFO agent.graph.workflow: [WORKFLOW] Project not found: DEMOPROJ -> REQUEST_MORE_INFO
+2026-02-28 18:25:49,660 INFO agent.graph.workflow: [WORKFLOW] Returning REQUEST_MORE_INFO to caller
+2026-02-28 18:26:03,948 INFO agent.graph.workflow: [WORKFLOW] parse_input_llm: input_text=Tên dự án: DEMOPROJECT
+Thời gian thực hiện: 01/01/2026 – 12/06/2026
+Scope: DD, Coding, UT, IT, ST
+MỐ
+2026-02-28 18:26:03,949 INFO agent.llm.parsers: [PARSER] LLM config: api_key=EMPTY, model=gemini-4-gemini-3-flash-preview, base_url=https://llm-gateway.rikkei.org
+2026-02-28 18:26:03,949 INFO agent.llm.parsers: [PARSER] Using FALLBACK (no LLM_API_KEY)
+2026-02-28 18:26:03,949 INFO agent.llm.parsers: [PARSER] Fallback result: project_name=DEMOPROJECT, releases=1
+2026-02-28 18:26:03,949 INFO agent.graph.workflow: [WORKFLOW] Parsed spec: project_name=DEMOPROJECT, releases=1
+2026-02-28 18:26:03,949 INFO agent.graph.workflow: [WORKFLOW] validate_project_spec: need_more_info=False, missing=[]
+2026-02-28 18:26:03,949 INFO agent.graph.workflow: [WORKFLOW] Spec complete -> traverse_sharepoint
+2026-02-28 18:26:03,949 INFO agent.graph.workflow: [WORKFLOW] check_if_spec_complete -> continue_processing (has project_spec)
+2026-02-28 18:26:03,950 INFO agent.graph.workflow: [WORKFLOW] traverse_sharepoint (mock): releases=1
+2026-02-28 18:26:03,951 INFO agent.graph.workflow: [WORKFLOW] traverse_sharepoint (mock): returned 1 release file lists
+2026-02-28 18:26:03,952 INFO agent.graph.workflow: [WORKFLOW] run_validations: has_spec=True has_files=True has_classified=True
+2026-02-28 18:26:03,952 INFO agent.graph.workflow: [WORKFLOW] aggregate_result: ran validate_project fallback, releases=1
+2026-02-28 18:26:03,953 INFO agent.graph.workflow: Aggregate result: overall=WARNING, releases=1, pass=0 warn=1 fail=0
+2026-02-28 18:26:03,956 INFO agent.api.server: Report saved to C:\Users\HanDT\Downloads\AI-agent-master\AI-agent-master\reports\PQA_Report_20260228_182603.json
+2026-02-28 18:26:03,965 INFO agent.governance.audit_log: Validation log saved: run_id=35ac77f3-cc21-4d5c-8566-c501be290c18 project=DEMOPROJECT release=Release 1 – DD status=WARNING
+2026-02-28 18:26:45,690 INFO agent.graph.workflow: [WORKFLOW] parse_input_llm: input_text=Tên dự án: Demo
+Thời gian thực hiện: 01/01/2026 – 12/06/2026
+Scope: DD, Coding, UT, IT, ST
+MỐC RELEA
+2026-02-28 18:26:45,690 INFO agent.llm.parsers: [PARSER] LLM config: api_key=EMPTY, model=gemini-4-gemini-3-flash-preview, base_url=https://llm-gateway.rikkei.org
+2026-02-28 18:26:45,691 INFO agent.llm.parsers: [PARSER] Using FALLBACK (no LLM_API_KEY)
+2026-02-28 18:26:45,691 INFO agent.llm.parsers: [PARSER] Fallback result: project_name=Demo, releases=1
+2026-02-28 18:26:45,691 INFO agent.graph.workflow: [WORKFLOW] Parsed spec: project_name=Demo, releases=1
+2026-02-28 18:26:45,691 INFO agent.graph.workflow: [WORKFLOW] validate_project_spec: need_more_info=False, missing=[]
+2026-02-28 18:26:45,692 INFO agent.graph.workflow: [WORKFLOW] Spec complete -> traverse_sharepoint
+2026-02-28 18:26:45,693 INFO agent.graph.workflow: [WORKFLOW] check_if_spec_complete -> continue_processing (has project_spec)
+2026-02-28 18:26:45,694 INFO agent.graph.workflow: [WORKFLOW] traverse_sharepoint (mock): releases=1
+2026-02-28 18:26:45,694 INFO agent.graph.workflow: [WORKFLOW] traverse_sharepoint (mock): returned 1 release file lists
+2026-02-28 18:26:45,695 INFO agent.graph.workflow: [WORKFLOW] run_validations: has_spec=True has_files=True has_classified=True
+2026-02-28 18:26:45,696 INFO agent.graph.workflow: [WORKFLOW] aggregate_result: ran validate_project fallback, releases=1
+2026-02-28 18:26:45,696 INFO agent.graph.workflow: Aggregate result: overall=FAIL, releases=1, pass=0 warn=0 fail=1
+2026-02-28 18:26:45,699 INFO agent.api.server: Report saved to C:\Users\HanDT\Downloads\AI-agent-master\AI-agent-master\reports\PQA_Report_20260228_182645.json
+2026-02-28 18:26:45,707 INFO agent.governance.audit_log: Validation log saved: run_id=acc5aede-4f93-45d2-a050-b25f6201f9b1 project=Demo release=Release 1 – DD status=FAIL
+2026-02-28 18:28:52,018 INFO apscheduler.scheduler: Scheduler has been shut down
+2026-02-28 18:28:57,004 INFO apscheduler.scheduler: Scheduler started
+2026-02-28 18:28:57,005 INFO agent.release_alert.scheduler: APScheduler started for release alert reminders
+2026-02-28 18:29:02,751 INFO agent.release_alert.database: Database engine created: sqlite:///./release_alert.db
+2026-02-28 18:29:02,751 INFO agent.release_alert.database: Database engine created: sqlite:///./release_alert.db
+2026-02-28 18:29:31,170 INFO agent.graph.workflow: [WORKFLOW] parse_input_llm: input_text=Tên dự án: DEMOPROJ
+Thời gian thực hiện: 01/01/2026 – 12/06/2026
+Scope: DD, Coding, UT, IT, ST
+MỐC R
+2026-02-28 18:29:31,170 INFO agent.llm.parsers: [PARSER] LLM config: api_key=EMPTY, model=gemini-4-gemini-3-flash-preview, base_url=https://llm-gateway.rikkei.org
+2026-02-28 18:29:31,170 INFO agent.llm.parsers: [PARSER] Using FALLBACK (no LLM_API_KEY)
+2026-02-28 18:29:31,171 INFO agent.llm.parsers: [PARSER] Fallback result: project_name=DEMOPROJ, releases=1
+2026-02-28 18:29:31,172 INFO agent.graph.workflow: [WORKFLOW] Parsed spec: project_name=DEMOPROJ, releases=1
+2026-02-28 18:29:31,172 INFO agent.graph.workflow: [WORKFLOW] validate_project_spec: need_more_info=False, missing=[]
+2026-02-28 18:29:31,172 INFO agent.graph.workflow: [WORKFLOW] Spec complete -> traverse_sharepoint
+2026-02-28 18:29:31,172 INFO agent.graph.workflow: [WORKFLOW] check_if_spec_complete -> continue_processing (has project_spec)
+2026-02-28 18:29:31,174 INFO agent.graph.workflow: [WORKFLOW] Project not found: DEMOPROJ -> REQUEST_MORE_INFO
+2026-02-28 18:29:31,174 INFO agent.graph.workflow: [WORKFLOW] Returning REQUEST_MORE_INFO to caller
+2026-02-28 18:29:36,836 INFO agent.graph.workflow: [WORKFLOW] parse_input_llm: input_text=Tên dự án: DEMOPROJECT
+Thời gian thực hiện: 01/01/2026 – 12/06/2026
+Scope: DD, Coding, UT, IT, ST
+MỐ
+2026-02-28 18:29:36,837 INFO agent.llm.parsers: [PARSER] LLM config: api_key=EMPTY, model=gemini-4-gemini-3-flash-preview, base_url=https://llm-gateway.rikkei.org
+2026-02-28 18:29:36,837 INFO agent.llm.parsers: [PARSER] Using FALLBACK (no LLM_API_KEY)
+2026-02-28 18:29:36,837 INFO agent.llm.parsers: [PARSER] Fallback result: project_name=DEMOPROJECT, releases=1
+2026-02-28 18:29:36,837 INFO agent.graph.workflow: [WORKFLOW] Parsed spec: project_name=DEMOPROJECT, releases=1
+2026-02-28 18:29:36,837 INFO agent.graph.workflow: [WORKFLOW] validate_project_spec: need_more_info=False, missing=[]
+2026-02-28 18:29:36,838 INFO agent.graph.workflow: [WORKFLOW] Spec complete -> traverse_sharepoint
+2026-02-28 18:29:36,838 INFO agent.graph.workflow: [WORKFLOW] check_if_spec_complete -> continue_processing (has project_spec)
+2026-02-28 18:29:36,839 INFO agent.graph.workflow: [WORKFLOW] traverse_sharepoint (mock): releases=1
+2026-02-28 18:29:36,840 INFO agent.graph.workflow: [WORKFLOW] traverse_sharepoint (mock): returned 1 release file lists
+2026-02-28 18:29:36,840 INFO agent.graph.workflow: [WORKFLOW] run_validations: has_spec=True has_files=True has_classified=True
+2026-02-28 18:29:36,859 INFO agent.graph.workflow: [WORKFLOW] aggregate_result: ran validate_project fallback, releases=1
+2026-02-28 18:29:36,859 INFO agent.graph.workflow: Aggregate result: overall=WARNING, releases=1, pass=0 warn=1 fail=0
+2026-02-28 18:29:36,862 INFO agent.api.server: Report saved to C:\Users\HanDT\Downloads\AI-agent-master\AI-agent-master\reports\PQA_Report_20260228_182936.json
+2026-02-28 18:29:36,870 INFO agent.governance.audit_log: Validation log saved: run_id=5a2ded10-bcd7-43f3-8e89-8c290f320e4b project=DEMOPROJECT release=Release 1 – DD status=WARNING
+2026-02-28 18:29:54,677 INFO agent.graph.workflow: [WORKFLOW] parse_input_llm: input_text=Tên dự án: DEMOPROJ
+Thời gian thực hiện: 01/01/2026 – 12/06/2026
+Scope: DD, Coding, UT, IT, ST
+MỐC R
+2026-02-28 18:29:54,677 INFO agent.llm.parsers: [PARSER] LLM config: api_key=EMPTY, model=gemini-4-gemini-3-flash-preview, base_url=https://llm-gateway.rikkei.org
+2026-02-28 18:29:54,677 INFO agent.llm.parsers: [PARSER] Using FALLBACK (no LLM_API_KEY)
+2026-02-28 18:29:54,677 INFO agent.llm.parsers: [PARSER] Fallback result: project_name=DEMOPROJ, releases=1
+2026-02-28 18:29:54,677 INFO agent.graph.workflow: [WORKFLOW] Parsed spec: project_name=DEMOPROJ, releases=1
+2026-02-28 18:29:54,677 INFO agent.graph.workflow: [WORKFLOW] validate_project_spec: need_more_info=False, missing=[]
+2026-02-28 18:29:54,679 INFO agent.graph.workflow: [WORKFLOW] Spec complete -> traverse_sharepoint
+2026-02-28 18:29:54,679 INFO agent.graph.workflow: [WORKFLOW] check_if_spec_complete -> continue_processing (has project_spec)
+2026-02-28 18:29:54,680 INFO agent.graph.workflow: [WORKFLOW] Project not found: DEMOPROJ -> REQUEST_MORE_INFO
+2026-02-28 18:29:54,680 INFO agent.graph.workflow: [WORKFLOW] Returning REQUEST_MORE_INFO to caller
+2026-02-28 18:30:07,719 INFO agent.graph.workflow: [WORKFLOW] parse_input_llm: input_text=Tên dự án: DEMOPROJECT
+Thời gian thực hiện: 01/01/2026 – 12/06/2026
+Scope: DD, Coding, UT, IT, ST
+MỐ
+2026-02-28 18:30:07,719 INFO agent.llm.parsers: [PARSER] LLM config: api_key=EMPTY, model=gemini-4-gemini-3-flash-preview, base_url=https://llm-gateway.rikkei.org
+2026-02-28 18:30:07,720 INFO agent.llm.parsers: [PARSER] Using FALLBACK (no LLM_API_KEY)
+2026-02-28 18:30:07,720 INFO agent.llm.parsers: [PARSER] Fallback result: project_name=DEMOPROJECT, releases=1
+2026-02-28 18:30:07,720 INFO agent.graph.workflow: [WORKFLOW] Parsed spec: project_name=DEMOPROJECT, releases=1
+2026-02-28 18:30:07,720 INFO agent.graph.workflow: [WORKFLOW] validate_project_spec: need_more_info=False, missing=[]
+2026-02-28 18:30:07,720 INFO agent.graph.workflow: [WORKFLOW] Spec complete -> traverse_sharepoint
+2026-02-28 18:30:07,721 INFO agent.graph.workflow: [WORKFLOW] check_if_spec_complete -> continue_processing (has project_spec)
+2026-02-28 18:30:07,722 INFO agent.graph.workflow: [WORKFLOW] traverse_sharepoint (mock): releases=1
+2026-02-28 18:30:07,722 INFO agent.graph.workflow: [WORKFLOW] traverse_sharepoint (mock): returned 1 release file lists
+2026-02-28 18:30:07,723 INFO agent.graph.workflow: [WORKFLOW] run_validations: has_spec=True has_files=True has_classified=True
+2026-02-28 18:30:07,724 INFO agent.graph.workflow: [WORKFLOW] aggregate_result: ran validate_project fallback, releases=1
+2026-02-28 18:30:07,724 INFO agent.graph.workflow: Aggregate result: overall=WARNING, releases=1, pass=0 warn=1 fail=0
+2026-02-28 18:30:07,728 INFO agent.api.server: Report saved to C:\Users\HanDT\Downloads\AI-agent-master\AI-agent-master\reports\PQA_Report_20260228_183007.json
+2026-02-28 18:30:07,740 INFO agent.governance.audit_log: Validation log saved: run_id=9203c513-3825-40c7-b487-a95cf936e6fe project=DEMOPROJECT release=Release 1 – DD status=WARNING
+2026-02-28 18:30:46,588 INFO apscheduler.scheduler: Scheduler has been shut down
+2026-02-28 18:31:21,844 INFO apscheduler.scheduler: Scheduler started
+2026-02-28 18:31:21,845 INFO agent.release_alert.scheduler: APScheduler started for release alert reminders
+2026-02-28 18:32:57,116 INFO apscheduler.scheduler: Scheduler has been shut down
+2026-02-28 18:33:01,385 INFO apscheduler.scheduler: Scheduler started
+2026-02-28 18:33:01,386 INFO agent.release_alert.scheduler: APScheduler started for release alert reminders
+2026-02-28 18:33:09,763 INFO agent.release_alert.database: Database engine created: sqlite:///./release_alert.db
+2026-02-28 18:33:09,764 INFO agent.release_alert.database: Database engine created: sqlite:///./release_alert.db
+2026-02-28 18:33:28,595 INFO agent.graph.workflow: [WORKFLOW] parse_input_llm: input_text=Tên dự án: DEMOPROJECT 
+Thời gian thực hiện: 01/01/2026 – 12/06/2026
+Scope: DD, Coding, UT, IT, ST
+M
+2026-02-28 18:33:28,596 INFO agent.llm.parsers: [PARSER] LLM config: api_key=EMPTY, model=gemini-4-gemini-3-flash-preview, base_url=https://llm-gateway.rikkei.org
+2026-02-28 18:33:28,596 INFO agent.llm.parsers: [PARSER] Using FALLBACK (no LLM_API_KEY)
+2026-02-28 18:33:28,596 INFO agent.llm.parsers: [PARSER] Fallback result: project_name=DEMOPROJECT, releases=1
+2026-02-28 18:33:28,597 INFO agent.graph.workflow: [WORKFLOW] Parsed spec: project_name=DEMOPROJECT, releases=1
+2026-02-28 18:33:28,597 INFO agent.graph.workflow: [WORKFLOW] validate_project_spec: need_more_info=False, missing=[]
+2026-02-28 18:33:28,597 INFO agent.graph.workflow: [WORKFLOW] Spec complete -> traverse_sharepoint
+2026-02-28 18:33:28,597 INFO agent.graph.workflow: [WORKFLOW] check_if_spec_complete -> continue_processing (has project_spec)
+2026-02-28 18:33:28,598 INFO agent.graph.workflow: [WORKFLOW] traverse_sharepoint (mock): releases=1
+2026-02-28 18:33:28,598 INFO agent.graph.workflow: [WORKFLOW] traverse_sharepoint (mock): returned 1 release file lists
+2026-02-28 18:33:28,599 INFO agent.graph.workflow: [WORKFLOW] run_validations: has_spec=True has_files=True has_classified=True
+2026-02-28 18:33:28,608 INFO agent.graph.workflow: [WORKFLOW] aggregate_result: ran validate_project fallback, releases=1
+2026-02-28 18:33:28,608 INFO agent.graph.workflow: Aggregate result: overall=FAIL, releases=1, pass=0 warn=0 fail=1
+2026-02-28 18:33:28,611 INFO agent.api.server: Report saved to C:\Users\HanDT\Downloads\AI-agent-master\AI-agent-master\reports\PQA_Report_20260228_183328.json
+2026-02-28 18:33:28,618 INFO agent.governance.audit_log: Validation log saved: run_id=3bf651a8-25cd-4412-8c37-73d192fab833 project=DEMOPROJECT release=Release 1 – DD status=FAIL
+2026-02-28 18:37:34,594 INFO apscheduler.scheduler: Scheduler has been shut down
+2026-02-28 18:37:39,054 INFO apscheduler.scheduler: Scheduler started
+2026-02-28 18:37:39,055 INFO agent.release_alert.scheduler: APScheduler started for release alert reminders
+2026-02-28 18:37:46,941 INFO agent.release_alert.database: Database engine created: sqlite:///./release_alert.db
+2026-02-28 18:37:46,942 INFO agent.release_alert.database: Database engine created: sqlite:///./release_alert.db
+2026-02-28 18:37:57,007 INFO agent.graph.workflow: [WORKFLOW] parse_input_llm: input_text=Tên dự án: DEMOPROJ
+Thời gian thực hiện: 01/01/2026 – 12/06/2026
+Scope: DD, Coding, UT, IT, ST
+MỐC R
+2026-02-28 18:37:57,008 INFO agent.llm.parsers: [PARSER] LLM config: api_key=EMPTY, model=gemini-4-gemini-3-flash-preview, base_url=https://llm-gateway.rikkei.org
+2026-02-28 18:37:57,008 INFO agent.llm.parsers: [PARSER] Using FALLBACK (no LLM_API_KEY)
+2026-02-28 18:37:57,009 INFO agent.llm.parsers: [PARSER] Fallback result: project_name=DEMOPROJ, releases=1
+2026-02-28 18:37:57,009 INFO agent.graph.workflow: [WORKFLOW] Parsed spec: project_name=DEMOPROJ, releases=1
+2026-02-28 18:37:57,009 INFO agent.graph.workflow: [WORKFLOW] validate_project_spec: need_more_info=False, missing=[]
+2026-02-28 18:37:57,009 INFO agent.graph.workflow: [WORKFLOW] Spec complete -> traverse_sharepoint
+2026-02-28 18:37:57,009 INFO agent.graph.workflow: [WORKFLOW] check_if_spec_complete -> continue_processing (has project_spec)
+2026-02-28 18:37:57,011 INFO agent.graph.workflow: [WORKFLOW] Project not found: DEMOPROJ -> REQUEST_MORE_INFO
+2026-02-28 18:37:57,012 INFO agent.graph.workflow: [WORKFLOW] Returning REQUEST_MORE_INFO to caller
+2026-02-28 18:38:04,043 INFO agent.graph.workflow: [WORKFLOW] parse_input_llm: input_text=Tên dự án: DEMOPROJECT
+Thời gian thực hiện: 01/01/2026 – 12/06/2026
+Scope: DD, Coding, UT, IT, ST
+MỐ
+2026-02-28 18:38:04,044 INFO agent.llm.parsers: [PARSER] LLM config: api_key=EMPTY, model=gemini-4-gemini-3-flash-preview, base_url=https://llm-gateway.rikkei.org
+2026-02-28 18:38:04,044 INFO agent.llm.parsers: [PARSER] Using FALLBACK (no LLM_API_KEY)
+2026-02-28 18:38:04,044 INFO agent.llm.parsers: [PARSER] Fallback result: project_name=DEMOPROJECT, releases=1
+2026-02-28 18:38:04,044 INFO agent.graph.workflow: [WORKFLOW] Parsed spec: project_name=DEMOPROJECT, releases=1
+2026-02-28 18:38:04,045 INFO agent.graph.workflow: [WORKFLOW] validate_project_spec: need_more_info=False, missing=[]
+2026-02-28 18:38:04,045 INFO agent.graph.workflow: [WORKFLOW] Spec complete -> traverse_sharepoint
+2026-02-28 18:38:04,045 INFO agent.graph.workflow: [WORKFLOW] check_if_spec_complete -> continue_processing (has project_spec)
+2026-02-28 18:38:04,046 INFO agent.graph.workflow: [WORKFLOW] traverse_sharepoint (mock): releases=1
+2026-02-28 18:38:04,046 INFO agent.graph.workflow: [WORKFLOW] traverse_sharepoint (mock): returned 1 release file lists
+2026-02-28 18:38:04,047 INFO agent.graph.workflow: [WORKFLOW] run_validations: has_spec=True has_files=True has_classified=True
+2026-02-28 18:38:04,066 INFO agent.graph.workflow: [WORKFLOW] aggregate_result: ran validate_project fallback, releases=1
+2026-02-28 18:38:04,066 INFO agent.graph.workflow: Aggregate result: overall=WARNING, releases=1, pass=0 warn=1 fail=0
+2026-02-28 18:38:04,069 INFO agent.api.server: Report saved to C:\Users\HanDT\Downloads\AI-agent-master\AI-agent-master\reports\PQA_Report_20260228_183804.json
+2026-02-28 18:38:04,082 INFO agent.governance.audit_log: Validation log saved: run_id=f56ca3b1-5e0c-4b3a-bf18-bfc379d4ebec project=DEMOPROJECT release=Release 1 – DD status=WARNING
+2026-02-28 18:39:50,332 INFO apscheduler.scheduler: Scheduler has been shut down
+2026-02-28 18:39:55,136 INFO apscheduler.scheduler: Scheduler started
+2026-02-28 18:39:55,137 INFO agent.release_alert.scheduler: APScheduler started for release alert reminders
+2026-02-28 18:40:00,742 INFO agent.release_alert.database: Database engine created: sqlite:///./release_alert.db
+2026-02-28 18:40:00,743 INFO agent.release_alert.database: Database engine created: sqlite:///./release_alert.db
+2026-02-28 18:40:13,432 INFO agent.graph.workflow: [WORKFLOW] parse_input_llm: input_text=Tên dự án: DEMOPROJECT
+Thời gian thực hiện: 01/01/2026 – 12/06/2026
+Scope: DD, Coding, UT, IT, ST
+MỐ
+2026-02-28 18:40:13,433 INFO agent.llm.parsers: [PARSER] LLM config: api_key=EMPTY, model=gemini-4-gemini-3-flash-preview, base_url=https://llm-gateway.rikkei.org
+2026-02-28 18:40:13,433 INFO agent.llm.parsers: [PARSER] Using FALLBACK (no LLM_API_KEY)
+2026-02-28 18:40:13,434 INFO agent.llm.parsers: [PARSER] Fallback result: project_name=DEMOPROJECT, releases=1
+2026-02-28 18:40:13,434 INFO agent.graph.workflow: [WORKFLOW] Parsed spec: project_name=DEMOPROJECT, releases=1
+2026-02-28 18:40:13,434 INFO agent.graph.workflow: [WORKFLOW] validate_project_spec: need_more_info=False, missing=[]
+2026-02-28 18:40:13,434 INFO agent.graph.workflow: [WORKFLOW] Spec complete -> traverse_sharepoint
+2026-02-28 18:40:13,434 INFO agent.graph.workflow: [WORKFLOW] check_if_spec_complete -> continue_processing (has project_spec)
+2026-02-28 18:40:13,435 INFO agent.graph.workflow: [WORKFLOW] traverse_sharepoint (mock): releases=1
+2026-02-28 18:40:13,436 INFO agent.graph.workflow: [WORKFLOW] traverse_sharepoint (mock): returned 1 release file lists
+2026-02-28 18:40:13,436 INFO agent.graph.workflow: [WORKFLOW] run_validations: has_spec=True has_files=True has_classified=True
+2026-02-28 18:40:13,456 INFO agent.graph.workflow: [WORKFLOW] aggregate_result: ran validate_project fallback, releases=1
+2026-02-28 18:40:13,456 INFO agent.graph.workflow: Aggregate result: overall=PASS, releases=1, pass=1 warn=0 fail=0
+2026-02-28 18:40:13,459 INFO agent.api.server: Report saved to C:\Users\HanDT\Downloads\AI-agent-master\AI-agent-master\reports\PQA_Report_20260228_184013.json
+2026-02-28 18:40:13,469 INFO agent.governance.audit_log: Validation log saved: run_id=66555d8c-c666-4fe4-895c-d2ee38def7ab project=DEMOPROJECT release=Release 1 – DD status=PASS
+2026-02-28 18:40:31,254 INFO agent.graph.workflow: [WORKFLOW] parse_input_llm: input_text=Tên dự án: DEMO2
+Thời gian thực hiện: 01/01/2026 – 12/06/2026
+Scope: DD, Coding, UT, IT, ST
+MỐC RELE
+2026-02-28 18:40:31,254 INFO agent.llm.parsers: [PARSER] LLM config: api_key=EMPTY, model=gemini-4-gemini-3-flash-preview, base_url=https://llm-gateway.rikkei.org
+2026-02-28 18:40:31,254 INFO agent.llm.parsers: [PARSER] Using FALLBACK (no LLM_API_KEY)
+2026-02-28 18:40:31,255 INFO agent.llm.parsers: [PARSER] Fallback result: project_name=DEMO2, releases=3
+2026-02-28 18:40:31,255 INFO agent.graph.workflow: [WORKFLOW] Parsed spec: project_name=DEMO2, releases=3
+2026-02-28 18:40:31,255 INFO agent.graph.workflow: [WORKFLOW] validate_project_spec: need_more_info=False, missing=[]
+2026-02-28 18:40:31,255 INFO agent.graph.workflow: [WORKFLOW] Spec complete -> traverse_sharepoint
+2026-02-28 18:40:31,255 INFO agent.graph.workflow: [WORKFLOW] check_if_spec_complete -> continue_processing (has project_spec)
+2026-02-28 18:40:31,256 INFO agent.graph.workflow: [WORKFLOW] Project not found: DEMO2 -> REQUEST_MORE_INFO
+2026-02-28 18:40:31,257 INFO agent.graph.workflow: [WORKFLOW] Returning REQUEST_MORE_INFO to caller
+2026-02-28 18:40:36,160 INFO agent.graph.workflow: [WORKFLOW] parse_input_llm: input_text=Tên dự án: DEMOPROJECT
+Thời gian thực hiện: 01/01/2026 – 12/06/2026
+Scope: DD, Coding, UT, IT, ST
+MỐ
+2026-02-28 18:40:36,160 INFO agent.llm.parsers: [PARSER] LLM config: api_key=EMPTY, model=gemini-4-gemini-3-flash-preview, base_url=https://llm-gateway.rikkei.org
+2026-02-28 18:40:36,161 INFO agent.llm.parsers: [PARSER] Using FALLBACK (no LLM_API_KEY)
+2026-02-28 18:40:36,161 INFO agent.llm.parsers: [PARSER] Fallback result: project_name=DEMOPROJECT, releases=3
+2026-02-28 18:40:36,162 INFO agent.graph.workflow: [WORKFLOW] Parsed spec: project_name=DEMOPROJECT, releases=3
+2026-02-28 18:40:36,162 INFO agent.graph.workflow: [WORKFLOW] validate_project_spec: need_more_info=False, missing=[]
+2026-02-28 18:40:36,162 INFO agent.graph.workflow: [WORKFLOW] Spec complete -> traverse_sharepoint
+2026-02-28 18:40:36,162 INFO agent.graph.workflow: [WORKFLOW] check_if_spec_complete -> continue_processing (has project_spec)
+2026-02-28 18:40:36,163 INFO agent.graph.workflow: [WORKFLOW] traverse_sharepoint (mock): releases=3
+2026-02-28 18:40:36,165 INFO agent.graph.workflow: [WORKFLOW] traverse_sharepoint (mock): returned 3 release file lists
+2026-02-28 18:40:36,165 INFO agent.graph.workflow: [WORKFLOW] run_validations: has_spec=True has_files=True has_classified=True
+2026-02-28 18:40:36,166 INFO agent.graph.workflow: [WORKFLOW] aggregate_result: ran validate_project fallback, releases=3
+2026-02-28 18:40:36,166 INFO agent.graph.workflow: Aggregate result: overall=PASS, releases=3, pass=3 warn=0 fail=0
+2026-02-28 18:40:36,169 INFO agent.api.server: Report saved to C:\Users\HanDT\Downloads\AI-agent-master\AI-agent-master\reports\PQA_Report_20260228_184036.json
+2026-02-28 18:40:36,179 INFO agent.governance.audit_log: Validation log saved: run_id=ffc5aa0c-4708-4acc-aa73-86bb08dca145 project=DEMOPROJECT release=Release 1 – DD status=PASS
+2026-02-28 18:41:20,922 INFO agent.graph.workflow: [WORKFLOW] parse_input_llm: input_text=Tên dự án: Demo
+Thời gian thực hiện: 01/01/2026 – 12/06/2026
+Scope: DD, Coding, UT, IT, ST
+MỐC RELEA
+2026-02-28 18:41:20,922 INFO agent.llm.parsers: [PARSER] LLM config: api_key=EMPTY, model=gemini-4-gemini-3-flash-preview, base_url=https://llm-gateway.rikkei.org
+2026-02-28 18:41:20,922 INFO agent.llm.parsers: [PARSER] Using FALLBACK (no LLM_API_KEY)
+2026-02-28 18:41:20,922 INFO agent.llm.parsers: [PARSER] Fallback result: project_name=Demo, releases=3
+2026-02-28 18:41:20,923 INFO agent.graph.workflow: [WORKFLOW] Parsed spec: project_name=Demo, releases=3
+2026-02-28 18:41:20,923 INFO agent.graph.workflow: [WORKFLOW] validate_project_spec: need_more_info=False, missing=[]
+2026-02-28 18:41:20,923 INFO agent.graph.workflow: [WORKFLOW] Spec complete -> traverse_sharepoint
+2026-02-28 18:41:20,923 INFO agent.graph.workflow: [WORKFLOW] check_if_spec_complete -> continue_processing (has project_spec)
+2026-02-28 18:41:20,924 INFO agent.graph.workflow: [WORKFLOW] traverse_sharepoint (mock): releases=3
+2026-02-28 18:41:20,924 INFO agent.graph.workflow: [WORKFLOW] traverse_sharepoint (mock): returned 3 release file lists
+2026-02-28 18:41:20,925 INFO agent.graph.workflow: [WORKFLOW] run_validations: has_spec=True has_files=True has_classified=True
+2026-02-28 18:41:20,925 INFO agent.graph.workflow: [WORKFLOW] aggregate_result: ran validate_project fallback, releases=3
+2026-02-28 18:41:20,925 INFO agent.graph.workflow: Aggregate result: overall=FAIL, releases=3, pass=0 warn=0 fail=3
+2026-02-28 18:41:20,929 INFO agent.api.server: Report saved to C:\Users\HanDT\Downloads\AI-agent-master\AI-agent-master\reports\PQA_Report_20260228_184120.json
+2026-02-28 18:41:20,938 INFO agent.governance.audit_log: Validation log saved: run_id=4d887a75-db94-4978-b868-14d800933c31 project=Demo release=Release 1 – DD status=FAIL
+2026-02-28 18:42:51,503 INFO agent.graph.workflow: [WORKFLOW] parse_input_llm: input_text=Tên dự án: Demo
+Thời gian thực hiện: 01/01/2026 – 12/06/2026
+Scope: DD, Coding, UT, IT, ST
+MỐC RELEA
+2026-02-28 18:42:51,503 INFO agent.llm.parsers: [PARSER] LLM config: api_key=EMPTY, model=gemini-4-gemini-3-flash-preview, base_url=https://llm-gateway.rikkei.org
+2026-02-28 18:42:51,504 INFO agent.llm.parsers: [PARSER] Using FALLBACK (no LLM_API_KEY)
+2026-02-28 18:42:51,504 INFO agent.llm.parsers: [PARSER] Fallback result: project_name=Demo, releases=3
+2026-02-28 18:42:51,504 INFO agent.graph.workflow: [WORKFLOW] Parsed spec: project_name=Demo, releases=3
+2026-02-28 18:42:51,504 INFO agent.graph.workflow: [WORKFLOW] validate_project_spec: need_more_info=False, missing=[]
+2026-02-28 18:42:51,504 INFO agent.graph.workflow: [WORKFLOW] Spec complete -> traverse_sharepoint
+2026-02-28 18:42:51,504 INFO agent.graph.workflow: [WORKFLOW] check_if_spec_complete -> continue_processing (has project_spec)
+2026-02-28 18:42:51,505 INFO agent.graph.workflow: [WORKFLOW] traverse_sharepoint (mock): releases=3
+2026-02-28 18:42:51,506 INFO agent.graph.workflow: [WORKFLOW] traverse_sharepoint (mock): returned 3 release file lists
+2026-02-28 18:42:51,506 INFO agent.graph.workflow: [WORKFLOW] run_validations: has_spec=True has_files=True has_classified=True
+2026-02-28 18:42:51,508 INFO agent.graph.workflow: [WORKFLOW] aggregate_result: ran validate_project fallback, releases=3
+2026-02-28 18:42:51,508 INFO agent.graph.workflow: Aggregate result: overall=FAIL, releases=3, pass=0 warn=0 fail=3
+2026-02-28 18:42:51,512 INFO agent.api.server: Report saved to C:\Users\HanDT\Downloads\AI-agent-master\AI-agent-master\reports\PQA_Report_20260228_184251.json
+2026-02-28 18:42:51,524 INFO agent.governance.audit_log: Validation log saved: run_id=b9d0b966-1d05-4e3b-9d4e-ab88c2c8b46d project=Demo release=Release 1 – DD status=FAIL
+2026-02-28 18:43:48,098 INFO agent.release_alert.service: Release alert email sent to ['handt@rikkeisoft.com']
+2026-02-28 18:45:54,755 INFO apscheduler.scheduler: Scheduler has been shut down
+2026-02-28 18:47:38,474 INFO apscheduler.scheduler: Scheduler started
+2026-02-28 18:47:38,475 INFO agent.release_alert.scheduler: APScheduler started for release alert reminders
+2026-02-28 18:47:47,384 INFO agent.release_alert.database: Database engine created: sqlite:///./release_alert.db
+2026-02-28 18:47:47,385 INFO agent.release_alert.database: Database engine created: sqlite:///./release_alert.db
+2026-02-28 18:47:56,493 INFO agent.graph.workflow: [WORKFLOW] parse_input_llm: input_text=Tên dự án: Demo
+Thời gian thực hiện: 01/01/2026 – 12/06/2026
+Scope: DD, Coding, UT, IT, ST
+MỐC RELEA
+2026-02-28 18:47:56,493 INFO agent.llm.parsers: [PARSER] LLM config: api_key=EMPTY, model=gemini-4-gemini-3-flash-preview, base_url=https://llm-gateway.rikkei.org
+2026-02-28 18:47:56,493 INFO agent.llm.parsers: [PARSER] Using FALLBACK (no LLM_API_KEY)
+2026-02-28 18:47:56,495 INFO agent.llm.parsers: [PARSER] Fallback result: project_name=Demo, releases=3
+2026-02-28 18:47:56,497 INFO agent.graph.workflow: [WORKFLOW] Parsed spec: project_name=Demo, releases=3
+2026-02-28 18:47:56,497 INFO agent.graph.workflow: [WORKFLOW] validate_project_spec: need_more_info=False, missing=[]
+2026-02-28 18:47:56,497 INFO agent.graph.workflow: [WORKFLOW] Spec complete -> traverse_sharepoint
+2026-02-28 18:47:56,498 INFO agent.graph.workflow: [WORKFLOW] check_if_spec_complete -> continue_processing (has project_spec)
+2026-02-28 18:47:56,499 INFO agent.graph.workflow: [WORKFLOW] traverse_sharepoint (mock): releases=3
+2026-02-28 18:47:56,500 INFO agent.graph.workflow: [WORKFLOW] traverse_sharepoint (mock): returned 3 release file lists
+2026-02-28 18:47:56,501 INFO agent.graph.workflow: [WORKFLOW] run_validations: has_spec=True has_files=True has_classified=True
+2026-02-28 18:47:56,523 INFO agent.graph.workflow: [WORKFLOW] aggregate_result: ran validate_project fallback, releases=3
+2026-02-28 18:47:56,524 INFO agent.graph.workflow: Aggregate result: overall=FAIL, releases=3, pass=0 warn=0 fail=3
+2026-02-28 18:47:56,529 INFO agent.api.server: Report saved to C:\Users\HanDT\Downloads\AI-agent-master\AI-agent-master\reports\PQA_Report_20260228_184756.json
+2026-02-28 18:47:56,543 INFO agent.governance.audit_log: Validation log saved: run_id=74168854-1328-47b4-a61e-7d7e2d1fb542 project=Demo release=Release 1 – DD status=FAIL
+2026-02-28 18:53:41,343 INFO apscheduler.scheduler: Scheduler has been shut down
+2026-02-28 18:53:47,578 INFO apscheduler.scheduler: Scheduler started
+2026-02-28 18:53:47,579 INFO agent.release_alert.scheduler: APScheduler started for release alert reminders
+2026-02-28 18:53:59,756 INFO agent.release_alert.database: Database engine created: sqlite:///./release_alert.db
+2026-02-28 18:53:59,756 INFO agent.release_alert.database: Database engine created: sqlite:///./release_alert.db
+2026-02-28 18:56:19,848 INFO apscheduler.scheduler: Scheduler has been shut down
+2026-02-28 18:56:25,320 INFO apscheduler.scheduler: Scheduler started
+2026-02-28 18:56:25,321 INFO agent.release_alert.scheduler: APScheduler started for release alert reminders
+2026-02-28 18:56:29,729 INFO agent.release_alert.database: Database engine created: sqlite:///./release_alert.db
+2026-02-28 18:56:29,729 INFO agent.release_alert.database: Database engine created: sqlite:///./release_alert.db
+2026-02-28 18:56:49,488 INFO agent.llm.parsers: [PARSER] LLM config: api_key=EMPTY, model=gemini-4-gemini-3-flash-preview, base_url=https://llm-gateway.rikkei.org
+2026-02-28 18:56:49,489 INFO agent.llm.parsers: [PARSER] Using FALLBACK (no LLM_API_KEY)
+2026-02-28 18:56:49,491 INFO agent.llm.parsers: [PARSER] Fallback result: project_name=DEMOPROJECT, releases=3
+2026-02-28 18:56:49,516 INFO agent.graph.workflow: [WORKFLOW] parse_input_llm: input_text=Tên dự án: DEMOPROJECT
+Thời gian thực hiện: 01/01/2026 – 12/06/2026
+Scope: DD, Coding, UT, IT, ST
+MỐ
+2026-02-28 18:56:49,516 INFO agent.llm.parsers: [PARSER] LLM config: api_key=EMPTY, model=gemini-4-gemini-3-flash-preview, base_url=https://llm-gateway.rikkei.org
+2026-02-28 18:56:49,516 INFO agent.llm.parsers: [PARSER] Using FALLBACK (no LLM_API_KEY)
+2026-02-28 18:56:49,517 INFO agent.llm.parsers: [PARSER] Fallback result: project_name=DEMOPROJECT, releases=3
+2026-02-28 18:56:49,517 INFO agent.graph.workflow: [WORKFLOW] Parsed spec: project_name=DEMOPROJECT, releases=3
+2026-02-28 18:56:49,517 INFO agent.graph.workflow: [WORKFLOW] validate_project_spec: need_more_info=False, missing=[]
+2026-02-28 18:56:49,517 INFO agent.graph.workflow: [WORKFLOW] Spec complete -> traverse_sharepoint
+2026-02-28 18:56:49,517 INFO agent.graph.workflow: [WORKFLOW] check_if_spec_complete -> continue_processing (has project_spec)
+2026-02-28 18:56:49,519 INFO agent.graph.workflow: [WORKFLOW] traverse_sharepoint (mock): releases=3
+2026-02-28 18:56:49,521 INFO agent.graph.workflow: [WORKFLOW] traverse_sharepoint (mock): returned 3 release file lists
+2026-02-28 18:56:49,523 INFO agent.graph.workflow: [WORKFLOW] run_validations: has_spec=True has_files=True has_classified=True
+2026-02-28 18:56:49,553 INFO agent.graph.workflow: [WORKFLOW] aggregate_result: ran validate_project fallback, releases=3
+2026-02-28 18:56:49,553 INFO agent.graph.workflow: Aggregate result: overall=PASS, releases=3, pass=3 warn=0 fail=0
+2026-02-28 18:56:49,556 INFO agent.api.server: Report saved to C:\Users\HanDT\Downloads\AI-agent-master\AI-agent-master\reports\PQA_Report_20260228_185649.json
+2026-02-28 18:56:49,569 INFO agent.governance.audit_log: Validation log saved: run_id=590e1dc8-baa4-475c-956a-6c61b1282c6f project=DEMOPROJECT release=Release 1 – DD status=PASS
+2026-02-28 18:56:59,516 INFO agent.llm.parsers: [PARSER] LLM config: api_key=EMPTY, model=gemini-4-gemini-3-flash-preview, base_url=https://llm-gateway.rikkei.org
+2026-02-28 18:56:59,516 INFO agent.llm.parsers: [PARSER] Using FALLBACK (no LLM_API_KEY)
+2026-02-28 18:56:59,517 INFO agent.llm.parsers: [PARSER] Fallback result: project_name=Demo, releases=3
+2026-02-28 18:57:27,815 INFO agent.llm.parsers: [PARSER] LLM config: api_key=EMPTY, model=gemini-4-gemini-3-flash-preview, base_url=https://llm-gateway.rikkei.org
+2026-02-28 18:57:27,816 INFO agent.llm.parsers: [PARSER] Using FALLBACK (no LLM_API_KEY)
+2026-02-28 18:57:27,816 INFO agent.llm.parsers: [PARSER] Fallback result: project_name=Demo, releases=3
+2026-02-28 18:57:27,817 INFO agent.graph.workflow: [WORKFLOW] parse_input_llm: input_text=Tên dự án: Demo
+Thời gian thực hiện: 01/01/2026 – 12/06/2026
+Scope: DD, Coding, UT, IT, ST
+MỐC RELEA
+2026-02-28 18:57:27,818 INFO agent.llm.parsers: [PARSER] LLM config: api_key=EMPTY, model=gemini-4-gemini-3-flash-preview, base_url=https://llm-gateway.rikkei.org
+2026-02-28 18:57:27,818 INFO agent.llm.parsers: [PARSER] Using FALLBACK (no LLM_API_KEY)
+2026-02-28 18:57:27,818 INFO agent.llm.parsers: [PARSER] Fallback result: project_name=Demo, releases=3
+2026-02-28 18:57:27,818 INFO agent.graph.workflow: [WORKFLOW] Parsed spec: project_name=Demo, releases=3
+2026-02-28 18:57:27,818 INFO agent.graph.workflow: [WORKFLOW] validate_project_spec: need_more_info=False, missing=[]
+2026-02-28 18:57:27,818 INFO agent.graph.workflow: [WORKFLOW] Spec complete -> traverse_sharepoint
+2026-02-28 18:57:27,819 INFO agent.graph.workflow: [WORKFLOW] check_if_spec_complete -> continue_processing (has project_spec)
+2026-02-28 18:57:27,819 INFO agent.graph.workflow: [WORKFLOW] traverse_sharepoint (mock): releases=3
+2026-02-28 18:57:27,820 INFO agent.graph.workflow: [WORKFLOW] traverse_sharepoint (mock): returned 3 release file lists
+2026-02-28 18:57:27,820 INFO agent.graph.workflow: [WORKFLOW] run_validations: has_spec=True has_files=True has_classified=True
+2026-02-28 18:57:27,821 INFO agent.graph.workflow: [WORKFLOW] aggregate_result: ran validate_project fallback, releases=3
+2026-02-28 18:57:27,822 INFO agent.graph.workflow: Aggregate result: overall=FAIL, releases=3, pass=0 warn=0 fail=3
+2026-02-28 18:57:27,827 INFO agent.api.server: Report saved to C:\Users\HanDT\Downloads\AI-agent-master\AI-agent-master\reports\PQA_Report_20260228_185727.json
+2026-02-28 18:57:27,836 INFO agent.governance.audit_log: Validation log saved: run_id=bb7b52d0-5ece-4eec-9eee-6c521db60abb project=Demo release=Release 1 – DD status=FAIL
+2026-02-28 18:57:52,885 INFO agent.llm.parsers: [PARSER] LLM config: api_key=EMPTY, model=gemini-4-gemini-3-flash-preview, base_url=https://llm-gateway.rikkei.org
+2026-02-28 18:57:52,886 INFO agent.llm.parsers: [PARSER] Using FALLBACK (no LLM_API_KEY)
+2026-02-28 18:57:52,886 INFO agent.llm.parsers: [PARSER] Fallback result: project_name=DEMOPROJ, releases=3
+2026-02-28 18:58:02,853 INFO agent.llm.parsers: [PARSER] LLM config: api_key=EMPTY, model=gemini-4-gemini-3-flash-preview, base_url=https://llm-gateway.rikkei.org
+2026-02-28 18:58:02,854 INFO agent.llm.parsers: [PARSER] Using FALLBACK (no LLM_API_KEY)
+2026-02-28 18:58:02,854 INFO agent.llm.parsers: [PARSER] Fallback result: project_name=Demo, releases=3
+2026-02-28 18:58:02,855 INFO agent.graph.workflow: [WORKFLOW] parse_input_llm: input_text=Tên dự án: Demo
+Thời gian thực hiện: 01/01/2026 – 12/06/2026
+Scope: DD, Coding, UT, IT, ST
+MỐC RELEA
+2026-02-28 18:58:02,855 INFO agent.llm.parsers: [PARSER] LLM config: api_key=EMPTY, model=gemini-4-gemini-3-flash-preview, base_url=https://llm-gateway.rikkei.org
+2026-02-28 18:58:02,856 INFO agent.llm.parsers: [PARSER] Using FALLBACK (no LLM_API_KEY)
+2026-02-28 18:58:02,856 INFO agent.llm.parsers: [PARSER] Fallback result: project_name=Demo, releases=3
+2026-02-28 18:58:02,856 INFO agent.graph.workflow: [WORKFLOW] Parsed spec: project_name=Demo, releases=3
+2026-02-28 18:58:02,856 INFO agent.graph.workflow: [WORKFLOW] validate_project_spec: need_more_info=False, missing=[]
+2026-02-28 18:58:02,856 INFO agent.graph.workflow: [WORKFLOW] Spec complete -> traverse_sharepoint
+2026-02-28 18:58:02,856 INFO agent.graph.workflow: [WORKFLOW] check_if_spec_complete -> continue_processing (has project_spec)
+2026-02-28 18:58:02,857 INFO agent.graph.workflow: [WORKFLOW] traverse_sharepoint (mock): releases=3
+2026-02-28 18:58:02,858 INFO agent.graph.workflow: [WORKFLOW] traverse_sharepoint (mock): returned 3 release file lists
+2026-02-28 18:58:02,858 INFO agent.graph.workflow: [WORKFLOW] run_validations: has_spec=True has_files=True has_classified=True
+2026-02-28 18:58:02,860 INFO agent.graph.workflow: [WORKFLOW] aggregate_result: ran validate_project fallback, releases=3
+2026-02-28 18:58:02,860 INFO agent.graph.workflow: Aggregate result: overall=FAIL, releases=3, pass=0 warn=0 fail=3
+2026-02-28 18:58:02,864 INFO agent.api.server: Report saved to C:\Users\HanDT\Downloads\AI-agent-master\AI-agent-master\reports\PQA_Report_20260228_185802.json
+2026-02-28 18:58:02,874 INFO agent.governance.audit_log: Validation log saved: run_id=a00eab66-fc0c-46fb-85d4-e7af290c5cc4 project=Demo release=Release 1 – DD status=FAIL
+2026-02-28 18:58:47,296 INFO apscheduler.scheduler: Scheduler has been shut down
+2026-02-28 18:58:51,880 INFO apscheduler.scheduler: Scheduler started
+2026-02-28 18:58:51,881 INFO agent.release_alert.scheduler: APScheduler started for release alert reminders
+2026-02-28 19:00:54,683 INFO apscheduler.scheduler: Scheduler has been shut down
+2026-02-28 19:01:37,529 INFO apscheduler.scheduler: Scheduler started
+2026-02-28 19:01:37,530 INFO agent.release_alert.scheduler: APScheduler started for release alert reminders
+2026-02-28 19:01:56,910 INFO agent.release_alert.database: Database engine created: sqlite:///./release_alert.db
+2026-02-28 19:01:56,910 INFO agent.release_alert.database: Database engine created: sqlite:///./release_alert.db
+2026-02-28 19:02:23,523 INFO agent.llm.parsers: [PARSER] LLM config: api_key=EMPTY, model=gemini-4-gemini-3-flash-preview, base_url=https://llm-gateway.rikkei.org
+2026-02-28 19:02:23,523 INFO agent.llm.parsers: [PARSER] Using FALLBACK (no LLM_API_KEY)
+2026-02-28 19:02:23,526 INFO agent.llm.parsers: [PARSER] Fallback result: project_name=Demo, releases=3
+2026-02-28 19:02:23,561 INFO agent.graph.workflow: [WORKFLOW] parse_input_llm: input_text=Tên dự án: Demo
+Thời gian thực hiện: 01/01/2026 – 12/06/2026
+Scope: DD, Coding, UT, IT, ST
+MỐC RELEA
+2026-02-28 19:02:23,561 INFO agent.llm.parsers: [PARSER] LLM config: api_key=EMPTY, model=gemini-4-gemini-3-flash-preview, base_url=https://llm-gateway.rikkei.org
+2026-02-28 19:02:23,562 INFO agent.llm.parsers: [PARSER] Using FALLBACK (no LLM_API_KEY)
+2026-02-28 19:02:23,562 INFO agent.llm.parsers: [PARSER] Fallback result: project_name=Demo, releases=3
+2026-02-28 19:02:23,564 INFO agent.graph.workflow: [WORKFLOW] Parsed spec: project_name=Demo, releases=3
+2026-02-28 19:02:23,565 INFO agent.graph.workflow: [WORKFLOW] validate_project_spec: need_more_info=False, missing=[]
+2026-02-28 19:02:23,565 INFO agent.graph.workflow: [WORKFLOW] Spec complete -> traverse_sharepoint
+2026-02-28 19:02:23,566 INFO agent.graph.workflow: [WORKFLOW] check_if_spec_complete -> continue_processing (has project_spec)
+2026-02-28 19:02:23,567 INFO agent.graph.workflow: [WORKFLOW] traverse_sharepoint (mock): releases=3
+2026-02-28 19:02:23,568 INFO agent.graph.workflow: [WORKFLOW] traverse_sharepoint (mock): returned 3 release file lists
+2026-02-28 19:02:23,569 INFO agent.graph.workflow: [WORKFLOW] run_validations: has_spec=True has_files=True has_classified=True
+2026-02-28 19:02:23,604 INFO agent.graph.workflow: [WORKFLOW] aggregate_result: ran validate_project fallback, releases=3
+2026-02-28 19:02:23,605 INFO agent.graph.workflow: Aggregate result: overall=FAIL, releases=3, pass=0 warn=0 fail=3
+2026-02-28 19:02:23,608 INFO agent.api.server: Report saved to C:\Users\HanDT\Downloads\AI-agent-master\AI-agent-master\reports\PQA_Report_20260228_190223.json
+2026-02-28 19:02:23,621 INFO agent.governance.audit_log: Validation log saved: run_id=c52d4cad-c5a4-4c10-aa46-c84809d2eb77 project=Demo release=Release 1 – DD status=FAIL
+2026-02-28 19:02:44,981 INFO apscheduler.scheduler: Scheduler has been shut down
+2026-02-28 19:02:49,061 INFO apscheduler.scheduler: Scheduler started
+2026-02-28 19:02:49,062 INFO agent.release_alert.scheduler: APScheduler started for release alert reminders
+2026-02-28 19:03:08,120 INFO agent.release_alert.database: Database engine created: sqlite:///./release_alert.db
+2026-02-28 19:03:08,121 INFO agent.release_alert.database: Database engine created: sqlite:///./release_alert.db
+2026-02-28 19:03:15,186 INFO agent.llm.parsers: [PARSER] LLM config: api_key=EMPTY, model=gemini-4-gemini-3-flash-preview, base_url=https://llm-gateway.rikkei.org
+2026-02-28 19:03:15,186 INFO agent.llm.parsers: [PARSER] Using FALLBACK (no LLM_API_KEY)
+2026-02-28 19:03:15,187 INFO agent.llm.parsers: [PARSER] Fallback result: project_name=Demo, releases=3
+2026-02-28 19:03:15,205 INFO agent.graph.workflow: [WORKFLOW] parse_input_llm: input_text=Tên dự án: Demo
+Thời gian thực hiện: 01/01/2026 – 12/06/2026
+Scope: DD, Coding, UT, IT, ST
+MỐC RELEA
+2026-02-28 19:03:15,205 INFO agent.llm.parsers: [PARSER] LLM config: api_key=EMPTY, model=gemini-4-gemini-3-flash-preview, base_url=https://llm-gateway.rikkei.org
+2026-02-28 19:03:15,206 INFO agent.llm.parsers: [PARSER] Using FALLBACK (no LLM_API_KEY)
+2026-02-28 19:03:15,206 INFO agent.llm.parsers: [PARSER] Fallback result: project_name=Demo, releases=3
+2026-02-28 19:03:15,206 INFO agent.graph.workflow: [WORKFLOW] Parsed spec: project_name=Demo, releases=3
+2026-02-28 19:03:15,206 INFO agent.graph.workflow: [WORKFLOW] validate_project_spec: need_more_info=False, missing=[]
+2026-02-28 19:03:15,206 INFO agent.graph.workflow: [WORKFLOW] Spec complete -> traverse_sharepoint
+2026-02-28 19:03:15,207 INFO agent.graph.workflow: [WORKFLOW] check_if_spec_complete -> continue_processing (has project_spec)
+2026-02-28 19:03:15,207 INFO agent.graph.workflow: [WORKFLOW] traverse_sharepoint (mock): releases=3
+2026-02-28 19:03:15,208 INFO agent.graph.workflow: [WORKFLOW] traverse_sharepoint (mock): returned 3 release file lists
+2026-02-28 19:03:15,210 INFO agent.graph.workflow: [WORKFLOW] run_validations: has_spec=True has_files=True has_classified=True
+2026-02-28 19:03:15,219 INFO agent.graph.workflow: [WORKFLOW] aggregate_result: ran validate_project fallback, releases=3
+2026-02-28 19:03:15,219 INFO agent.graph.workflow: Aggregate result: overall=FAIL, releases=3, pass=0 warn=0 fail=3
+2026-02-28 19:03:15,222 INFO agent.api.server: Report saved to C:\Users\HanDT\Downloads\AI-agent-master\AI-agent-master\reports\PQA_Report_20260228_190315.json
+2026-02-28 19:03:15,232 INFO agent.governance.audit_log: Validation log saved: run_id=7d2ded66-11da-4f16-b1c2-77ba764f2499 project=Demo release=Release 1 – DD status=FAIL
+2026-02-28 19:03:32,224 INFO agent.llm.parsers: [PARSER] LLM config: api_key=EMPTY, model=gemini-4-gemini-3-flash-preview, base_url=https://llm-gateway.rikkei.org
+2026-02-28 19:03:32,224 INFO agent.llm.parsers: [PARSER] Using FALLBACK (no LLM_API_KEY)
+2026-02-28 19:03:32,225 INFO agent.llm.parsers: [PARSER] Fallback result: project_name=DEMOPROJECT, releases=3
+2026-02-28 19:03:32,225 INFO agent.graph.workflow: [WORKFLOW] parse_input_llm: input_text=Tên dự án: DEMOPROJECT
+Thời gian thực hiện: 01/01/2026 – 12/06/2026
+Scope: DD, Coding, UT, IT, ST
+MỐ
+2026-02-28 19:03:32,226 INFO agent.llm.parsers: [PARSER] LLM config: api_key=EMPTY, model=gemini-4-gemini-3-flash-preview, base_url=https://llm-gateway.rikkei.org
+2026-02-28 19:03:32,226 INFO agent.llm.parsers: [PARSER] Using FALLBACK (no LLM_API_KEY)
+2026-02-28 19:03:32,226 INFO agent.llm.parsers: [PARSER] Fallback result: project_name=DEMOPROJECT, releases=3
+2026-02-28 19:03:32,227 INFO agent.graph.workflow: [WORKFLOW] Parsed spec: project_name=DEMOPROJECT, releases=3
+2026-02-28 19:03:32,227 INFO agent.graph.workflow: [WORKFLOW] validate_project_spec: need_more_info=False, missing=[]
+2026-02-28 19:03:32,227 INFO agent.graph.workflow: [WORKFLOW] Spec complete -> traverse_sharepoint
+2026-02-28 19:03:32,227 INFO agent.graph.workflow: [WORKFLOW] check_if_spec_complete -> continue_processing (has project_spec)
+2026-02-28 19:03:32,229 INFO agent.graph.workflow: [WORKFLOW] traverse_sharepoint (mock): releases=3
+2026-02-28 19:03:32,230 INFO agent.graph.workflow: [WORKFLOW] traverse_sharepoint (mock): returned 3 release file lists
+2026-02-28 19:03:32,231 INFO agent.graph.workflow: [WORKFLOW] run_validations: has_spec=True has_files=True has_classified=True
+2026-02-28 19:03:32,232 INFO agent.graph.workflow: [WORKFLOW] aggregate_result: ran validate_project fallback, releases=3
+2026-02-28 19:03:32,232 INFO agent.graph.workflow: Aggregate result: overall=PASS, releases=3, pass=3 warn=0 fail=0
+2026-02-28 19:03:32,236 INFO agent.api.server: Report saved to C:\Users\HanDT\Downloads\AI-agent-master\AI-agent-master\reports\PQA_Report_20260228_190332.json
+2026-02-28 19:03:32,248 INFO agent.governance.audit_log: Validation log saved: run_id=c623d84e-5322-45dd-9d36-5fe2b99564fe project=DEMOPROJECT release=Release 1 – DD status=PASS
+2026-02-28 19:04:58,444 INFO agent.release_alert.service: Release alert email sent to ['handt@rikkeisoft.com']
+2026-02-28 19:06:13,179 INFO agent.llm.parsers: [PARSER] LLM config: api_key=EMPTY, model=gemini-4-gemini-3-flash-preview, base_url=https://llm-gateway.rikkei.org
+2026-02-28 19:06:13,179 INFO agent.llm.parsers: [PARSER] Using FALLBACK (no LLM_API_KEY)
+2026-02-28 19:06:13,179 INFO agent.llm.parsers: [PARSER] Fallback result: project_name=Demo, releases=1
+2026-02-28 19:06:13,180 INFO agent.graph.workflow: [WORKFLOW] parse_input_llm: input_text=Tên dự án: Demo
+Thời gian thực hiện: 01/01/2026 – 12/06/2026
+Scope: DD, Coding, UT, IT, ST
+MỐC RELEA
+2026-02-28 19:06:13,180 INFO agent.llm.parsers: [PARSER] LLM config: api_key=EMPTY, model=gemini-4-gemini-3-flash-preview, base_url=https://llm-gateway.rikkei.org
+2026-02-28 19:06:13,180 INFO agent.llm.parsers: [PARSER] Using FALLBACK (no LLM_API_KEY)
+2026-02-28 19:06:13,180 INFO agent.llm.parsers: [PARSER] Fallback result: project_name=Demo, releases=1
+2026-02-28 19:06:13,182 INFO agent.graph.workflow: [WORKFLOW] Parsed spec: project_name=Demo, releases=1
+2026-02-28 19:06:13,182 INFO agent.graph.workflow: [WORKFLOW] validate_project_spec: need_more_info=False, missing=[]
+2026-02-28 19:06:13,182 INFO agent.graph.workflow: [WORKFLOW] Spec complete -> traverse_sharepoint
+2026-02-28 19:06:13,182 INFO agent.graph.workflow: [WORKFLOW] check_if_spec_complete -> continue_processing (has project_spec)
+2026-02-28 19:06:13,183 INFO agent.graph.workflow: [WORKFLOW] traverse_sharepoint (mock): releases=1
+2026-02-28 19:06:13,183 INFO agent.graph.workflow: [WORKFLOW] traverse_sharepoint (mock): returned 1 release file lists
+2026-02-28 19:06:13,184 INFO agent.graph.workflow: [WORKFLOW] run_validations: has_spec=True has_files=True has_classified=True
+2026-02-28 19:06:13,185 INFO agent.graph.workflow: [WORKFLOW] aggregate_result: ran validate_project fallback, releases=1
+2026-02-28 19:06:13,185 INFO agent.graph.workflow: Aggregate result: overall=FAIL, releases=1, pass=0 warn=0 fail=1
+2026-02-28 19:06:13,188 INFO agent.api.server: Report saved to C:\Users\HanDT\Downloads\AI-agent-master\AI-agent-master\reports\PQA_Report_20260228_190613.json
+2026-02-28 19:06:13,198 INFO agent.governance.audit_log: Validation log saved: run_id=0c035c35-01cc-4d7b-ba96-23132d8fd5cb project=Demo release=Release 1 – DD status=FAIL
+2026-02-28 19:11:11,776 INFO apscheduler.scheduler: Scheduler has been shut down
+2026-02-28 19:20:48,162 INFO apscheduler.scheduler: Scheduler started
+2026-02-28 19:20:48,164 INFO agent.release_alert.scheduler: APScheduler started for release alert reminders
+2026-02-28 19:22:07,127 INFO agent.release_alert.database: Database engine created: sqlite:///./release_alert.db
+2026-02-28 19:22:07,129 INFO agent.release_alert.database: Database engine created: sqlite:///./release_alert.db
+2026-02-28 19:24:37,286 INFO apscheduler.scheduler: Scheduler has been shut down
+2026-02-28 19:24:42,706 INFO apscheduler.scheduler: Scheduler started
+2026-02-28 19:24:42,707 INFO agent.release_alert.scheduler: APScheduler started for release alert reminders
+2026-02-28 19:25:03,729 INFO agent.release_alert.database: Database engine created: sqlite:///./release_alert.db
+2026-02-28 19:25:03,730 INFO agent.release_alert.database: Database engine created: sqlite:///./release_alert.db
+2026-02-28 19:25:16,340 INFO agent.llm.parsers: [PARSER] LLM config: api_key=EMPTY, model=gemini-4-gemini-3-flash-preview, base_url=https://llm-gateway.rikkei.org
+2026-02-28 19:25:16,340 INFO agent.llm.parsers: [PARSER] Using FALLBACK (no LLM_API_KEY)
+2026-02-28 19:25:16,342 INFO agent.llm.parsers: [PARSER] Fallback result: project_name=DEMOPROJECT, releases=0
+2026-02-28 19:25:16,365 INFO agent.graph.workflow: [WORKFLOW] parse_input_llm: input_text=Tên dự án: DEMOPROJECT
+Thời gian thực hiện: 01/01/2026 – 12/06/2026
+Scope: DD, Coding, UT, IT, ST
+MỐ
+2026-02-28 19:25:16,366 INFO agent.llm.parsers: [PARSER] LLM config: api_key=EMPTY, model=gemini-4-gemini-3-flash-preview, base_url=https://llm-gateway.rikkei.org
+2026-02-28 19:25:16,366 INFO agent.llm.parsers: [PARSER] Using FALLBACK (no LLM_API_KEY)
+2026-02-28 19:25:16,366 INFO agent.llm.parsers: [PARSER] Fallback result: project_name=DEMOPROJECT, releases=0
+2026-02-28 19:25:16,367 INFO agent.graph.workflow: [WORKFLOW] Parsed spec: project_name=DEMOPROJECT, releases=0
+2026-02-28 19:25:16,367 INFO agent.graph.workflow: [WORKFLOW] validate_project_spec: need_more_info=True, missing=['Khoảng thời gian thực hiện (từ – đến)', 'Danh sách mốc Release (Release_1, Release_2, ...)', 'Ngày release cho từng mốc', 'Sản phẩm bàn giao (Deliverables) cho từng mốc', 'Scope (DD, Coding, UT, IT, ST)']
+2026-02-28 19:25:16,367 INFO agent.graph.workflow: [WORKFLOW] Returning REQUEST_MORE_INFO
+2026-02-28 19:25:16,368 INFO agent.graph.workflow: [WORKFLOW] check_if_spec_complete -> request_more_info (needs_user_input)
+2026-02-28 19:25:16,368 INFO agent.graph.workflow: [WORKFLOW] Returning REQUEST_MORE_INFO to caller
+2026-02-28 19:25:50,001 INFO agent.llm.parsers: [PARSER] LLM config: api_key=EMPTY, model=gemini-4-gemini-3-flash-preview, base_url=https://llm-gateway.rikkei.org
+2026-02-28 19:25:50,001 INFO agent.llm.parsers: [PARSER] Using FALLBACK (no LLM_API_KEY)
+2026-02-28 19:25:50,001 INFO agent.llm.parsers: [PARSER] Fallback result: project_name=DEMOPROJECT, releases=0
+2026-02-28 19:25:50,002 INFO agent.graph.workflow: [WORKFLOW] parse_input_llm: input_text=Tên dự án: DEMOPROJECT
+Thời gian thực hiện: 01/01/2026 – 12/06/2026
+Scope: DD, Coding, UT, IT, ST
+
+N
+2026-02-28 19:25:50,003 INFO agent.llm.parsers: [PARSER] Fallback result: project_name=DEMOPROJECT, releases=0
+2026-02-28 19:25:50,003 INFO agent.graph.workflow: [WORKFLOW] Used fallback (no LLM, short input): project_name=DEMOPROJECT, releases=0
+2026-02-28 19:25:50,003 INFO agent.graph.workflow: [WORKFLOW] Parsed spec: project_name=DEMOPROJECT, releases=0
+2026-02-28 19:25:50,003 INFO agent.graph.workflow: [WORKFLOW] validate_project_spec: need_more_info=True, missing=['Khoảng thời gian thực hiện (từ – đến)', 'Danh sách mốc Release (Release_1, Release_2, ...)', 'Ngày release cho từng mốc', 'Sản phẩm bàn giao (Deliverables) cho từng mốc', 'Scope (DD, Coding, UT, IT, ST)']
+2026-02-28 19:25:50,003 INFO agent.graph.workflow: [WORKFLOW] Returning REQUEST_MORE_INFO
+2026-02-28 19:25:50,004 INFO agent.graph.workflow: [WORKFLOW] check_if_spec_complete -> request_more_info (needs_user_input)
+2026-02-28 19:25:50,005 INFO agent.graph.workflow: [WORKFLOW] Returning REQUEST_MORE_INFO to caller
+2026-02-28 19:32:05,324 INFO apscheduler.scheduler: Scheduler has been shut down
+2026-02-28 19:34:57,540 INFO apscheduler.scheduler: Scheduler started
+2026-02-28 19:34:57,541 INFO agent.release_alert.scheduler: APScheduler started for release alert reminders
+2026-02-28 19:35:10,772 INFO agent.release_alert.database: Database engine created: sqlite:///./release_alert.db
+2026-02-28 19:35:10,773 INFO agent.release_alert.database: Database engine created: sqlite:///./release_alert.db
+2026-02-28 19:35:22,970 INFO agent.llm.parsers: [PARSER] LLM config: api_key=EMPTY, model=gemini-4-gemini-3-flash-preview, base_url=https://llm-gateway.rikkei.org
+2026-02-28 19:35:22,970 INFO agent.llm.parsers: [PARSER] Using FALLBACK (no LLM_API_KEY)
+2026-02-28 19:35:22,972 INFO agent.llm.parsers: [PARSER] Fallback result: project_name=DEMOPROJECT, releases=1
+2026-02-28 19:35:22,993 INFO agent.graph.workflow: [WORKFLOW] parse_input_llm: input_text=Tên dự án: DEMOPROJECT
+Thời gian thực hiện: 01/01/2026 – 12/06/2026
+Scope: DD, Coding, UT, IT, ST
+MỐ
+2026-02-28 19:35:22,994 INFO agent.llm.parsers: [PARSER] LLM config: api_key=EMPTY, model=gemini-4-gemini-3-flash-preview, base_url=https://llm-gateway.rikkei.org
+2026-02-28 19:35:22,994 INFO agent.llm.parsers: [PARSER] Using FALLBACK (no LLM_API_KEY)
+2026-02-28 19:35:22,995 INFO agent.llm.parsers: [PARSER] Fallback result: project_name=DEMOPROJECT, releases=1
+2026-02-28 19:35:22,996 INFO agent.graph.workflow: [WORKFLOW] Parsed spec: project_name=DEMOPROJECT, releases=1
+2026-02-28 19:35:22,996 INFO agent.graph.workflow: [WORKFLOW] validate_project_spec: need_more_info=False, missing=[]
+2026-02-28 19:35:22,996 INFO agent.graph.workflow: [WORKFLOW] Spec complete -> traverse_sharepoint
+2026-02-28 19:35:22,997 INFO agent.graph.workflow: [WORKFLOW] check_if_spec_complete -> continue_processing (has project_spec)
+2026-02-28 19:35:22,998 INFO agent.graph.workflow: [WORKFLOW] traverse_sharepoint (mock): releases=1
+2026-02-28 19:35:22,999 INFO agent.graph.workflow: [WORKFLOW] traverse_sharepoint (mock): returned 1 release file lists
+2026-02-28 19:35:22,999 INFO agent.graph.workflow: [WORKFLOW] run_validations: has_spec=True has_files=True has_classified=True
+2026-02-28 19:35:23,028 INFO agent.graph.workflow: [WORKFLOW] aggregate_result: ran validate_project fallback, releases=1
+2026-02-28 19:35:23,028 INFO agent.graph.workflow: Aggregate result: overall=PASS, releases=1, pass=1 warn=0 fail=0
+2026-02-28 19:35:23,032 INFO agent.api.server: Report saved to C:\Users\HanDT\Downloads\AI-agent-master\AI-agent-master\reports\PQA_Report_20260228_193523.json
+2026-02-28 19:35:23,043 INFO agent.governance.audit_log: Validation log saved: run_id=3582e429-56d3-428b-adbf-2637e9b1943a project=DEMOPROJECT release=Release 1 – DD status=PASS
+2026-02-28 19:35:32,511 INFO agent.llm.parsers: [PARSER] LLM config: api_key=EMPTY, model=gemini-4-gemini-3-flash-preview, base_url=https://llm-gateway.rikkei.org
+2026-02-28 19:35:32,511 INFO agent.llm.parsers: [PARSER] Using FALLBACK (no LLM_API_KEY)
+2026-02-28 19:35:32,512 INFO agent.llm.parsers: [PARSER] Fallback result: project_name=DEMOPROJECT, releases=1
+2026-02-28 19:35:32,513 INFO agent.graph.workflow: [WORKFLOW] parse_input_llm: input_text=Tên dự án: DEMOPROJECT
+Thời gian thực hiện: 01/01/2026 – 12/06/2026
+Scope: DD, Coding, UT, IT, ST
+MỐ
+2026-02-28 19:35:32,513 INFO agent.llm.parsers: [PARSER] LLM config: api_key=EMPTY, model=gemini-4-gemini-3-flash-preview, base_url=https://llm-gateway.rikkei.org
+2026-02-28 19:35:32,514 INFO agent.llm.parsers: [PARSER] Using FALLBACK (no LLM_API_KEY)
+2026-02-28 19:35:32,514 INFO agent.llm.parsers: [PARSER] Fallback result: project_name=DEMOPROJECT, releases=1
+2026-02-28 19:35:32,514 INFO agent.graph.workflow: [WORKFLOW] Parsed spec: project_name=DEMOPROJECT, releases=1
+2026-02-28 19:35:32,514 INFO agent.graph.workflow: [WORKFLOW] validate_project_spec: need_more_info=True, missing=['Sản phẩm bàn giao cho Release 1']
+2026-02-28 19:35:32,514 INFO agent.graph.workflow: [WORKFLOW] Returning REQUEST_MORE_INFO
+2026-02-28 19:35:32,515 INFO agent.graph.workflow: [WORKFLOW] check_if_spec_complete -> request_more_info (needs_user_input)
+2026-02-28 19:35:32,515 INFO agent.graph.workflow: [WORKFLOW] Returning REQUEST_MORE_INFO to caller
+2026-02-28 19:36:18,336 INFO agent.llm.parsers: [PARSER] LLM config: api_key=EMPTY, model=gemini-4-gemini-3-flash-preview, base_url=https://llm-gateway.rikkei.org
+2026-02-28 19:36:18,336 INFO agent.llm.parsers: [PARSER] Using FALLBACK (no LLM_API_KEY)
+2026-02-28 19:36:18,336 INFO agent.llm.parsers: [PARSER] Fallback result: project_name=DEMOPROJECT, releases=1
+2026-02-28 19:36:18,337 INFO agent.graph.workflow: [WORKFLOW] parse_input_llm: input_text=Tên dự án: DEMOPROJECT
+Thời gian thực hiện: 01/01/2026 – 12/06/2026
+Scope: DD, Coding, UT, IT, ST
+MỐ
+2026-02-28 19:36:18,337 INFO agent.llm.parsers: [PARSER] LLM config: api_key=EMPTY, model=gemini-4-gemini-3-flash-preview, base_url=https://llm-gateway.rikkei.org
+2026-02-28 19:36:18,337 INFO agent.llm.parsers: [PARSER] Using FALLBACK (no LLM_API_KEY)
+2026-02-28 19:36:18,337 INFO agent.llm.parsers: [PARSER] Fallback result: project_name=DEMOPROJECT, releases=1
+2026-02-28 19:36:18,339 INFO agent.graph.workflow: [WORKFLOW] Parsed spec: project_name=DEMOPROJECT, releases=1
+2026-02-28 19:36:18,339 INFO agent.graph.workflow: [WORKFLOW] validate_project_spec: need_more_info=False, missing=[]
+2026-02-28 19:36:18,339 INFO agent.graph.workflow: [WORKFLOW] Spec complete -> traverse_sharepoint
+2026-02-28 19:36:18,339 INFO agent.graph.workflow: [WORKFLOW] check_if_spec_complete -> continue_processing (has project_spec)
+2026-02-28 19:36:18,340 INFO agent.graph.workflow: [WORKFLOW] traverse_sharepoint (mock): releases=1
+2026-02-28 19:36:18,341 INFO agent.graph.workflow: [WORKFLOW] traverse_sharepoint (mock): returned 1 release file lists
+2026-02-28 19:36:18,341 INFO agent.graph.workflow: [WORKFLOW] run_validations: has_spec=True has_files=True has_classified=True
+2026-02-28 19:36:18,342 INFO agent.graph.workflow: [WORKFLOW] aggregate_result: ran validate_project fallback, releases=1
+2026-02-28 19:36:18,342 INFO agent.graph.workflow: Aggregate result: overall=FAIL, releases=1, pass=0 warn=0 fail=1
+2026-02-28 19:36:18,344 INFO agent.api.server: Report saved to C:\Users\HanDT\Downloads\AI-agent-master\AI-agent-master\reports\PQA_Report_20260228_193618.json
+2026-02-28 19:36:18,351 INFO agent.governance.audit_log: Validation log saved: run_id=f021529b-2ee1-483d-bade-bfdaee03425b project=DEMOPROJECT release=Release 2 – Trước UAT status=FAIL
+2026-02-28 19:37:13,349 INFO agent.llm.parsers: [PARSER] LLM config: api_key=EMPTY, model=gemini-4-gemini-3-flash-preview, base_url=https://llm-gateway.rikkei.org
+2026-02-28 19:37:13,350 INFO agent.llm.parsers: [PARSER] Using FALLBACK (no LLM_API_KEY)
+2026-02-28 19:37:13,350 INFO agent.llm.parsers: [PARSER] Fallback result: project_name=DEMOPROJECT, releases=2
+2026-02-28 19:37:13,352 INFO agent.graph.workflow: [WORKFLOW] parse_input_llm: input_text=Tên dự án: DEMOPROJECT
+Thời gian thực hiện: 01/01/2026 – 12/06/2026
+Scope: DD, Coding, UT, IT, ST
+MỐ
+2026-02-28 19:37:13,352 INFO agent.llm.parsers: [PARSER] LLM config: api_key=EMPTY, model=gemini-4-gemini-3-flash-preview, base_url=https://llm-gateway.rikkei.org
+2026-02-28 19:37:13,352 INFO agent.llm.parsers: [PARSER] Using FALLBACK (no LLM_API_KEY)
+2026-02-28 19:37:13,352 INFO agent.llm.parsers: [PARSER] Fallback result: project_name=DEMOPROJECT, releases=2
+2026-02-28 19:37:13,352 INFO agent.graph.workflow: [WORKFLOW] Parsed spec: project_name=DEMOPROJECT, releases=2
+2026-02-28 19:37:13,352 INFO agent.graph.workflow: [WORKFLOW] validate_project_spec: need_more_info=False, missing=[]
+2026-02-28 19:37:13,352 INFO agent.graph.workflow: [WORKFLOW] Spec complete -> traverse_sharepoint
+2026-02-28 19:37:13,353 INFO agent.graph.workflow: [WORKFLOW] check_if_spec_complete -> continue_processing (has project_spec)
+2026-02-28 19:37:13,353 INFO agent.graph.workflow: [WORKFLOW] traverse_sharepoint (mock): releases=2
+2026-02-28 19:37:13,354 INFO agent.graph.workflow: [WORKFLOW] traverse_sharepoint (mock): returned 2 release file lists
+2026-02-28 19:37:13,355 INFO agent.graph.workflow: [WORKFLOW] run_validations: has_spec=True has_files=True has_classified=True
+2026-02-28 19:37:13,355 INFO agent.graph.workflow: [WORKFLOW] aggregate_result: ran validate_project fallback, releases=2
+2026-02-28 19:37:13,356 INFO agent.graph.workflow: Aggregate result: overall=PASS, releases=2, pass=2 warn=0 fail=0
+2026-02-28 19:37:13,358 INFO agent.api.server: Report saved to C:\Users\HanDT\Downloads\AI-agent-master\AI-agent-master\reports\PQA_Report_20260228_193713.json
+2026-02-28 19:37:13,367 INFO agent.governance.audit_log: Validation log saved: run_id=023f9539-3e23-4e7f-87f4-e85431fcf0e0 project=DEMOPROJECT release=Release 1 – DD status=PASS
+2026-02-28 19:41:19,869 INFO apscheduler.scheduler: Scheduler has been shut down
+2026-02-28 19:41:43,650 INFO apscheduler.scheduler: Scheduler started
+2026-02-28 19:41:43,651 INFO agent.release_alert.scheduler: APScheduler started for release alert reminders
+2026-02-28 19:42:01,192 INFO agent.release_alert.database: Database engine created: sqlite:///./release_alert.db
+2026-02-28 19:42:01,193 INFO agent.release_alert.database: Database engine created: sqlite:///./release_alert.db
+2026-02-28 19:42:07,342 INFO agent.llm.parsers: [PARSER] LLM config: api_key=EMPTY, model=gemini-4-gemini-3-flash-preview, base_url=https://llm-gateway.rikkei.org
+2026-02-28 19:42:07,342 INFO agent.llm.parsers: [PARSER] Using FALLBACK (no LLM_API_KEY)
+2026-02-28 19:42:07,343 INFO agent.llm.parsers: [PARSER] Fallback result: project_name=DEMOPROJECT, releases=1
+2026-02-28 19:42:07,363 INFO agent.graph.workflow: [WORKFLOW] parse_input_llm: input_text=Tên dự án: DEMOPROJECT
+Thời gian thực hiện: 01/01/2026 – 12/06/2026
+Scope: DD, Coding, UT, IT, ST
+MỐ
+2026-02-28 19:42:07,365 INFO agent.llm.parsers: [PARSER] LLM config: api_key=EMPTY, model=gemini-4-gemini-3-flash-preview, base_url=https://llm-gateway.rikkei.org
+2026-02-28 19:42:07,365 INFO agent.llm.parsers: [PARSER] Using FALLBACK (no LLM_API_KEY)
+2026-02-28 19:42:07,366 INFO agent.llm.parsers: [PARSER] Fallback result: project_name=DEMOPROJECT, releases=1
+2026-02-28 19:42:07,366 INFO agent.graph.workflow: [WORKFLOW] Parsed spec: project_name=DEMOPROJECT, releases=1
+2026-02-28 19:42:07,367 INFO agent.graph.workflow: [WORKFLOW] validate_project_spec: need_more_info=False, missing=[]
+2026-02-28 19:42:07,367 INFO agent.graph.workflow: [WORKFLOW] Spec complete -> traverse_sharepoint
+2026-02-28 19:42:07,367 INFO agent.graph.workflow: [WORKFLOW] check_if_spec_complete -> continue_processing (has project_spec)
+2026-02-28 19:42:07,368 INFO agent.graph.workflow: [WORKFLOW] traverse_sharepoint (mock): releases=1
+2026-02-28 19:42:07,369 INFO agent.graph.workflow: [WORKFLOW] traverse_sharepoint (mock): returned 1 release file lists
+2026-02-28 19:42:07,370 INFO agent.graph.workflow: [WORKFLOW] run_validations: has_spec=True has_files=True has_classified=True
+2026-02-28 19:42:07,378 INFO agent.graph.workflow: [WORKFLOW] aggregate_result: ran validate_project fallback, releases=1
+2026-02-28 19:42:07,378 INFO agent.graph.workflow: Aggregate result: overall=PASS, releases=1, pass=1 warn=0 fail=0
+2026-02-28 19:42:07,382 INFO agent.api.server: Report saved to C:\Users\HanDT\Downloads\AI-agent-master\AI-agent-master\reports\PQA_Report_20260228_194207.json
+2026-02-28 19:42:07,389 INFO agent.governance.audit_log: Validation log saved: run_id=67d15797-2f29-4bba-82e6-59c7cb4ffcf3 project=DEMOPROJECT release=Release 1 – DD status=PASS
+2026-02-28 19:42:16,643 INFO agent.llm.parsers: [PARSER] LLM config: api_key=EMPTY, model=gemini-4-gemini-3-flash-preview, base_url=https://llm-gateway.rikkei.org
+2026-02-28 19:42:16,643 INFO agent.llm.parsers: [PARSER] Using FALLBACK (no LLM_API_KEY)
+2026-02-28 19:42:16,644 INFO agent.llm.parsers: [PARSER] Fallback result: project_name=Demo, releases=1
+2026-02-28 19:42:32,947 INFO agent.llm.parsers: [PARSER] LLM config: api_key=EMPTY, model=gemini-4-gemini-3-flash-preview, base_url=https://llm-gateway.rikkei.org
+2026-02-28 19:42:32,947 INFO agent.llm.parsers: [PARSER] Using FALLBACK (no LLM_API_KEY)
+2026-02-28 19:42:32,947 INFO agent.llm.parsers: [PARSER] Fallback result: project_name=DEMOPROJECT, releases=1
+2026-02-28 19:42:32,949 INFO agent.graph.workflow: [WORKFLOW] parse_input_llm: input_text=Tên dự án: DEMOPROJECT
+Thời gian thực hiện: 01/01/2026 – 12/06/2026
+Scope: DD, Coding, UT, IT, ST
+MỐ
+2026-02-28 19:42:32,949 INFO agent.llm.parsers: [PARSER] LLM config: api_key=EMPTY, model=gemini-4-gemini-3-flash-preview, base_url=https://llm-gateway.rikkei.org
+2026-02-28 19:42:32,949 INFO agent.llm.parsers: [PARSER] Using FALLBACK (no LLM_API_KEY)
+2026-02-28 19:42:32,950 INFO agent.llm.parsers: [PARSER] Fallback result: project_name=DEMOPROJECT, releases=1
+2026-02-28 19:42:32,950 INFO agent.graph.workflow: [WORKFLOW] Parsed spec: project_name=DEMOPROJECT, releases=1
+2026-02-28 19:42:32,950 INFO agent.graph.workflow: [WORKFLOW] validate_project_spec: need_more_info=True, missing=['Sản phẩm bàn giao cho Release 1']
+2026-02-28 19:42:32,950 INFO agent.graph.workflow: [WORKFLOW] Returning REQUEST_MORE_INFO
+2026-02-28 19:42:32,950 INFO agent.graph.workflow: [WORKFLOW] check_if_spec_complete -> request_more_info (needs_user_input)
+2026-02-28 19:42:32,952 INFO agent.graph.workflow: [WORKFLOW] Returning REQUEST_MORE_INFO to caller
+2026-02-28 19:42:48,487 INFO agent.llm.parsers: [PARSER] LLM config: api_key=EMPTY, model=gemini-4-gemini-3-flash-preview, base_url=https://llm-gateway.rikkei.org
+2026-02-28 19:42:48,487 INFO agent.llm.parsers: [PARSER] Using FALLBACK (no LLM_API_KEY)
+2026-02-28 19:42:48,488 INFO agent.llm.parsers: [PARSER] Fallback result: project_name=DEMOPROJECT, releases=3
+2026-02-28 19:42:48,489 INFO agent.graph.workflow: [WORKFLOW] parse_input_llm: input_text=Tên dự án: DEMOPROJECT
+Thời gian thực hiện: 01/01/2026 – 12/06/2026
+Scope: DD, Coding, UT, IT, ST
+MỐ
+2026-02-28 19:42:48,489 INFO agent.llm.parsers: [PARSER] LLM config: api_key=EMPTY, model=gemini-4-gemini-3-flash-preview, base_url=https://llm-gateway.rikkei.org
+2026-02-28 19:42:48,490 INFO agent.llm.parsers: [PARSER] Using FALLBACK (no LLM_API_KEY)
+2026-02-28 19:42:48,490 INFO agent.llm.parsers: [PARSER] Fallback result: project_name=DEMOPROJECT, releases=3
+2026-02-28 19:42:48,490 INFO agent.graph.workflow: [WORKFLOW] Parsed spec: project_name=DEMOPROJECT, releases=3
+2026-02-28 19:42:48,490 INFO agent.graph.workflow: [WORKFLOW] validate_project_spec: need_more_info=False, missing=[]
+2026-02-28 19:42:48,490 INFO agent.graph.workflow: [WORKFLOW] Spec complete -> traverse_sharepoint
+2026-02-28 19:42:48,491 INFO agent.graph.workflow: [WORKFLOW] check_if_spec_complete -> continue_processing (has project_spec)
+2026-02-28 19:42:48,491 INFO agent.graph.workflow: [WORKFLOW] traverse_sharepoint (mock): releases=3
+2026-02-28 19:42:48,493 INFO agent.graph.workflow: [WORKFLOW] traverse_sharepoint (mock): returned 3 release file lists
+2026-02-28 19:42:48,494 INFO agent.graph.workflow: [WORKFLOW] run_validations: has_spec=True has_files=True has_classified=True
+2026-02-28 19:42:48,495 INFO agent.graph.workflow: [WORKFLOW] aggregate_result: ran validate_project fallback, releases=3
+2026-02-28 19:42:48,495 INFO agent.graph.workflow: Aggregate result: overall=PASS, releases=3, pass=3 warn=0 fail=0
+2026-02-28 19:42:48,498 INFO agent.api.server: Report saved to C:\Users\HanDT\Downloads\AI-agent-master\AI-agent-master\reports\PQA_Report_20260228_194248.json
+2026-02-28 19:42:48,508 INFO agent.governance.audit_log: Validation log saved: run_id=38ae9403-1ef5-4b13-abd4-aff6534b700c project=DEMOPROJECT release=Release 1 – DD status=PASS
+2026-02-28 19:43:24,207 INFO agent.llm.parsers: [PARSER] LLM config: api_key=EMPTY, model=gemini-4-gemini-3-flash-preview, base_url=https://llm-gateway.rikkei.org
+2026-02-28 19:43:24,208 INFO agent.llm.parsers: [PARSER] Using FALLBACK (no LLM_API_KEY)
+2026-02-28 19:43:24,208 INFO agent.llm.parsers: [PARSER] Fallback result: project_name=Demo, releases=3
+2026-02-28 19:43:24,209 INFO agent.graph.workflow: [WORKFLOW] parse_input_llm: input_text=Tên dự án: Demo
+Thời gian thực hiện: 01/01/2026 – 12/06/2026
+Scope: DD, Coding, UT, IT, ST
+MỐC RELEA
+2026-02-28 19:43:24,209 INFO agent.llm.parsers: [PARSER] LLM config: api_key=EMPTY, model=gemini-4-gemini-3-flash-preview, base_url=https://llm-gateway.rikkei.org
+2026-02-28 19:43:24,209 INFO agent.llm.parsers: [PARSER] Using FALLBACK (no LLM_API_KEY)
+2026-02-28 19:43:24,210 INFO agent.llm.parsers: [PARSER] Fallback result: project_name=Demo, releases=3
+2026-02-28 19:43:24,210 INFO agent.graph.workflow: [WORKFLOW] Parsed spec: project_name=Demo, releases=3
+2026-02-28 19:43:24,210 INFO agent.graph.workflow: [WORKFLOW] validate_project_spec: need_more_info=False, missing=[]
+2026-02-28 19:43:24,210 INFO agent.graph.workflow: [WORKFLOW] Spec complete -> traverse_sharepoint
+2026-02-28 19:43:24,210 INFO agent.graph.workflow: [WORKFLOW] check_if_spec_complete -> continue_processing (has project_spec)
+2026-02-28 19:43:24,212 INFO agent.graph.workflow: [WORKFLOW] traverse_sharepoint (mock): releases=3
+2026-02-28 19:43:24,212 INFO agent.graph.workflow: [WORKFLOW] traverse_sharepoint (mock): returned 3 release file lists
+2026-02-28 19:43:24,213 INFO agent.graph.workflow: [WORKFLOW] run_validations: has_spec=True has_files=True has_classified=True
+2026-02-28 19:43:24,215 INFO agent.graph.workflow: [WORKFLOW] aggregate_result: ran validate_project fallback, releases=3
+2026-02-28 19:43:24,216 INFO agent.graph.workflow: Aggregate result: overall=FAIL, releases=3, pass=0 warn=0 fail=3
+2026-02-28 19:43:24,220 INFO agent.api.server: Report saved to C:\Users\HanDT\Downloads\AI-agent-master\AI-agent-master\reports\PQA_Report_20260228_194324.json
+2026-02-28 19:43:24,237 INFO agent.governance.audit_log: Validation log saved: run_id=2cfa0c52-6ca3-482a-8bc1-61ee8c3c7773 project=Demo release=Release 1 – DD status=FAIL
+2026-02-28 19:43:54,184 INFO agent.llm.parsers: [PARSER] LLM config: api_key=EMPTY, model=gemini-4-gemini-3-flash-preview, base_url=https://llm-gateway.rikkei.org
+2026-02-28 19:43:54,184 INFO agent.llm.parsers: [PARSER] Using FALLBACK (no LLM_API_KEY)
+2026-02-28 19:43:54,185 INFO agent.llm.parsers: [PARSER] Fallback result: project_name=Demo, releases=1
+2026-02-28 19:43:54,187 INFO agent.graph.workflow: [WORKFLOW] parse_input_llm: input_text=Tên dự án: Demo
+Thời gian thực hiện: 01/01/2026 – 12/06/2026
+Scope: DD, Coding, UT, IT, ST
+MỐC RELEA
+2026-02-28 19:43:54,187 INFO agent.llm.parsers: [PARSER] LLM config: api_key=EMPTY, model=gemini-4-gemini-3-flash-preview, base_url=https://llm-gateway.rikkei.org
+2026-02-28 19:43:54,187 INFO agent.llm.parsers: [PARSER] Using FALLBACK (no LLM_API_KEY)
+2026-02-28 19:43:54,187 INFO agent.llm.parsers: [PARSER] Fallback result: project_name=Demo, releases=1
+2026-02-28 19:43:54,187 INFO agent.graph.workflow: [WORKFLOW] Parsed spec: project_name=Demo, releases=1
+2026-02-28 19:43:54,189 INFO agent.graph.workflow: [WORKFLOW] validate_project_spec: need_more_info=False, missing=[]
+2026-02-28 19:43:54,189 INFO agent.graph.workflow: [WORKFLOW] Spec complete -> traverse_sharepoint
+2026-02-28 19:43:54,189 INFO agent.graph.workflow: [WORKFLOW] check_if_spec_complete -> continue_processing (has project_spec)
+2026-02-28 19:43:54,190 INFO agent.graph.workflow: [WORKFLOW] traverse_sharepoint (mock): releases=1
+2026-02-28 19:43:54,191 INFO agent.graph.workflow: [WORKFLOW] traverse_sharepoint (mock): returned 1 release file lists
+2026-02-28 19:43:54,191 INFO agent.graph.workflow: [WORKFLOW] run_validations: has_spec=True has_files=True has_classified=True
+2026-02-28 19:43:54,192 INFO agent.graph.workflow: [WORKFLOW] aggregate_result: ran validate_project fallback, releases=1
+2026-02-28 19:43:54,192 INFO agent.graph.workflow: Aggregate result: overall=FAIL, releases=1, pass=0 warn=0 fail=1
+2026-02-28 19:43:54,195 INFO agent.api.server: Report saved to C:\Users\HanDT\Downloads\AI-agent-master\AI-agent-master\reports\PQA_Report_20260228_194354.json
+2026-02-28 19:43:54,206 INFO agent.governance.audit_log: Validation log saved: run_id=e7b6d966-c29e-4fba-b8a5-49dec00e663d project=Demo release=Release 3 – Sau khi fix UAT status=FAIL
+2026-02-28 19:50:47,675 INFO apscheduler.scheduler: Scheduler has been shut down
+2026-02-28 19:50:53,533 INFO apscheduler.scheduler: Scheduler started
+2026-02-28 19:50:53,534 INFO agent.release_alert.scheduler: APScheduler started for release alert reminders
+2026-02-28 19:52:32,968 INFO apscheduler.scheduler: Scheduler has been shut down
+2026-02-28 19:52:47,411 INFO apscheduler.scheduler: Scheduler started
+2026-02-28 19:52:47,412 INFO agent.release_alert.scheduler: APScheduler started for release alert reminders
+2026-02-28 19:52:50,554 INFO agent.release_alert.database: Database engine created: sqlite:///./release_alert.db
+2026-02-28 19:52:50,555 INFO agent.release_alert.database: Database engine created: sqlite:///./release_alert.db
+2026-02-28 19:53:13,674 INFO agent.llm.parsers: [PARSER] LLM config: api_key=EMPTY, model=gemini-4-gemini-3-flash-preview, base_url=https://llm-gateway.rikkei.org
+2026-02-28 19:53:13,674 INFO agent.llm.parsers: [PARSER] Using FALLBACK (no LLM_API_KEY)
+2026-02-28 19:53:13,675 INFO agent.llm.parsers: [PARSER] Fallback result: project_name=DEMOPROJECT, releases=1
+2026-02-28 19:53:13,697 INFO agent.graph.workflow: [WORKFLOW] parse_input_llm: input_text=Tên dự án: DEMOPROJECT
+Thời gian thực hiện: 01/01/2026 – 12/06/2026
+Scope: DD, Coding, UT, IT, ST
+MỐ
+2026-02-28 19:53:13,697 INFO agent.llm.parsers: [PARSER] LLM config: api_key=EMPTY, model=gemini-4-gemini-3-flash-preview, base_url=https://llm-gateway.rikkei.org
+2026-02-28 19:53:13,697 INFO agent.llm.parsers: [PARSER] Using FALLBACK (no LLM_API_KEY)
+2026-02-28 19:53:13,698 INFO agent.llm.parsers: [PARSER] Fallback result: project_name=DEMOPROJECT, releases=1
+2026-02-28 19:53:13,698 INFO agent.graph.workflow: [WORKFLOW] Parsed spec: project_name=DEMOPROJECT, releases=1
+2026-02-28 19:53:13,698 INFO agent.graph.workflow: [WORKFLOW] validate_project_spec: need_more_info=False, missing=[]
+2026-02-28 19:53:13,698 INFO agent.graph.workflow: [WORKFLOW] Spec complete -> traverse_sharepoint
+2026-02-28 19:53:13,698 INFO agent.graph.workflow: [WORKFLOW] check_if_spec_complete -> continue_processing (has project_spec)
+2026-02-28 19:53:13,700 INFO agent.graph.workflow: [WORKFLOW] traverse_sharepoint (mock): releases=1
+2026-02-28 19:53:13,701 INFO agent.graph.workflow: [WORKFLOW] traverse_sharepoint (mock): returned 1 release file lists
+2026-02-28 19:53:13,702 INFO agent.graph.workflow: [WORKFLOW] run_validations: has_spec=True has_files=True has_classified=True
+2026-02-28 19:53:13,718 INFO agent.graph.workflow: [WORKFLOW] aggregate_result: ran validate_project fallback, releases=1
+2026-02-28 19:53:13,719 INFO agent.graph.workflow: Aggregate result: overall=PASS, releases=1, pass=1 warn=0 fail=0
+2026-02-28 19:53:13,721 INFO agent.api.server: Report saved to C:\Users\HanDT\Downloads\AI-agent-master\AI-agent-master\reports\PQA_Report_20260228_195313.json
+2026-02-28 19:53:13,734 INFO agent.governance.audit_log: Validation log saved: run_id=fca2c510-7f22-4b67-9dfa-17e42c901b98 project=DEMOPROJECT release=Release 1 – DD status=PASS
+2026-02-28 19:54:42,022 INFO agent.llm.parsers: [PARSER] LLM config: api_key=EMPTY, model=gemini-4-gemini-3-flash-preview, base_url=https://llm-gateway.rikkei.org
+2026-02-28 19:54:42,022 INFO agent.llm.parsers: [PARSER] Using FALLBACK (no LLM_API_KEY)
+2026-02-28 19:54:42,022 INFO agent.llm.parsers: [PARSER] Fallback result: project_name=Demo, releases=1
+2026-02-28 19:56:02,647 INFO apscheduler.scheduler: Scheduler has been shut down
+2026-03-01 01:19:01,386 INFO apscheduler.scheduler: Scheduler started
+2026-03-01 01:19:01,388 INFO agent.release_alert.scheduler: APScheduler started for release alert reminders
+2026-03-01 01:22:28,363 INFO agent.release_alert.database: Database engine created: sqlite:///./release_alert.db
+2026-03-01 01:22:28,363 INFO agent.release_alert.database: Database engine created: sqlite:///./release_alert.db
+2026-03-01 01:26:38,102 INFO apscheduler.scheduler: Scheduler has been shut down
+2026-03-01 21:28:09,400 INFO apscheduler.scheduler: Scheduler started
+2026-03-01 21:28:09,400 INFO agent.release_alert.scheduler: APScheduler started for release alert reminders
+2026-03-01 21:28:16,724 INFO agent.release_alert.database: Database engine created: sqlite:///./release_alert.db
+2026-03-01 21:28:16,724 INFO agent.release_alert.database: Database engine created: sqlite:///./release_alert.db
+2026-03-01 21:30:05,900 INFO apscheduler.scheduler: Scheduler has been shut down
+2026-03-01 21:30:09,869 INFO apscheduler.scheduler: Scheduler started
+2026-03-01 21:30:09,870 INFO agent.release_alert.scheduler: APScheduler started for release alert reminders
+2026-03-01 21:30:15,655 INFO agent.release_alert.database: Database engine created: sqlite:///./release_alert.db
+2026-03-01 21:30:15,656 INFO agent.release_alert.database: Database engine created: sqlite:///./release_alert.db
+2026-03-01 21:42:17,937 INFO agent.llm.parsers: [PARSER] LLM config: api_key=EMPTY, model=gemini-4-gemini-3-flash-preview, base_url=https://llm-gateway.rikkei.org
+2026-03-01 21:42:17,937 INFO agent.llm.parsers: [PARSER] Using FALLBACK (no LLM_API_KEY)
+2026-03-01 21:42:17,952 INFO agent.llm.parsers: [PARSER] Fallback result: project_name=DEMOPROJECT, releases=3
+2026-03-01 21:42:18,033 INFO agent.graph.workflow: [WORKFLOW] parse_input_llm: input_text=Tên dự án: DEMOPROJECT
+Thời gian thực hiện: 01/01/2026 – 12/06/2026
+Scope: DD, Coding, UT, IT, ST
+MỐ
+2026-03-01 21:42:18,035 INFO agent.llm.parsers: [PARSER] LLM config: api_key=EMPTY, model=gemini-4-gemini-3-flash-preview, base_url=https://llm-gateway.rikkei.org
+2026-03-01 21:42:18,036 INFO agent.llm.parsers: [PARSER] Using FALLBACK (no LLM_API_KEY)
+2026-03-01 21:42:18,038 INFO agent.llm.parsers: [PARSER] Fallback result: project_name=DEMOPROJECT, releases=3
+2026-03-01 21:42:18,039 INFO agent.graph.workflow: [WORKFLOW] Parsed spec: project_name=DEMOPROJECT, releases=3
+2026-03-01 21:42:18,039 INFO agent.graph.workflow: [WORKFLOW] validate_project_spec: need_more_info=False, missing=[]
+2026-03-01 21:42:18,040 INFO agent.graph.workflow: [WORKFLOW] Spec complete -> traverse_sharepoint
+2026-03-01 21:42:18,040 INFO agent.graph.workflow: [WORKFLOW] check_if_spec_complete -> continue_processing (has project_spec)
+2026-03-01 21:42:18,042 INFO agent.graph.workflow: [WORKFLOW] traverse_sharepoint (mock): releases=3
+2026-03-01 21:42:18,050 INFO agent.graph.workflow: [WORKFLOW] traverse_sharepoint (mock): returned 3 release file lists
+2026-03-01 21:42:18,055 INFO agent.graph.workflow: [WORKFLOW] run_validations: has_spec=True has_files=True has_classified=True
+2026-03-01 21:42:18,182 INFO agent.graph.workflow: [WORKFLOW] aggregate_result: ran validate_project fallback, releases=3
+2026-03-01 21:42:18,183 INFO agent.graph.workflow: Aggregate result: overall=PASS, releases=3, pass=3 warn=0 fail=0
+2026-03-01 21:42:18,189 INFO agent.api.server: Report saved to C:\Users\USER\Documents\AI-agent-master\reports\PQA_Report_20260301_214218.json
+2026-03-01 21:42:18,215 INFO agent.governance.audit_log: Validation log saved: run_id=18af95f7-d4d9-46ee-b978-ed19c98bb032 project=DEMOPROJECT release=Release 1 – DD status=PASS
+2026-03-01 21:44:01,615 INFO agent.llm.parsers: [PARSER] LLM config: api_key=EMPTY, model=gemini-4-gemini-3-flash-preview, base_url=https://llm-gateway.rikkei.org
+2026-03-01 21:44:01,616 INFO agent.llm.parsers: [PARSER] Using FALLBACK (no LLM_API_KEY)
+2026-03-01 21:44:01,617 INFO agent.llm.parsers: [PARSER] Fallback result: project_name=DEMOPROJECT, releases=1
+2026-03-01 21:44:01,622 INFO agent.graph.workflow: [WORKFLOW] parse_input_llm: input_text=Tên dự án: DEMOPROJECT
+Thời gian thực hiện: 01/01/2026 – 12/06/2026
+Scope: DD, Coding, UT, IT, ST
+MỐ
+2026-03-01 21:44:01,623 INFO agent.llm.parsers: [PARSER] LLM config: api_key=EMPTY, model=gemini-4-gemini-3-flash-preview, base_url=https://llm-gateway.rikkei.org
+2026-03-01 21:44:01,623 INFO agent.llm.parsers: [PARSER] Using FALLBACK (no LLM_API_KEY)
+2026-03-01 21:44:01,625 INFO agent.llm.parsers: [PARSER] Fallback result: project_name=DEMOPROJECT, releases=1
+2026-03-01 21:44:01,625 INFO agent.graph.workflow: [WORKFLOW] Parsed spec: project_name=DEMOPROJECT, releases=1
+2026-03-01 21:44:01,626 INFO agent.graph.workflow: [WORKFLOW] validate_project_spec: need_more_info=False, missing=[]
+2026-03-01 21:44:01,627 INFO agent.graph.workflow: [WORKFLOW] Spec complete -> traverse_sharepoint
+2026-03-01 21:44:01,628 INFO agent.graph.workflow: [WORKFLOW] check_if_spec_complete -> continue_processing (has project_spec)
+2026-03-01 21:44:01,634 INFO agent.graph.workflow: [WORKFLOW] traverse_sharepoint (mock): releases=1
+2026-03-01 21:44:01,637 INFO agent.graph.workflow: [WORKFLOW] traverse_sharepoint (mock): returned 1 release file lists
+2026-03-01 21:44:01,640 INFO agent.graph.workflow: [WORKFLOW] run_validations: has_spec=True has_files=True has_classified=True
+2026-03-01 21:44:01,643 INFO agent.graph.workflow: [WORKFLOW] aggregate_result: ran validate_project fallback, releases=1
+2026-03-01 21:44:01,645 INFO agent.graph.workflow: Aggregate result: overall=FAIL, releases=1, pass=0 warn=0 fail=1
+2026-03-01 21:44:01,654 INFO agent.api.server: Report saved to C:\Users\USER\Documents\AI-agent-master\reports\PQA_Report_20260301_214401.json
+2026-03-01 21:44:01,670 INFO agent.governance.audit_log: Validation log saved: run_id=e0ede1cc-69e2-4775-afc8-9cdb84550af2 project=DEMOPROJECT release=Release 1 – DD status=FAIL
+2026-03-01 22:05:01,434 INFO apscheduler.scheduler: Scheduler has been shut down
+2026-03-01 22:05:06,114 INFO apscheduler.scheduler: Scheduler started
+2026-03-01 22:05:06,116 INFO agent.release_alert.scheduler: APScheduler started for release alert reminders
+2026-03-01 22:05:13,154 INFO agent.release_alert.database: Database engine created: sqlite:///./release_alert.db
+2026-03-01 22:05:13,154 INFO agent.release_alert.database: Database engine created: sqlite:///./release_alert.db
+2026-03-01 22:11:16,394 INFO agent.llm.parsers: [PARSER] LLM config: api_key=EMPTY, model=gemini-4-gemini-3-flash-preview, base_url=https://llm-gateway.rikkei.org
+2026-03-01 22:11:16,396 INFO agent.llm.parsers: [PARSER] Using FALLBACK (no LLM_API_KEY)
+2026-03-01 22:11:16,402 INFO agent.llm.parsers: [PARSER] Fallback result: project_name=DEMOPROJECT, releases=1
+2026-03-01 22:11:16,481 INFO agent.graph.workflow: [WORKFLOW] parse_input_llm: input_text=Tên dự án: DEMOPROJECT
+Thời gian thực hiện: 01/01/2026 – 12/06/2026
+Scope: DD, Coding, UT, IT, ST
+MỐ
+2026-03-01 22:11:16,481 INFO agent.llm.parsers: [PARSER] LLM config: api_key=EMPTY, model=gemini-4-gemini-3-flash-preview, base_url=https://llm-gateway.rikkei.org
+2026-03-01 22:11:16,484 INFO agent.llm.parsers: [PARSER] Using FALLBACK (no LLM_API_KEY)
+2026-03-01 22:11:16,485 INFO agent.llm.parsers: [PARSER] Fallback result: project_name=DEMOPROJECT, releases=1
+2026-03-01 22:11:16,486 INFO agent.graph.workflow: [WORKFLOW] Parsed spec: project_name=DEMOPROJECT, releases=1
+2026-03-01 22:11:16,486 INFO agent.graph.workflow: [WORKFLOW] validate_project_spec: need_more_info=False, missing=[]
+2026-03-01 22:11:16,487 INFO agent.graph.workflow: [WORKFLOW] Spec complete -> traverse_sharepoint
+2026-03-01 22:11:16,487 INFO agent.graph.workflow: [WORKFLOW] check_if_spec_complete -> continue_processing (has project_spec)
+2026-03-01 22:11:16,489 INFO agent.graph.workflow: [WORKFLOW] traverse_sharepoint (mock): releases=1
+2026-03-01 22:11:16,489 INFO agent.graph.workflow: [WORKFLOW] traverse_sharepoint (mock): returned 1 release file lists
+2026-03-01 22:11:16,489 INFO agent.graph.workflow: [WORKFLOW] run_validations: has_spec=True has_files=True has_classified=True
+2026-03-01 22:11:16,539 INFO agent.graph.workflow: [WORKFLOW] aggregate_result: ran validate_project fallback, releases=1
+2026-03-01 22:11:16,539 INFO agent.graph.workflow: Aggregate result: overall=FAIL, releases=1, pass=0 warn=0 fail=1
+2026-03-01 22:11:16,539 INFO agent.api.server: Report saved to C:\Users\USER\Documents\AI-agent-master\reports\PQA_Report_20260301_221116.json
+2026-03-01 22:11:16,567 INFO agent.governance.audit_log: Validation log saved: run_id=3dc70dc1-4ad0-4979-96b0-250b4fc62f0d project=DEMOPROJECT release=Release 1 – DD status=FAIL
+2026-03-01 22:20:13,463 INFO agent.release_alert.service: Release alert email sent to ['danghanbk2@gmail.com']
+2026-03-01 22:21:14,829 INFO agent.llm.parsers: [PARSER] LLM config: api_key=EMPTY, model=gemini-4-gemini-3-flash-preview, base_url=https://llm-gateway.rikkei.org
+2026-03-01 22:21:14,830 INFO agent.llm.parsers: [PARSER] Using FALLBACK (no LLM_API_KEY)
+2026-03-01 22:21:14,830 INFO agent.llm.parsers: [PARSER] Fallback result: project_name=DEMOPROJECT, releases=1
+2026-03-01 22:21:14,837 INFO agent.graph.workflow: [WORKFLOW] parse_input_llm: input_text=Tên dự án: DEMOPROJECT
+Thời gian thực hiện: 01/01/2026 – 12/06/2026
+Scope: DD, Coding, UT, IT, ST
+MỐ
+2026-03-01 22:21:14,838 INFO agent.llm.parsers: [PARSER] LLM config: api_key=EMPTY, model=gemini-4-gemini-3-flash-preview, base_url=https://llm-gateway.rikkei.org
+2026-03-01 22:21:14,839 INFO agent.llm.parsers: [PARSER] Using FALLBACK (no LLM_API_KEY)
+2026-03-01 22:21:14,840 INFO agent.llm.parsers: [PARSER] Fallback result: project_name=DEMOPROJECT, releases=1
+2026-03-01 22:21:14,840 INFO agent.graph.workflow: [WORKFLOW] Parsed spec: project_name=DEMOPROJECT, releases=1
+2026-03-01 22:21:14,842 INFO agent.graph.workflow: [WORKFLOW] validate_project_spec: need_more_info=False, missing=[]
+2026-03-01 22:21:14,843 INFO agent.graph.workflow: [WORKFLOW] Spec complete -> traverse_sharepoint
+2026-03-01 22:21:14,844 INFO agent.graph.workflow: [WORKFLOW] check_if_spec_complete -> continue_processing (has project_spec)
+2026-03-01 22:21:14,848 INFO agent.graph.workflow: [WORKFLOW] traverse_sharepoint (mock): releases=1
+2026-03-01 22:21:14,851 INFO agent.graph.workflow: [WORKFLOW] traverse_sharepoint (mock): returned 1 release file lists
+2026-03-01 22:21:14,856 INFO agent.graph.workflow: [WORKFLOW] run_validations: has_spec=True has_files=True has_classified=True
+2026-03-01 22:21:14,859 INFO agent.graph.workflow: [WORKFLOW] aggregate_result: ran validate_project fallback, releases=1
+2026-03-01 22:21:14,861 INFO agent.graph.workflow: Aggregate result: overall=FAIL, releases=1, pass=0 warn=0 fail=1
+2026-03-01 22:21:14,868 INFO agent.api.server: Report saved to C:\Users\USER\Documents\AI-agent-master\reports\PQA_Report_20260301_222114.json
+2026-03-01 22:21:14,882 INFO agent.governance.audit_log: Validation log saved: run_id=a94153d8-20bc-4e14-998e-158193de322b project=DEMOPROJECT release=Release 1 – DD status=FAIL
+2026-03-01 22:22:04,150 INFO agent.release_alert.service: Release alert email sent to ['danghanbk2@gmail.com']
+2026-03-01 22:24:28,434 INFO apscheduler.scheduler: Scheduler has been shut down
+2026-03-01 22:24:37,597 INFO apscheduler.scheduler: Scheduler started
+2026-03-01 22:24:37,599 INFO agent.release_alert.scheduler: APScheduler started for release alert reminders
+2026-03-01 22:24:39,131 INFO agent.release_alert.database: Database engine created: sqlite:///./release_alert.db
+2026-03-01 22:24:39,131 INFO agent.release_alert.database: Database engine created: sqlite:///./release_alert.db
+2026-03-01 22:27:22,301 INFO apscheduler.scheduler: Scheduler has been shut down

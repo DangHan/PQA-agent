@@ -1,0 +1,179 @@
+{
+  "overall_status": "FAIL",
+  "DD": "PASS",
+  "Source": "PASS",
+  "IT/ST": "FAIL",
+  "User_Guide": "FAIL",
+  "Release_Note": "N/A",
+  "Overview": "PASS",
+  "violations": [
+    {
+      "category": "IT/ST",
+      "code": "MISSING_FILE",
+      "message": "ST report missing",
+      "file_paths": [],
+      "details": null
+    },
+    {
+      "category": "IT/ST",
+      "code": "MISSING_FILE",
+      "message": "Test evidence missing",
+      "file_paths": [],
+      "details": null
+    },
+    {
+      "category": "User Guide",
+      "code": "MISSING_FILE",
+      "message": "User guide / tài liệu hướng dẫn missing",
+      "file_paths": [],
+      "details": null
+    },
+    {
+      "category": "IT/ST",
+      "code": "MISSING_FILE",
+      "message": "ST report missing",
+      "file_paths": [],
+      "details": null
+    },
+    {
+      "category": "IT/ST",
+      "code": "MISSING_FILE",
+      "message": "Test evidence missing",
+      "file_paths": [],
+      "details": null
+    },
+    {
+      "category": "User Guide",
+      "code": "MISSING_FILE",
+      "message": "User guide / tài liệu hướng dẫn missing",
+      "file_paths": [],
+      "details": null
+    }
+  ],
+  "category_results": [
+    {
+      "category": "Overview",
+      "status": "PASS",
+      "violations": []
+    },
+    {
+      "category": "DD",
+      "status": "PASS",
+      "violations": []
+    },
+    {
+      "category": "Source",
+      "status": "PASS",
+      "violations": []
+    },
+    {
+      "category": "IT/ST",
+      "status": "FAIL",
+      "violations": [
+        {
+          "category": "IT/ST",
+          "code": "MISSING_FILE",
+          "message": "ST report missing",
+          "file_paths": [],
+          "details": null
+        },
+        {
+          "category": "IT/ST",
+          "code": "MISSING_FILE",
+          "message": "Test evidence missing",
+          "file_paths": [],
+          "details": null
+        }
+      ]
+    },
+    {
+      "category": "User Guide",
+      "status": "FAIL",
+      "violations": [
+        {
+          "category": "User Guide",
+          "code": "MISSING_FILE",
+          "message": "User guide / tài liệu hướng dẫn missing",
+          "file_paths": [],
+          "details": null
+        }
+      ]
+    },
+    {
+      "category": "Release Note",
+      "status": "N/A",
+      "violations": []
+    }
+  ],
+  "validation_summary": {
+    "total_checks": 5,
+    "passed_checks": 3,
+    "failed_checks": 2,
+    "release_readiness_status": "FAIL",
+    "health_score": 60
+  },
+  "project_name": "DEMOPROJ",
+  "release_info": [
+    {
+      "name": "Release 1 – DD",
+      "release_date": "2026-03-02"
+    },
+    {
+      "name": "Release 2 – Trước UAT",
+      "release_date": "2026-05-12"
+    },
+    {
+      "name": "Release 3 – Sau khi fix UAT",
+      "release_date": "2026-06-12"
+    }
+  ],
+  "scope": "DD, Coding, UT, IT, ST",
+  "ai_assessment": "Kiểm tra đợt phát hành thất bại. 2 kiểm tra không đạt. Xử lý các hành động khuyến nghị trước khi phát hành.",
+  "errors_by_section": [
+    {
+      "category": "IT/ST",
+      "code": "MISSING_FILE",
+      "message": "Thiếu tài liệu bắt buộc",
+      "severity": "Critical",
+      "recommended_action": "Tải lên file bắt buộc vào thư mục Deliverables."
+    },
+    {
+      "category": "IT/ST",
+      "code": "MISSING_FILE",
+      "message": "Thiếu tài liệu bắt buộc",
+      "severity": "Critical",
+      "recommended_action": "Tải lên file bắt buộc vào thư mục Deliverables."
+    },
+    {
+      "category": "User Guide",
+      "code": "MISSING_FILE",
+      "message": "Thiếu tài liệu bắt buộc",
+      "severity": "Critical",
+      "recommended_action": "Tải lên file bắt buộc vào thư mục Deliverables."
+    },
+    {
+      "category": "IT/ST",
+      "code": "MISSING_FILE",
+      "message": "Thiếu tài liệu bắt buộc",
+      "severity": "Critical",
+      "recommended_action": "Tải lên file bắt buộc vào thư mục Deliverables."
+    },
+    {
+      "category": "IT/ST",
+      "code": "MISSING_FILE",
+      "message": "Thiếu tài liệu bắt buộc",
+      "severity": "Critical",
+      "recommended_action": "Tải lên file bắt buộc vào thư mục Deliverables."
+    },
+    {
+      "category": "User Guide",
+      "code": "MISSING_FILE",
+      "message": "Thiếu tài liệu bắt buộc",
+      "severity": "Critical",
+      "recommended_action": "Tải lên file bắt buộc vào thư mục Deliverables."
+    }
+  ],
+  "impact": "Đợt phát hành không thể tiến hành cho đến khi các vấn đề nghiêm trọng được xử lý.",
+  "enterprise_report": "==================================\nĐÁNH GIÁ SẴN SÀNG PHÁT HÀNH\n==================================\n\nTên dự án: DEMOPROJ\nĐợt phát hành: Release 1 – DD | Ngày phát hành: 2026-03-02\nĐợt phát hành: Release 2 – Trước UAT | Ngày phát hành: 2026-05-12\nĐợt phát hành: Release 3 – Sau khi fix UAT | Ngày phát hành: 2026-06-12\nNgày đánh giá: 28/02/2026 15:58\nPhạm vi kiểm tra: DD, Coding, UT, IT, ST\n\n--- Tổng quan kiểm tra ---\nTổng số kiểm tra: 5\nĐạt: 3\nKhông đạt: 2\nTrạng thái phát hành: KHÔNG ĐẠT – Chưa đủ điều kiện triển khai\nTỷ lệ đạt yêu cầu: 60%\n\nLỗi theo hạng mục:\n  [Nghiêm trọng] Category.IT_ST - MISSING_FILE\n    Thiếu tài liệu bắt buộc\n    Hành động khuyến nghị: Tải lên file bắt buộc vào thư mục Deliverables.\n  [Nghiêm trọng] Category.IT_ST - MISSING_FILE\n    Thiếu tài liệu bắt buộc\n    Hành động khuyến nghị: Tải lên file bắt buộc vào thư mục Deliverables.\n  [Nghiêm trọng] Category.USER_GUIDE - MISSING_FILE\n    Thiếu tài liệu bắt buộc\n    Hành động khuyến nghị: Tải lên file bắt buộc vào thư mục Deliverables.\n  [Nghiêm trọng] Category.IT_ST - MISSING_FILE\n    Thiếu tài liệu bắt buộc\n    Hành động khuyến nghị: Tải lên file bắt buộc vào thư mục Deliverables.\n  [Nghiêm trọng] Category.IT_ST - MISSING_FILE\n    Thiếu tài liệu bắt buộc\n    Hành động khuyến nghị: Tải lên file bắt buộc vào thư mục Deliverables.\n  [Nghiêm trọng] Category.USER_GUIDE - MISSING_FILE\n    Thiếu tài liệu bắt buộc\n    Hành động khuyến nghị: Tải lên file bắt buộc vào thư mục Deliverables.\n\n--- Kết luận ---\nĐợt phát hành chưa đủ điều kiện triển khai. Cần xử lý các vấn đề được liệt kê trước khi phát hành.",
+  "lang": "vi"
+}

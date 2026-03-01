@@ -1,0 +1,177 @@
+{
+  "info": {
+    "name": "Mock Mode Testing - AI Agent",
+    "description": "Test collection for interactive mode with mock SharePoint",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Test 1: Incomplete Input (Only Project Name)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"input_text\": \"Dự án: PROJ1\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/check-release",
+          "host": ["{{base_url}}"],
+          "path": ["check-release"]
+        },
+        "description": "Should return REQUEST_MORE_INFO (asking for releases)"
+      },
+      "response": []
+    },
+    {
+      "name": "Test 2: Incomplete Input (Project + Time Range)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"input_text\": \"Dự án: PROJ2\\nThời gian: 01/01/2026 - 30/06/2026\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/check-release",
+          "host": ["{{base_url}}"],
+          "path": ["check-release"]
+        },
+        "description": "Should return REQUEST_MORE_INFO (still asking for release details)"
+      },
+      "response": []
+    },
+    {
+      "name": "Test 3: Complete Input (1 Release)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"input_text\": \"Dự án: PROJ3\\nThời gian: 01/01/2026 - 30/06/2026\\nRelease 1 - Ngày: 02/03/2026\\nSản phẩm bàn giao: Detail Design, Source code\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/check-release",
+          "host": ["{{base_url}}"],
+          "path": ["check-release"]
+        },
+        "description": "Should return PQA Report with mock files"
+      },
+      "response": []
+    },
+    {
+      "name": "Test 4: Complete Input (Multiple Releases)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"input_text\": \"Dự án: PROJ4\\nThời gian: 01/01/2026 - 31/12/2026\\nRelease 1 - Ngày: 02/03/2026 - Sản phẩm: Detail Design, DB Design, Source code\\nRelease 2 - Ngày: 30/06/2026 - Sản phẩm: IT Report, ST Report\\nRelease 3 - Ngày: 31/12/2026 - Sản phẩm: Test Evidence, User Guide, Release Note\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/check-release",
+          "host": ["{{base_url}}"],
+          "path": ["check-release"]
+        },
+        "description": "Should return PQA Report with 3 releases and their specific mock files"
+      },
+      "response": []
+    },
+    {
+      "name": "Test 5: Interactive Flow - Step 1",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"input_text\": \"Dự án: InteractiveTest\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/check-release",
+          "host": ["{{base_url}}"],
+          "path": ["check-release"]
+        },
+        "description": "Step 1: Send minimal input - expect REQUEST_MORE_INFO"
+      },
+      "response": []
+    },
+    {
+      "name": "Test 5b: Interactive Flow - Step 2",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"input_text\": \"Dự án: InteractiveTest\\nThời gian: 01/02/2026 - 31/08/2026\\nRelease 1 (15/04/2026): Detail Design, Source code\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/check-release",
+          "host": ["{{base_url}}"],
+          "path": ["check-release"]
+        },
+        "description": "Step 2: Send more info - expect PQA Report"
+      },
+      "response": []
+    },
+    {
+      "name": "Mock Files List - Release 1",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{base_url}}/api/mock/children?project_name=PROJ1&path=Release_1",
+          "host": ["{{base_url}}"],
+          "path": ["api", "mock", "children"],
+          "query": [
+            {
+              "key": "project_name",
+              "value": "PROJ1"
+            },
+            {
+              "key": "path",
+              "value": "Release_1"
+            }
+          ]
+        },
+        "description": "Get list of mock files for a specific release"
+      },
+      "response": []
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8000",
+      "type": "string"
+    }
+  ]
+}

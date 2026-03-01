@@ -1,0 +1,186 @@
+{
+  "overall_status": "FAIL",
+  "project_name": "DEMOPROJECT",
+  "evaluation_date": "28/02/2026 19:36",
+  "releases": [
+    {
+      "release_name": "Release 2 – Trước UAT",
+      "release_date": "2026-05-12",
+      "total_checks": 3,
+      "failed_checks": 3,
+      "health_score": 25,
+      "status": "FAIL",
+      "failed_items": [
+        {
+          "category": "Source",
+          "severity": "Critical",
+          "description": "Thiếu tài liệu bắt buộc"
+        },
+        {
+          "category": "IT/ST",
+          "severity": "Critical",
+          "description": "Thiếu báo cáo IT"
+        },
+        {
+          "category": "IT/ST",
+          "severity": "Critical",
+          "description": "Thiếu báo cáo ST"
+        },
+        {
+          "category": "IT/ST",
+          "severity": "Critical",
+          "description": "Thiếu Test Evidence"
+        },
+        {
+          "category": "User Guide",
+          "severity": "Critical",
+          "description": "Thiếu tài liệu bắt buộc"
+        }
+      ],
+      "violations": [
+        {
+          "category": "Source",
+          "code": "MISSING_FILE",
+          "message": "No source code zip file found",
+          "file_paths": [],
+          "details": null
+        },
+        {
+          "category": "IT/ST",
+          "code": "MISSING_IT_REPORT",
+          "message": "IT report missing",
+          "file_paths": [],
+          "details": null
+        },
+        {
+          "category": "IT/ST",
+          "code": "MISSING_ST_REPORT",
+          "message": "ST report missing",
+          "file_paths": [],
+          "details": null
+        },
+        {
+          "category": "IT/ST",
+          "code": "MISSING_TEST_EVIDENCE",
+          "message": "Test evidence missing",
+          "file_paths": [],
+          "details": null
+        },
+        {
+          "category": "User Guide",
+          "code": "MISSING_FILE",
+          "message": "User guide / tài liệu hướng dẫn missing",
+          "file_paths": [],
+          "details": null
+        }
+      ]
+    }
+  ],
+  "project_summary": {
+    "total_releases": 1,
+    "pass_count": 0,
+    "warning_count": 0,
+    "fail_count": 1
+  },
+  "scope": "DD, Coding, UT, IT, ST",
+  "violations": [
+    {
+      "category": "Source",
+      "code": "MISSING_FILE",
+      "message": "No source code zip file found",
+      "file_paths": [],
+      "details": null
+    },
+    {
+      "category": "IT/ST",
+      "code": "MISSING_IT_REPORT",
+      "message": "IT report missing",
+      "file_paths": [],
+      "details": null
+    },
+    {
+      "category": "IT/ST",
+      "code": "MISSING_ST_REPORT",
+      "message": "ST report missing",
+      "file_paths": [],
+      "details": null
+    },
+    {
+      "category": "IT/ST",
+      "code": "MISSING_TEST_EVIDENCE",
+      "message": "Test evidence missing",
+      "file_paths": [],
+      "details": null
+    },
+    {
+      "category": "User Guide",
+      "code": "MISSING_FILE",
+      "message": "User guide / tài liệu hướng dẫn missing",
+      "file_paths": [],
+      "details": null
+    }
+  ],
+  "enterprise_report": "==================================\nĐÁNH GIÁ SẴN SÀNG PHÁT HÀNH\n==================================\n\nTên dự án: DEMOPROJECT\nNgày đánh giá: 28/02/2026 19:36\n\n----------------------------------\n🔹 Release 2 – Trước UAT (2026-05-12)\n----------------------------------\nTrạng thái: Không đạt\nTỷ lệ hoàn thành tiêu chí: 25%\n\nLỗi theo hạng mục:\n- Mã nguồn: Thiếu tài liệu bắt buộc (Mức độ: Nghiêm trọng)\n- IT/ST: Thiếu báo cáo IT (Mức độ: Nghiêm trọng)\n- IT/ST: Thiếu báo cáo ST (Mức độ: Nghiêm trọng)\n- IT/ST: Thiếu Test Evidence (Mức độ: Nghiêm trọng)\n- Tài liệu hướng dẫn: Thiếu tài liệu bắt buộc (Mức độ: Nghiêm trọng)\n\n==================================\nTỔNG QUAN DỰ ÁN\n==================================\nTổng số release: 1\nĐạt: 0\nCần bổ sung: 0\nKhông đạt: 1",
+  "release_info": [
+    {
+      "name": "Release 2 – Trước UAT",
+      "release_date": "2026-05-12"
+    }
+  ],
+  "DD": "N/A",
+  "Source": "FAIL",
+  "IT/ST": "FAIL",
+  "User_Guide": "FAIL",
+  "Release_Note": "N/A",
+  "Overview": "PASS",
+  "validation_summary": {
+    "total_checks": 3,
+    "passed_checks": 0,
+    "failed_checks": 3,
+    "release_readiness_status": "FAIL",
+    "health_score": 0
+  },
+  "has_fail_or_warning": true,
+  "category_results": [],
+  "grouped_violations": [
+    {
+      "category": "IT/ST",
+      "category_label": "IT/ST",
+      "items": [
+        {
+          "message": "Thiếu báo cáo IT",
+          "severity": "Critical"
+        },
+        {
+          "message": "Thiếu báo cáo ST",
+          "severity": "Critical"
+        },
+        {
+          "message": "Thiếu Test Evidence",
+          "severity": "Critical"
+        }
+      ]
+    },
+    {
+      "category": "Source",
+      "category_label": "Mã nguồn",
+      "items": [
+        {
+          "message": "Thiếu tài liệu bắt buộc",
+          "severity": "Critical"
+        }
+      ]
+    },
+    {
+      "category": "User Guide",
+      "category_label": "Tài liệu hướng dẫn",
+      "items": [
+        {
+          "message": "Thiếu tài liệu bắt buộc",
+          "severity": "Critical"
+        }
+      ]
+    }
+  ],
+  "lang": "vi"
+}

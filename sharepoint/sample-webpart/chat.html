@@ -1,0 +1,935 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PQA Agent – Chat</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: "Segoe UI", system-ui, sans-serif; height: 100vh; display: flex; flex-direction: column; background: #f5f5f5; }
+    .chat-header {
+      background: #0078d4; color: #fff; padding: 12px 16px; display: flex; align-items: center; gap: 10px; flex-shrink: 0;
+    }
+    .chat-header svg { width: 28px; height: 28px; }
+    .chat-header h1 { margin: 0; font-size: 1.1rem; font-weight: 600; }
+    .chat-header .sub { font-size: 0.85rem; opacity: 0.9; }
+    .chat-toggle-settings { margin-left: auto; background: rgba(255,255,255,0.2); border: none; color: #fff; padding: 6px 10px; border-radius: 4px; cursor: pointer; font-size: 0.85rem; }
+    .chat-lang-toggle { display: flex; align-items: center; gap: 6px; margin-right: 8px; }
+    .chat-lang-toggle button { background: rgba(255,255,255,0.2); border: 1px solid rgba(255,255,255,0.4); color: #fff; padding: 4px 10px; border-radius: 4px; cursor: pointer; font-size: 0.8rem; }
+    .chat-lang-toggle button.active { background: rgba(255,255,255,0.4); font-weight: 600; }
+    .chat-settings { padding: 10px 16px; background: #eef; flex-shrink: 0; border-bottom: 1px solid #ccc; display: none; }
+    .chat-settings.show { display: block; }
+    .chat-settings label { display: block; margin-bottom: 4px; font-size: 0.9rem; }
+    .chat-settings input { width: 100%; padding: 6px 8px; }
+    .messages { flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+    .msg { max-width: 85%; padding: 10px 14px; border-radius: 12px; line-height: 1.4; white-space: pre-wrap; word-break: break-word; }
+    .msg.user { align-self: flex-end; background: #0078d4; color: #fff; border-bottom-right-radius: 4px; }
+    .msg.agent { align-self: flex-start; background: #fff; border: 1px solid #e0e0e0; border-bottom-left-radius: 4px; }
+    .msg.agent.report { max-width: 100%; }
+    .msg.agent .overall { font-size: 1.1rem; font-weight: 700; margin-bottom: 8px; }
+    .msg.agent .overall.pass { color: #107c10; }
+    .msg.agent .overall.fail { color: #d13438; }
+    .msg.agent .overall.warning { color: #f0ad4e; }
+    .msg.agent table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 0.9rem; }
+    .msg.agent th, .msg.agent td { border: 1px solid #ddd; padding: 6px 8px; text-align: left; }
+    .msg.agent .violations { margin-top: 10px; }
+    .msg.agent .violations ul { margin: 4px 0 0; padding-left: 20px; }
+    .msg.agent .violations li { margin: 4px 0; }
+    .msg.agent .violations .severity-badge { font-size: 0.75rem; padding: 2px 6px; border-radius: 4px; margin-right: 6px; }
+    .msg.agent .violations .severity-badge.critical { background: #d9534f; color: #fff; }
+    .msg.agent .violations .severity-badge.major { background: #f0ad4e; color: #fff; }
+    .msg.agent .violations .severity-badge.minor { background: #5bc0de; color: #333; }
+    .msg.agent .report-actions { margin-top: 12px; }
+    .msg.agent .btn-export { background: #107c10; color: #fff; border: none; padding: 8px 14px; border-radius: 6px; cursor: pointer; font-size: 0.9rem; }
+    .msg.agent .btn-export:hover { background: #0d6b0d; }
+    .msg.agent .btn-export-hidden { display: none !important; }
+    .msg.loading { color: #666; }
+    .input-area { flex-shrink: 0; padding: 12px 16px; background: #fff; border-top: 1px solid #ddd; display: flex; gap: 8px; align-items: flex-end; }
+    .input-area textarea { flex: 1; min-height: 44px; max-height: 120px; padding: 10px 12px; border: 1px solid #ccc; border-radius: 8px; resize: none; font-family: inherit; font-size: 0.95rem; }
+    .input-area button { padding: 10px 20px; background: #0078d4; color: #fff; border: none; border-radius: 8px; cursor: pointer; font-weight: 600; }
+    .input-area button:disabled { opacity: 0.6; cursor: not-allowed; }
+    .error-msg { color: #d13438; font-size: 0.9rem; margin-top: 4px; }
+    /* Governance Action Panel - only when NOT_READY */
+    .governance-panel {
+      background: #fff4f4; border-left: 5px solid #d9534f; padding: 20px; border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08); margin-top: 20px;
+      animation: governanceSlideDown 0.3s ease-out;
+    }
+    @keyframes governanceSlideDown {
+      from { opacity: 0; transform: translateY(-10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .governance-panel.hidden { display: none !important; }
+    .governance-section-a { margin-bottom: 20px; }
+    .governance-title { display: flex; align-items: center; gap: 10px; font-size: 1.15rem; font-weight: 700; color: #333; margin-bottom: 12px; }
+    .governance-title .icon { font-size: 1.4rem; }
+    .governance-meta { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+    .governance-risk-badge { padding: 4px 12px; border-radius: 6px; font-size: 0.85rem; font-weight: 600; }
+    .governance-risk-badge.critical { background: #d9534f; color: #fff; }
+    .governance-risk-badge.warning { background: #f0ad4e; color: #fff; }
+    .governance-risk-badge.minor { background: #f5c542; color: #333; }
+    .governance-health { font-size: 1.5rem; font-weight: 700; color: #d9534f; }
+    .governance-buttons { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 16px; }
+    .governance-btn { padding: 12px 24px; border-radius: 8px; font-weight: 600; font-size: 1rem; cursor: pointer; border: none; transition: opacity 0.2s, transform 0.1s; min-width: 180px; }
+    .governance-btn:hover { opacity: 0.9; transform: translateY(-1px); }
+    .governance-btn-primary { background: #d9534f; color: #fff; }
+    .governance-btn-secondary { background: #6c757d; color: #fff; }
+    .governance-email-form { max-height: 0; overflow: hidden; transition: max-height 0.3s ease-out; }
+    .governance-email-form.expanded { max-height: 500px; }
+    .governance-email-form .form-inner { padding-top: 20px; border-top: 1px solid rgba(217,83,79,0.3); margin-top: 16px; }
+    .governance-email-form label { display: block; margin-top: 12px; font-size: 0.9rem; font-weight: 500; color: #333; }
+    .governance-email-form input, .governance-email-form select { width: 100%; padding: 8px 12px; border: 1px solid #ccc; border-radius: 6px; font-size: 0.95rem; box-sizing: border-box; margin-top: 4px; }
+    .governance-email-form .form-row { margin-top: 12px; display: flex; align-items: center; gap: 8px; }
+    .governance-email-form .form-row input[type="checkbox"] { width: auto; margin: 0; }
+    .governance-email-form .form-actions { margin-top: 16px; display: flex; gap: 10px; }
+    .governance-email-form .btn-send { background: #d9534f; color: #fff; padding: 10px 20px; border: none; border-radius: 6px; font-weight: 600; cursor: pointer; }
+    .governance-email-form .btn-send:hover:not(:disabled) { opacity: 0.9; }
+    .governance-email-form .btn-send:disabled { opacity: 0.6; cursor: not-allowed; }
+    .governance-email-form .btn-cancel { background: #6c757d; color: #fff; padding: 10px 20px; border: none; border-radius: 6px; font-weight: 600; cursor: pointer; }
+    .governance-success { color: #107c10; font-weight: 600; margin-top: 12px; }
+    .governance-error { color: #d13438; font-size: 0.9rem; margin-top: 8px; }
+    .dashboard-section { background: #fff; margin: 12px 16px; padding: 16px; border-radius: 8px; border: 1px solid #e0e0e0; }
+    .dashboard-section h3 { margin: 0 0 12px; font-size: 1rem; }
+    .dashboard-cards { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 16px; }
+    .dashboard-card { padding: 12px 20px; background: #f5f5f5; border-radius: 6px; min-width: 120px; }
+    .dashboard-card .label { font-size: 0.85rem; color: #666; }
+    .dashboard-card .value { font-size: 1.25rem; font-weight: 700; }
+    .history-section { margin: 12px 16px; background: #fff; padding: 16px; border-radius: 8px; border: 1px solid #e0e0e0; }
+    .history-section h3 { margin: 0 0 12px; font-size: 1rem; }
+    .history-collapsible { overflow: hidden; transition: opacity 0.2s; }
+    .history-collapsible.collapsed { display: none !important; }
+    .history-toggle-icon { font-size: 0.75rem; transition: transform 0.2s; }
+    .history-toggle.collapsed .history-toggle-icon { transform: rotate(-90deg); }
+    .history-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    .history-table th, .history-table td { padding: 8px 12px; border: 1px solid #e0e0e0; text-align: left; }
+    .history-table th { background: #f5f5f5; font-weight: 600; }
+    .status-pass { color: #107c10; }
+    .status-fail { color: #d13438; }
+    .status-warning { color: #f0ad4e; }
+    .btn-stats-global { background: #6c757d; color: #fff; border: none; padding: 8px 14px; border-radius: 6px; cursor: pointer; font-size: 0.9rem; margin-top: 12px; display: none !important; }
+    .btn-stats-global:hover { background: #5a6268; }
+    .stats-modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.4); display: none; align-items: center; justify-content: center; z-index: 2000; }
+    .stats-modal-overlay.show { display: flex; }
+    .stats-modal { background: #fff; padding: 24px; border-radius: 8px; min-width: 480px; max-width: 90vw; max-height: 85vh; overflow-y: auto; box-shadow: 0 4px 20px rgba(0,0,0,0.15); }
+    .stats-modal h3 { margin: 0 0 16px; font-size: 1.1rem; color: #323130; }
+    .stats-summary { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 20px; padding: 12px; background: #f5f5f5; border-radius: 6px; }
+    .stats-summary-item { min-width: 140px; }
+    .stats-summary-item .label { font-size: 0.85rem; color: #605e5c; }
+    .stats-summary-item .value { font-size: 1.1rem; font-weight: 700; }
+    .stats-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    .stats-table th, .stats-table td { border: 1px solid #e0e0e0; padding: 8px 12px; text-align: left; }
+    .stats-table th { background: #f5f5f5; font-weight: 600; }
+    .stats-modal-close { margin-top: 16px; padding: 8px 16px; background: #6c757d; color: #fff; border: none; border-radius: 6px; cursor: pointer; }
+    .stats-modal-close:hover { background: #5a6268; }
+  </style>
+</head>
+<body>
+  <header class="chat-header">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>
+    <div>
+      <h1>PQA Agent</h1>
+      <span class="sub" id="headerSub"></span>
+    </div>
+    <div class="chat-lang-toggle" id="langToggle">
+      <button type="button" data-lang="vi" id="langVi">VI</button>
+      <button type="button" data-lang="en" id="langEn">EN</button>
+    </div>
+    <button type="button" class="chat-toggle-settings" id="toggleSettings" data-i18n="settings">Cài đặt</button>
+  </header>
+  <div class="dashboard-section" id="dashboardSection">
+    <h3 id="dashOverview">Tổng quan kiểm tra</h3>
+    <div class="dashboard-cards" id="dashboardCards">
+      <div class="dashboard-card"><span class="label" id="dashLabelTotal">Tổng số lần kiểm tra</span><div class="value" id="dashTotal">0</div></div>
+      <div class="dashboard-card"><span class="label" id="dashLabelPass">Số lần Đạt</span><div class="value" id="dashPass">0</div></div>
+      <div class="dashboard-card"><span class="label" id="dashLabelFail">Số lần Không đạt</span><div class="value" id="dashFail">0</div></div>
+      <div class="dashboard-card"><span class="label" id="dashLabelFailRate">Tỷ lệ Không đạt (%)</span><div class="value" id="dashFailRate">0</div></div>
+    </div>
+    <h3 class="history-toggle" style="cursor:pointer;user-select:none;display:flex;align-items:center;gap:8px;" title="Thu gọn / Mở rộng">
+      <span class="history-toggle-icon">▼</span> <span id="historyTitle">Lịch sử kiểm tra</span>
+    </h3>
+    <div class="history-section history-collapsible">
+      <table class="history-table" id="historyTable">
+        <thead><tr><th id="historyThTime">Thời gian</th><th id="historyThStatus">Trạng thái</th><th id="historyThRate">Tỷ lệ hoàn thành (%)</th></tr></thead>
+        <tbody id="historyBody"></tbody>
+      </table>
+    </div>
+    <button type="button" class="btn-stats-global" id="btnStatsGlobal">🔍 Xem thống kê toàn dự án</button>
+  </div>
+  <div class="stats-modal-overlay" id="statsModalOverlay">
+    <div class="stats-modal">
+      <h3>THỐNG KÊ TOÀN DỰ ÁN</h3>
+      <div class="stats-summary" id="statsSummary">
+        <div class="stats-summary-item"><span class="label">Tổng số dự án</span><div class="value" id="statsTotalProjects">0</div></div>
+        <div class="stats-summary-item"><span class="label">Tổng số release đã kiểm tra</span><div class="value" id="statsTotalReleases">0</div></div>
+        <div class="stats-summary-item"><span class="label">Tổng số lần không đạt</span><div class="value" id="statsTotalFail">0</div></div>
+        <div class="stats-summary-item"><span class="label">Tỷ lệ không đạt trung bình (%)</span><div class="value" id="statsGlobalFailRate">0</div></div>
+      </div>
+      <table class="stats-table">
+        <thead><tr><th>Dự án</th><th>Số Release</th><th>Số lần kiểm tra</th><th>Tỷ lệ không đạt</th></tr></thead>
+        <tbody id="statsTableBody"></tbody>
+      </table>
+      <button type="button" class="stats-modal-close" id="statsModalClose">Đóng</button>
+    </div>
+  </div>
+  <div class="chat-settings" id="chatSettings">
+    <label id="apiLabel">API Base URL (để trống = dùng cùng origin)</label>
+    <input type="text" id="apiBase" placeholder="" />
+    <label style="margin-top:8px">Debug: <a href="#" id="debugTraceLink">Mở trace debug</a></label>
+  </div>
+  <div class="messages" id="messages"></div>
+  <div class="input-area">
+    <textarea id="inputText" placeholder="" rows="2"></textarea>
+    <button type="button" id="sendBtn" data-i18n="send">Gửi</button>
+  </div>
+
+  <script>
+(function () {
+  var apiBaseEl = document.getElementById('apiBase');
+  var inputTextEl = document.getElementById('inputText');
+  var sendBtn = document.getElementById('sendBtn');
+  var messagesEl = document.getElementById('messages');
+  var toggleSettings = document.getElementById('toggleSettings');
+  var chatSettings = document.getElementById('chatSettings');
+
+  // i18n: language dictionary and t(key) - fallback to en if key missing
+  var UI_STRINGS = {
+    vi: {
+      sub: "Kiểm tra release – nhập input chuẩn và gửi",
+      settings: "Cài đặt",
+      apiLabel: "API Base URL (để trống = dùng cùng origin)",
+      apiPlaceholder: "https://your-api.azurewebsites.net hoặc để trống",
+      debugLink: "Mở trace debug",
+      placeholder: "Nhập đầu vào chuẩn (Tên dự án, Thời gian thực hiện, MỐC RELEASE, Ngày release, Sản phẩm bàn giao từng release) rồi gửi.",
+      send: "Gửi",
+      overall: "Trạng thái tổng thể",
+      category: "Hạng mục",
+      status: "Trạng thái",
+      violationDetail: "Chi tiết lỗi",
+      downloadExcel: "Tải báo cáo Excel",
+      downloadWord: "Tải báo cáo Word",
+      downloadHtml: "Tải HTML",
+      downloadTxt: "Tải TXT",
+      downloadJson: "Tải JSON",
+      welcome: "Xin chào. Bạn dán nội dung input chuẩn kiểm tra release (Tên dự án, Thời gian thực hiện, MỐC RELEASE, Ngày release, Sản phẩm bàn giao từng release) vào ô bên dưới rồi bấm Gửi. Agent sẽ chạy kiểm tra và trả báo cáo.",
+      loading: "Đang kiểm tra...",
+      noResponse: "Không nhận được phản hồi.",
+      error: "Lỗi",
+      infoRequired: "Thông tin chưa đủ. Bạn vui lòng cung cấp thêm:",
+      reportTitle: "ĐÁNH GIÁ SẴN SÀNG PHÁT HÀNH",
+      time: "Thời gian",
+      overallResult: "Kết quả tổng thể",
+      pass: "Đạt",
+      fail: "Không đạt",
+      passQualified: "Đủ điều kiện phát hành",
+      failNotQualified: "Chưa đủ điều kiện phát hành",
+      overallWarning: "CẦN BỔ SUNG TRƯỚC KHI PHÁT HÀNH",
+      headerReady: "ĐỦ ĐIỀU KIỆN PHÁT HÀNH",
+      headerNotReady: "CHƯA ĐỦ ĐIỀU KIỆN PHÁT HÀNH",
+      headerWarning: "CẦN BỔ SUNG TRƯỚC KHI PHÁT HÀNH",
+      categoryOverview: "Tổng quan",
+      categoryDD: "Tài liệu thiết kế (DD)",
+      categorySource: "Mã nguồn",
+      categoryITST: "IT/ST",
+      categoryUserGuide: "Tài liệu hướng dẫn",
+      categoryReleaseNote: "Ghi chú phát hành",
+      downloadError: "Lỗi tải báo cáo: ",
+      governanceTitle: "Bản phát hành chưa sẵn sàng triển khai",
+      governanceNotify: "Gửi cảnh báo phát hành",
+      governanceReviewLater: "Đóng",
+      btnClose: "Đóng",
+      governanceTo: "Đến (email, phân cách bằng dấu phẩy)",
+      governanceCc: "CC (tùy chọn)",
+      governanceLanguage: "Ngôn ngữ",
+      governanceScheduleReminder: "Lên lịch nhắc nhở",
+      governanceReminderDays: "Sau bao nhiêu ngày",
+      governanceSendAlert: "Gửi cảnh báo",
+      governanceCancel: "Hủy",
+      governanceSuccess: "Đã gửi cảnh báo thành công.",
+      governanceSent: "Đã gửi",
+      governanceError: "Lỗi gửi cảnh báo: ",
+      severity_critical: "Nghiêm trọng",
+      severity_major: "Cần lưu ý",
+      severity_minor: "Nhẹ",
+      status_warning: "Cần lưu ý",
+      dashOverview: "Tổng quan kiểm tra",
+      dashTotal: "Tổng số lần kiểm tra",
+      dashPass: "Số lần Đạt",
+      dashFail: "Số lần Không đạt",
+      dashFailRate: "Tỷ lệ Không đạt (%)",
+      historyTitle: "Lịch sử kiểm tra",
+      historyTime: "Thời gian",
+      historyStatus: "Trạng thái",
+      historyCompletionRate: "Tỷ lệ hoàn thành (%)",
+      historyEmpty: "Chưa có lịch sử"
+    },
+    en: {
+      sub: "Release validation – paste standard input and send",
+      settings: "Settings",
+      apiLabel: "API Base URL (empty = same origin)",
+      apiPlaceholder: "https://your-api.azurewebsites.net or leave empty",
+      debugLink: "Open debug trace",
+      placeholder: "Paste standard input (Project name, Release milestones, Release dates, Deliverables...) and send.",
+      send: "Send",
+      overall: "Overall Status",
+      category: "Category",
+      status: "Status",
+      violationDetail: "Violation Details",
+      downloadExcel: "Download Excel",
+      downloadWord: "Download Word",
+      downloadHtml: "Download HTML",
+      downloadTxt: "Download TXT",
+      downloadJson: "Download JSON",
+      welcome: "Welcome. Paste the standard release input (Project name, Time range, Release milestones, Release dates, Deliverables per release) and click Send. The agent will run validation and return a report.",
+      loading: "Validating...",
+      noResponse: "No response received.",
+      error: "Error",
+      infoRequired: "Additional information required. Please provide:",
+      reportTitle: "PQA Validation Report",
+      time: "Time",
+      overallResult: "Overall Result",
+      pass: "PASS",
+      fail: "FAIL",
+      passQualified: "PASS",
+      failNotQualified: "FAIL",
+      overallWarning: "WARNING – Needs attention before release",
+      categoryOverview: "Overview",
+      categoryDD: "DD",
+      categorySource: "Source",
+      categoryITST: "IT/ST",
+      categoryUserGuide: "User Guide",
+      categoryReleaseNote: "Release Note",
+      downloadError: "Download error: ",
+      governanceTitle: "Release Not Ready for Deployment",
+      governanceNotify: "Send Release Alert",
+      governanceReviewLater: "Dismiss",
+      btnClose: "Close",
+      governanceTo: "To (comma-separated emails)",
+      governanceCc: "Cc (optional)",
+      governanceLanguage: "Language",
+      governanceScheduleReminder: "Schedule reminder",
+      governanceReminderDays: "Reminder in",
+      governanceSendAlert: "Send Alert",
+      governanceCancel: "Cancel",
+      governanceSuccess: "Alert sent successfully.",
+      governanceSent: "Sent",
+      governanceError: "Alert error: ",
+      severity_critical: "Critical",
+      severity_major: "Major",
+      severity_minor: "Minor",
+      status_warning: "Warning",
+      dashOverview: "Validation Overview",
+      dashTotal: "Total Runs",
+      dashPass: "Passed",
+      dashFail: "Failed",
+      dashFailRate: "Fail Rate (%)",
+      historyTitle: "Validation History",
+      historyTime: "Time",
+      historyStatus: "Status",
+      historyCompletionRate: "Completion Rate (%)",
+      historyEmpty: "No history yet"
+    }
+  };
+
+  function getLang() {
+    var lang = (sessionStorage.getItem('pqa_agent_lang') || 'vi').toLowerCase();
+    return lang === 'en' ? 'en' : 'vi';
+  }
+  function setLang(lang) {
+    lang = lang === 'en' ? 'en' : 'vi';
+    sessionStorage.setItem('pqa_agent_lang', lang);
+    updateLangButtons();
+    document.documentElement.lang = lang === 'vi' ? 'vi' : 'en';
+  }
+  function t(key) {
+    var lang = getLang();
+    var d = UI_STRINGS[lang] || UI_STRINGS.en;
+    var val = d[key];
+    if (val != null) return val;
+    return (UI_STRINGS.en || {})[key] || key;
+  }
+  function updateLangButtons() {
+    var lang = getLang();
+    document.querySelectorAll('.chat-lang-toggle button').forEach(function (b) {
+      b.classList.toggle('active', b.getAttribute('data-lang') === lang);
+    });
+  }
+
+  // Đọc API từ query string ?api=... (dùng khi nhúng từ SharePoint)
+  var qs = new URLSearchParams(window.location.search);
+  if (qs.get('api')) {
+    apiBaseEl.value = qs.get('api').replace(/\/$/, '');
+  } else if (localStorage.getItem('pqa_agent_api_base')) {
+    apiBaseEl.value = localStorage.getItem('pqa_agent_api_base');
+  }
+  apiBaseEl.addEventListener('change', function () { localStorage.setItem('pqa_agent_api_base', apiBaseEl.value); });
+
+  function refreshUiStrings() {
+    document.getElementById('headerSub').textContent = t('sub');
+    document.getElementById('apiLabel').textContent = t('apiLabel');
+    document.getElementById('apiBase').placeholder = t('apiPlaceholder');
+    document.getElementById('debugTraceLink').textContent = t('debugLink');
+    document.getElementById('inputText').placeholder = t('placeholder');
+    document.getElementById('sendBtn').textContent = t('send');
+    if (toggleSettings) toggleSettings.textContent = t('settings');
+    var dashOverview = document.getElementById('dashOverview');
+    if (dashOverview) dashOverview.textContent = t('dashOverview');
+    var dashLabelTotal = document.getElementById('dashLabelTotal');
+    if (dashLabelTotal) dashLabelTotal.textContent = t('dashTotal');
+    var dashLabelPass = document.getElementById('dashLabelPass');
+    if (dashLabelPass) dashLabelPass.textContent = t('dashPass');
+    var dashLabelFail = document.getElementById('dashLabelFail');
+    if (dashLabelFail) dashLabelFail.textContent = t('dashFail');
+    var dashLabelFailRate = document.getElementById('dashLabelFailRate');
+    if (dashLabelFailRate) dashLabelFailRate.textContent = t('dashFailRate');
+    var historyTitle = document.getElementById('historyTitle');
+    if (historyTitle) historyTitle.textContent = t('historyTitle');
+    var historyThTime = document.getElementById('historyThTime');
+    if (historyThTime) historyThTime.textContent = t('historyTime');
+    var historyThStatus = document.getElementById('historyThStatus');
+    if (historyThStatus) historyThStatus.textContent = t('historyStatus');
+    var historyThRate = document.getElementById('historyThRate');
+    if (historyThRate) historyThRate.textContent = t('historyCompletionRate');
+    loadDashboardAndHistory();
+  }
+
+  document.querySelectorAll('.chat-lang-toggle button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      setLang(b.getAttribute('data-lang'));
+      refreshUiStrings();
+    });
+  });
+  updateLangButtons();
+  refreshUiStrings();
+
+  toggleSettings.addEventListener('click', function () {
+    chatSettings.classList.toggle('show');
+  });
+  document.getElementById('debugTraceLink').addEventListener('click', function (e) {
+    e.preventDefault();
+    var base = getApiBase();
+    var input = (inputTextEl.value || 'Dự án: PROJ1').trim();
+    window.open(base + '/api/debug/trace?q=' + encodeURIComponent(input), '_blank', 'width=700,height=500');
+  });
+
+  function escapeHtml(s) {
+    if (!s) return '';
+    var d = document.createElement('div');
+    d.textContent = s;
+    return d.innerHTML;
+  }
+
+  function getApiBase() {
+    var base = (apiBaseEl.value || '').trim().replace(/\/$/, '');
+    return base || (window.location.origin || '');
+  }
+
+  function addMessage(role, content, isHtml) {
+    var div = document.createElement('div');
+    div.className = 'msg ' + role;
+    if (isHtml) div.innerHTML = content;
+    else div.textContent = content;
+    messagesEl.appendChild(div);
+    messagesEl.scrollTop = messagesEl.scrollHeight;
+    return div;
+  }
+
+  function getRiskLevel(healthScore) {
+    if (healthScore < 60) return 'CRITICAL';
+    if (healthScore < 80) return 'WARNING';
+    return 'MINOR';
+  }
+
+  function buildGovernancePanelHTML(data) {
+    var vs = data.validation_summary || {};
+    var healthScore = vs.health_score || 0;
+    var riskLevel = getRiskLevel(healthScore);
+    var riskClass = riskLevel.toLowerCase();
+    var riskLabel = t('severity_' + riskClass) || riskLevel;
+    var projectName = data.project_name || 'Unknown';
+    var releaseInfo = data.release_info || [];
+    var releaseName = releaseInfo.length ? (releaseInfo[0].name || 'Release') : 'Release';
+    var lang = getLang();
+    return '<div class="governance-panel" data-report>' +
+      '<div class="governance-section-a">' +
+      '<div class="governance-title"><span class="icon">⚠</span> ' + t('governanceTitle') + '</div>' +
+      '<div class="governance-meta">' +
+      '<span class="governance-risk-badge ' + riskClass + '">' + riskLabel + '</span>' +
+      '<span class="governance-health">' + healthScore + '%</span>' +
+      '</div></div>' +
+      '<div class="governance-section-b">' +
+      '<div class="governance-buttons">' +
+      '<button type="button" class="governance-btn governance-btn-primary" data-action="notify">' + t('governanceNotify') + '</button>' +
+      '<button type="button" class="governance-btn governance-btn-secondary" data-action="review-later">' + t('governanceReviewLater') + '</button>' +
+      '</div>' +
+      '<div class="governance-email-form">' +
+      '<div class="form-inner">' +
+      '<label>' + t('governanceTo') + '</label><input type="text" class="gov-to" placeholder="email1@example.com, email2@example.com">' +
+      '<label>' + t('governanceCc') + '</label><input type="text" class="gov-cc" placeholder="">' +
+      '<label>' + t('governanceLanguage') + '</label>' +
+      '<select class="gov-lang"><option value="vi"' + (lang === 'vi' ? ' selected' : '') + '>Tiếng Việt</option><option value="en"' + (lang === 'en' ? ' selected' : '') + '>English</option></select>' +
+      '<div class="form-row"><input type="checkbox" class="gov-schedule-reminder"> <label style="margin:0;display:inline">' + t('governanceScheduleReminder') + '</label></div>' +
+      '<div class="form-row gov-reminder-days-wrap" style="display:none">' +
+      '<label style="margin:0;display:inline">' + t('governanceReminderDays') + ':</label> ' +
+      '<select class="gov-reminder-days"><option value="1">1 ' + (lang === 'vi' ? 'ngày' : 'day') + '</option><option value="3">3 ' + (lang === 'vi' ? 'ngày' : 'days') + '</option><option value="7">7 ' + (lang === 'vi' ? 'ngày' : 'days') + '</option></select>' +
+      '</div>' +
+      '<div class="form-actions">' +
+      '<button type="button" class="btn-send gov-send-alert">' + t('governanceSendAlert') + '</button>' +
+      '<button type="button" class="btn-cancel gov-cancel">' + t('governanceCancel') + '</button>' +
+      '</div>' +
+      '<div class="governance-success gov-success-msg" style="display:none"></div>' +
+      '<div class="governance-error gov-error-msg" style="display:none"></div>' +
+      '</div></div></div>';
+  }
+
+  function attachGovernancePanelHandlers(containerEl, data) {
+    var panel = containerEl.querySelector('.governance-panel');
+    if (!panel) return;
+    var formWrap = panel.querySelector('.governance-email-form');
+    var reminderWrap = panel.querySelector('.gov-reminder-days-wrap');
+    var scheduleCb = panel.querySelector('.gov-schedule-reminder');
+    scheduleCb.addEventListener('change', function () { reminderWrap.style.display = scheduleCb.checked ? 'flex' : 'none'; });
+    panel.querySelector('[data-action="notify"]').addEventListener('click', function () {
+      formWrap.classList.add('expanded');
+    });
+    panel.querySelector('[data-action="review-later"]').addEventListener('click', function () {
+      panel.classList.add('hidden');
+      console.log('[Governance] Review Later clicked');
+    });
+    panel.querySelector('.gov-cancel').addEventListener('click', function () {
+      formWrap.classList.remove('expanded');
+      panel.querySelector('.gov-error-msg').style.display = 'none';
+    });
+    panel.querySelector('.gov-send-alert').addEventListener('click', function () {
+      var toInput = panel.querySelector('.gov-to');
+      var ccInput = panel.querySelector('.gov-cc');
+      var toEmails = (toInput.value || '').split(',').map(function (e) { return e.trim(); }).filter(Boolean);
+      if (!toEmails.length) {
+        panel.querySelector('.gov-error-msg').textContent = 'Please enter at least one recipient.';
+        panel.querySelector('.gov-error-msg').style.display = 'block';
+        return;
+      }
+      var emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      var invalid = toEmails.filter(function (e) { return !emailRe.test(e); });
+      if (invalid.length) {
+        panel.querySelector('.gov-error-msg').textContent = 'Invalid email(s): ' + invalid.join(', ');
+        panel.querySelector('.gov-error-msg').style.display = 'block';
+        return;
+      }
+      var ccEmails = (ccInput.value || '').split(',').map(function (e) { return e.trim(); }).filter(Boolean);
+      var vs = data.validation_summary || {};
+      var healthScore = vs.health_score || 0;
+      var releases = data.releases || [];
+      var releaseInfo = data.release_info || releases;
+      var releaseName = releases.length > 1 ? (releases.length + ' releases') : (releaseInfo[0] ? (releaseInfo[0].name || releaseInfo[0].release_name || 'Release') : 'Release');
+      var failedItems = (data.violations || []).map(function (v) { return { category: v.category, code: v.code, message: v.message }; });
+      var btn = panel.querySelector('.gov-send-alert');
+      var successMsg = panel.querySelector('.gov-success-msg');
+      var errorMsg = panel.querySelector('.gov-error-msg');
+      btn.disabled = true;
+      btn.textContent = (getLang() === 'vi' ? 'Đang gửi...' : 'Sending...');
+      errorMsg.style.display = 'none';
+      successMsg.style.display = 'none';
+      var payload = {
+        project_name: data.project_name || 'Unknown',
+        release_name: releaseName,
+        health_score: healthScore,
+        failed_items: failedItems,
+        full_report: data.releases ? data : null,
+        recipients: toEmails,
+        cc: ccEmails.length ? ccEmails : null,
+        language: panel.querySelector('.gov-lang').value,
+        schedule_reminder: scheduleCb.checked,
+        reminder_days: parseInt(panel.querySelector('.gov-reminder-days').value, 10),
+        sent_by: 'chat-ui'
+      };
+      fetch(getApiBase() + '/api/release/send-alert', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      })
+        .then(function (r) { return r.json().then(function (j) { return r.ok ? j : Promise.reject(new Error(j.detail || r.statusText)); }); })
+        .then(function () {
+          successMsg.textContent = t('governanceSuccess');
+          successMsg.style.display = 'block';
+          errorMsg.style.display = 'none';
+          btn.textContent = t('governanceSent');
+        })
+        .catch(function (e) {
+          errorMsg.textContent = t('governanceError') + (e.message || String(e));
+          errorMsg.style.display = 'block';
+          btn.disabled = false;
+          btn.textContent = t('governanceSendAlert');
+        });
+    });
+  }
+
+  function formatReport(data) {
+    var html = '';
+    if (data.enterprise_report) {
+      html += '<pre class="enterprise-report" style="font-family:Consolas,monospace;font-size:0.9rem;white-space:pre-wrap;background:#fafafa;padding:12px;border-radius:4px;border:1px solid #e0e0e0;">' +
+        escapeHtml(data.enterprise_report) + '</pre>';
+      var vs = data.validation_summary || {};
+      var healthScore = vs.health_score || 0;
+      html += '<div class="summary-card" style="background:#f9f9f9;padding:12px;border-radius:6px;margin:12px 0;">';
+      html += '<p style="margin:4px 0;">' + (getLang() === 'vi' ? 'Tổng quan: ' : 'Summary: ') + (vs.total_checks || 0) + ' ' + (getLang() === 'vi' ? 'hạng mục kiểm tra' : 'checks') + ', ' + (vs.failed_checks || 0) + ' ' + (getLang() === 'vi' ? 'chưa đạt' : 'failed') + ', ' + (healthScore || 0) + '% ' + (getLang() === 'vi' ? 'hoàn thành' : 'complete') + '</p></div>';
+      html += '<table style="width:100%;border-collapse:collapse;margin:12px 0;"><tr><th style="border:1px solid #ddd;padding:8px;background:#f5f5f5;">' + t('category') + '</th><th style="border:1px solid #ddd;padding:8px;background:#f5f5f5;">' + t('status') + '</th></tr>';
+      var catKeys = [{ key: 'Overview', labelKey: 'categoryOverview' }, { key: 'DD', labelKey: 'categoryDD' }, { key: 'Source', labelKey: 'categorySource' }, { key: 'IT/ST', labelKey: 'categoryITST' }, { key: 'User_Guide', labelKey: 'categoryUserGuide' }, { key: 'Release_Note', labelKey: 'categoryReleaseNote' }];
+      catKeys.forEach(function (c) {
+        var label = t(c.labelKey);
+        var st = data[c.key] || 'N/A';
+        var stDisplay = (st === 'PASS' ? t('pass') : (st === 'FAIL' ? t('fail') : (st === 'WARNING' ? t('status_warning') : st)));
+        html += '<tr><td style="border:1px solid #ddd;padding:8px;">' + label + '</td><td style="border:1px solid #ddd;padding:8px;">' + stDisplay + '</td></tr>';
+      });
+      html += '</table>';
+    } else {
+      var overall = (data.overall_status || '').toUpperCase();
+      var vs = data.validation_summary || {};
+      var healthScore = vs.health_score || 0;
+      var headerText = overall === 'PASS' ? t('headerReady') : (overall === 'WARNING' || (healthScore >= 60 && healthScore < 80) ? t('headerWarning') : t('headerNotReady'));
+      html += '<div class="overall ' + (overall === 'PASS' ? 'pass' : (overall === 'WARNING' ? 'warning' : 'fail')) + '" style="font-size:1.2rem;font-weight:700;margin-bottom:12px;">' + headerText + '</div>';
+      html += '<div class="summary-card" style="background:#f9f9f9;padding:12px;border-radius:6px;margin-bottom:12px;">';
+      html += '<p style="margin:4px 0;">Hệ thống đã thực hiện tổng cộng ' + (vs.total_checks || 0) + ' hạng mục kiểm tra.</p>';
+      html += '<p style="margin:4px 0;">Có ' + (vs.failed_checks || 0) + ' hạng mục chưa đạt yêu cầu.</p>';
+      html += '<p style="margin:4px 0;">Tỷ lệ hoàn thành tiêu chí: ' + (healthScore || 0) + '%</p></div>';
+      html += '<table><tr><th>' + t('category') + '</th><th>' + t('status') + '</th></tr>';
+      var catKeys = [
+        { key: 'Overview', labelKey: 'categoryOverview' },
+        { key: 'DD', labelKey: 'categoryDD' },
+        { key: 'Source', labelKey: 'categorySource' },
+        { key: 'IT/ST', labelKey: 'categoryITST' },
+        { key: 'User_Guide', labelKey: 'categoryUserGuide' },
+        { key: 'Release_Note', labelKey: 'categoryReleaseNote' }
+      ];
+      catKeys.forEach(function (c) {
+        var label = t(c.labelKey);
+        var st = data[c.key] || 'N/A';
+        var stDisplay = (st === 'PASS' ? t('pass') : (st === 'FAIL' ? t('fail') : (st === 'WARNING' ? t('status_warning') : st)));
+        html += '<tr><td>' + label + '</td><td>' + stDisplay + '</td></tr>';
+      });
+      html += '</table>';
+      var grouped = data.grouped_violations || [];
+      if (grouped.length) {
+        html += '<div class="violations" style="margin-top:12px;"><strong>Các hạng mục chưa đạt:</strong>';
+        grouped.forEach(function (g) {
+          html += '<div style="margin-top:8px;"><strong>' + escapeHtml(g.category_label) + '</strong><ul style="margin:4px 0 0 20px;">';
+          (g.items || []).forEach(function (item) {
+            var itemHtml = typeof item === 'string' ? escapeHtml(item) : ('<span class="severity-badge ' + ((item.severity || 'Major') + '').toLowerCase() + '">' + escapeHtml(t('severity_' + ((item.severity || 'Major') + '').toLowerCase()) || item.severity) + '</span> ' + escapeHtml(item.message || ''));
+            html += '<li>' + itemHtml + '</li>';
+          });
+          html += '</ul></div>';
+        });
+        html += '</div>';
+      } else if (data.violations && data.violations.length) {
+        html += '<div class="violations"><strong>' + t('violationDetail') + ':</strong><ul>';
+        data.violations.forEach(function (v) {
+          html += '<li>' + escapeHtml(v.message || v.code || '') + '</li>';
+        });
+        html += '</ul></div>';
+      }
+    }
+    html += '<div class="report-actions">';
+    if ((data.overall_status || '').toUpperCase() === 'PASS' && !(data.has_fail_or_warning)) {
+      html += '<button type="button" class="btn-close-pass" style="background:#107c10;color:#fff;padding:10px 20px;border:none;border-radius:6px;font-weight:600;cursor:pointer;">🟢 ' + t('btnClose') + '</button> ';
+    }
+    html += '<button type="button" class="btn-export btn-xlsx">' + t('downloadExcel') + '</button> ' +
+      '<button type="button" class="btn-export btn-docx">' + t('downloadWord') + '</button> ' +
+      '<button type="button" class="btn-export btn-html btn-export-hidden" title="' + t('downloadHtml') + '">' + t('downloadHtml') + '</button> ' +
+      '<button type="button" class="btn-export btn-txt btn-export-hidden" title="' + t('downloadTxt') + '">' + t('downloadTxt') + '</button> ' +
+      '<button type="button" class="btn-export btn-json btn-export-hidden" title="' + t('downloadJson') + '">' + t('downloadJson') + '</button>' +
+      '</div>';
+    if ((data.overall_status || '').toUpperCase() === 'FAIL' || (data.overall_status || '').toUpperCase() === 'WARNING' || data.has_fail_or_warning) {
+      html += buildGovernancePanelHTML(data);
+    }
+    return { html: html, data: data };
+  }
+
+  function getReportTimestamp() {
+    return new Date().toISOString().slice(0, 19).replace(/[:-]/g, '');
+  }
+
+  function reportToHtml(data) {
+    var overall = (data.overall_status || '').toUpperCase();
+    var vs = data.validation_summary || {};
+    var healthScore = vs.health_score || 0;
+    var overallLabel = overall === 'PASS' ? (healthScore === 100 ? t('passQualified') : t('pass')) : (overall === 'WARNING' ? t('overallWarning') : t('failNotQualified'));
+    var passClass = overall === 'PASS' ? 'pass' : (overall === 'WARNING' ? 'warning' : 'fail');
+    var lang = getLang();
+    var html = '<!DOCTYPE html><html lang="' + lang + '"><head><meta charset="UTF-8"><title>' + t('reportTitle') + '</title>' +
+      '<style>body{font-family:Segoe UI,sans-serif;max-width:800px;margin:24px auto;padding:0 16px;}' +
+      'h1{font-size:1.25rem;color:#333;}.overall{font-size:1.2rem;font-weight:700;margin:16px 0;}' +
+      '.overall.pass{color:#107c10;}.overall.fail{color:#d13438;}.overall.warning{color:#f0ad4e;}' +
+      'table{width:100%;border-collapse:collapse;margin:12px 0;}th,td{border:1px solid #ddd;padding:8px 12px;text-align:left;}' +
+      'th{background:#f5f5f5;}.violations{margin-top:16px;}.violations ul{padding-left:20px;}' +
+      '.violations li{margin:6px 0;color:#555;}@media print{.report-actions{display:none;}}</style></head><body>';
+    html += '<h1>' + t('reportTitle') + '</h1>';
+    html += '<p><strong>' + t('time') + ':</strong> ' + new Date().toLocaleString(lang === 'vi' ? 'vi-VN' : 'en-US') + '</p>';
+    html += '<div class="overall ' + passClass + '">' + t('overallResult') + ': ' + overallLabel + '</div>';
+    html += '<table><tr><th>' + t('category') + '</th><th>' + t('status') + '</th></tr>';
+    var catKeys = [
+      { key: 'Overview', labelKey: 'categoryOverview' },
+      { key: 'DD', labelKey: 'categoryDD' },
+      { key: 'Source', labelKey: 'categorySource' },
+      { key: 'IT/ST', labelKey: 'categoryITST' },
+      { key: 'User_Guide', labelKey: 'categoryUserGuide' },
+      { key: 'Release_Note', labelKey: 'categoryReleaseNote' }
+    ];
+    catKeys.forEach(function (c) {
+      var label = t(c.labelKey);
+      var st = data[c.key] || 'N/A';
+      var stDisplay = (st === 'PASS' ? t('pass') : (st === 'FAIL' ? t('fail') : (st === 'WARNING' ? t('status_warning') : st)));
+      html += '<tr><td>' + label + '</td><td>' + stDisplay + '</td></tr>';
+    });
+    html += '</table>';
+    if (data.violations && data.violations.length) {
+      html += '<div class="violations"><strong>' + t('violationDetail') + ':</strong><ul>';
+      data.violations.forEach(function (v) {
+        html += '<li>[' + (v.category || '') + '] ' + (v.code || '') + ': ' + (v.message || '') +
+          (v.file_paths && v.file_paths.length ? ' — ' + v.file_paths.join(', ') : '') + '</li>';
+      });
+      html += '</ul></div>';
+    }
+    html += '</body></html>';
+    return html;
+  }
+
+  function reportToTxt(data) {
+    var overall = (data.overall_status || '').toUpperCase();
+    var vs = data.validation_summary || {};
+    var healthScore = vs.health_score || 0;
+    var overallLabel = overall === 'PASS' ? (healthScore === 100 ? t('passQualified') : t('pass')) : (overall === 'WARNING' ? t('overallWarning') : t('failNotQualified'));
+    var lines = [
+      t('reportTitle').toUpperCase(),
+      t('time') + ': ' + new Date().toLocaleString(getLang() === 'vi' ? 'vi-VN' : 'en-US'),
+      '',
+      t('overallResult') + ': ' + overallLabel,
+      '',
+      (t('category') + '          | ' + t('status')).substring(0, 35),
+      '------------------|------------'
+    ];
+    var catKeys = [
+      { key: 'Overview', labelKey: 'categoryOverview' },
+      { key: 'DD', labelKey: 'categoryDD' },
+      { key: 'Source', labelKey: 'categorySource' },
+      { key: 'IT/ST', labelKey: 'categoryITST' },
+      { key: 'User_Guide', labelKey: 'categoryUserGuide' },
+      { key: 'Release_Note', labelKey: 'categoryReleaseNote' }
+    ];
+    catKeys.forEach(function (c) {
+      var label = t(c.labelKey);
+      var status = data[c.key] || 'N/A';
+      var stDisplay = (status === 'PASS' ? t('pass') : (status === 'FAIL' ? t('fail') : (status === 'WARNING' ? t('status_warning') : status)));
+      lines.push(('' + label).padEnd(22) + '| ' + stDisplay);
+    });
+    if (data.violations && data.violations.length) {
+      lines.push('', t('violationDetail') + ':');
+      data.violations.forEach(function (v) {
+        lines.push('  - [' + (v.category || '') + '] ' + (v.code || '') + ': ' + (v.message || ''));
+      });
+    }
+    return lines.join('\n');
+  }
+
+  function downloadReport(data, format) {
+    var ts = getReportTimestamp();
+    if (format === 'xlsx' || format === 'docx') {
+      downloadReportViaApi(data, format);
+      return;
+    }
+    var blob, filename;
+    if (format === 'html') {
+      blob = new Blob([reportToHtml(data)], { type: 'text/html;charset=utf-8' });
+      filename = 'PQA_Report_' + ts + '.html';
+    } else if (format === 'txt') {
+      blob = new Blob([reportToTxt(data)], { type: 'text/plain;charset=utf-8' });
+      filename = 'PQA_Report_' + ts + '.txt';
+    } else {
+      blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+      filename = 'PQA_Report_' + ts + '.json';
+    }
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url; a.download = filename; a.click();
+    URL.revokeObjectURL(url);
+  }
+
+  function downloadReportViaApi(data, format) {
+    var base = getApiBase();
+    var lang = data.lang || getLang();
+    fetch(base + '/api/report/export?format=' + format + '&lang=' + encodeURIComponent(lang), {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ report: data })
+    })
+      .then(function (r) {
+        if (!r.ok) return r.json().then(function (j) { throw new Error(j.detail || r.statusText); });
+        return r.blob();
+      })
+      .then(function (blob) {
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = url;
+        a.download = 'PQA_Report_' + getReportTimestamp() + '.' + format;
+        a.click();
+        URL.revokeObjectURL(url);
+      })
+      .catch(function (e) {
+        alert(t('downloadError') + (e.message || String(e)));
+      });
+  }
+
+  (function initHistoryToggle() {
+    var toggle = document.querySelector('.history-toggle');
+    var section = document.querySelector('.history-collapsible');
+    if (toggle && section) {
+      toggle.addEventListener('click', function () {
+        toggle.classList.toggle('collapsed');
+        section.classList.toggle('collapsed');
+      });
+    }
+  })();
+
+  function loadDashboardAndHistory() {
+    var base = getApiBase();
+    Promise.all([
+      fetch(base + '/api/governance/dashboard').then(function (r) { return r.json(); }),
+      fetch(base + '/api/governance/history?limit=10').then(function (r) { return r.json(); })
+    ]).then(function (results) {
+      var dash = results[0] || {};
+      document.getElementById('dashTotal').textContent = dash.total_runs || 0;
+      document.getElementById('dashPass').textContent = dash.pass_count || 0;
+      document.getElementById('dashFail').textContent = dash.fail_count || 0;
+      document.getElementById('dashFailRate').textContent = (dash.fail_rate_pct || 0) + '%';
+      var history = (results[1] || {}).history || [];
+      var tbody = document.getElementById('historyBody');
+      var locale = getLang() === 'en' ? 'en-US' : 'vi-VN';
+      tbody.innerHTML = history.map(function (h) {
+        var dt = h.executed_at ? new Date(h.executed_at).toLocaleString(locale) : '-';
+        var statusClass = h.status === 'PASS' ? 'status-pass' : (h.status === 'FAIL' ? 'status-fail' : 'status-warning');
+        var statusLabel = h.status === 'PASS' ? t('pass') : (h.status === 'FAIL' ? t('fail') : t('status_warning'));
+        return '<tr><td>' + dt + '</td><td class="' + statusClass + '">' + statusLabel + '</td><td>' + (h.health_score || 0) + '%</td></tr>';
+      }).join('') || '<tr><td colspan="3">' + t('historyEmpty') + '</td></tr>';
+    }).catch(function () {});
+  }
+
+  loadDashboardAndHistory();
+
+  (function initStatsModal() {
+    var btn = document.getElementById('btnStatsGlobal');
+    var overlay = document.getElementById('statsModalOverlay');
+    var closeBtn = document.getElementById('statsModalClose');
+    if (!btn || !overlay) return;
+    btn.addEventListener('click', function () {
+      fetch(getApiBase() + '/api/governance/statistics')
+        .then(function (r) { return r.json(); })
+        .then(function (d) {
+          document.getElementById('statsTotalProjects').textContent = d.total_projects || 0;
+          document.getElementById('statsTotalReleases').textContent = d.total_releases || 0;
+          document.getElementById('statsTotalFail').textContent = d.total_fail_count || 0;
+          document.getElementById('statsGlobalFailRate').textContent = (d.global_fail_rate || 0) + '%';
+          var tbody = document.getElementById('statsTableBody');
+          var rows = d.by_project || [];
+          tbody.innerHTML = rows.length ? rows.map(function (p) {
+            return '<tr><td>' + escapeHtml(p.project_name || '') + '</td><td>' + (p.total_releases || 0) + '</td><td>' + (p.total_runs || 0) + '</td><td>' + (p.fail_rate || 0) + '%</td></tr>';
+          }).join('') : '<tr><td colspan="4">Chưa có dữ liệu</td></tr>';
+          overlay.classList.add('show');
+        })
+        .catch(function () {
+          document.getElementById('statsTableBody').innerHTML = '<tr><td colspan="4">Lỗi tải dữ liệu</td></tr>';
+          overlay.classList.add('show');
+        });
+    });
+    function closeStatsModal() { overlay.classList.remove('show'); }
+    if (closeBtn) closeBtn.addEventListener('click', closeStatsModal);
+    overlay.addEventListener('click', function (e) { if (e.target === overlay) closeStatsModal(); });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && overlay.classList.contains('show')) closeStatsModal();
+    });
+  })();
+
+  // Tin nhắn chào
+  addMessage('agent', t('welcome'));
+
+  var pendingPartialSpec = null;
+  var pendingPreviousInput = null;
+
+  sendBtn.addEventListener('click', function () {
+    var text = (inputTextEl.value || '').trim();
+    if (!text) return;
+    var base = getApiBase();
+    addMessage('user', text);
+    inputTextEl.value = '';
+    var loadingEl = addMessage('agent loading', t('loading'));
+    sendBtn.disabled = true;
+
+    var body = { input_text: text, lang: getLang(), executed_by: 'chat-ui' };
+    if (pendingPartialSpec) body.partial_spec = pendingPartialSpec;
+    if (pendingPreviousInput) body.previous_input = pendingPreviousInput;
+
+    fetch(base + '/check-release', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body)
+    })
+      .then(function (r) {
+        if (!r.ok) return r.json().then(function (j) { throw new Error(j.detail || r.statusText); });
+        return r.json();
+      })
+      .then(function (data) {
+        loadingEl.remove();
+        if (!data) { addMessage('agent', t('noResponse')); return; }
+        if (data.overall_status) {
+          pendingPartialSpec = null;
+          pendingPreviousInput = null;
+          inputTextEl.placeholder = t('placeholder');
+          var fmt = formatReport(data);
+          var el = addMessage('agent report', fmt.html, true);
+          el.querySelectorAll('.btn-xlsx').forEach(function (b) { b.onclick = function () { downloadReport(data, 'xlsx'); }; });
+          el.querySelectorAll('.btn-docx').forEach(function (b) { b.onclick = function () { downloadReport(data, 'docx'); }; });
+          el.querySelectorAll('.btn-html').forEach(function (b) { b.onclick = function () { downloadReport(data, 'html'); }; });
+          el.querySelectorAll('.btn-txt').forEach(function (b) { b.onclick = function () { downloadReport(data, 'txt'); }; });
+          el.querySelectorAll('.btn-json').forEach(function (b) { b.onclick = function () { downloadReport(data, 'json'); }; });
+          if ((data.overall_status || '').toUpperCase() === 'FAIL' || (data.overall_status || '').toUpperCase() === 'WARNING' || data.has_fail_or_warning) attachGovernancePanelHandlers(el, data);
+          el.querySelectorAll('.btn-close-pass').forEach(function (b) { b.onclick = function () { el.classList.add('report-closed'); b.textContent = '✓ ' + t('btnClose'); b.disabled = true; }; });
+          loadDashboardAndHistory();
+        } else if (data.status === 'REQUEST_MORE_INFO' || (data.missing_fields && data.missing_fields.length > 0)) {
+          pendingPartialSpec = data.partial_spec || null;
+          pendingPreviousInput = data.input_used || null;
+          var txt = data.prompt || ('ℹ️ ' + t('infoRequired') + '\n\n  • ' + (data.missing_fields || []).join('\n  • '));
+          addMessage('agent', txt.replace(/\n/g, '<br>'), true);
+          inputTextEl.value = (data.input_used || data.prompt || '').trim();
+          inputTextEl.placeholder = getLang() === 'vi' ? 'Bổ sung thông tin thiếu vào cuối rồi gửi lại' : 'Add missing info at the end, then send';
+        } else {
+          pendingPartialSpec = null;
+          pendingPreviousInput = null;
+          inputTextEl.placeholder = t('placeholder');
+          var fmt = formatReport(data);
+          var el = addMessage('agent report', fmt.html, true);
+          el.querySelectorAll('.btn-xlsx').forEach(function (b) { b.onclick = function () { downloadReport(data, 'xlsx'); }; });
+          el.querySelectorAll('.btn-docx').forEach(function (b) { b.onclick = function () { downloadReport(data, 'docx'); }; });
+          el.querySelectorAll('.btn-html').forEach(function (b) { b.onclick = function () { downloadReport(data, 'html'); }; });
+          el.querySelectorAll('.btn-txt').forEach(function (b) { b.onclick = function () { downloadReport(data, 'txt'); }; });
+          el.querySelectorAll('.btn-json').forEach(function (b) { b.onclick = function () { downloadReport(data, 'json'); }; });
+          if ((data.overall_status || '').toUpperCase() === 'FAIL' || (data.overall_status || '').toUpperCase() === 'WARNING' || data.has_fail_or_warning) attachGovernancePanelHandlers(el, data);
+          el.querySelectorAll('.btn-close-pass').forEach(function (b) { b.onclick = function () { el.classList.add('report-closed'); b.textContent = '✓ ' + t('btnClose'); b.disabled = true; }; });
+          loadDashboardAndHistory();
+        }
+      })
+      .catch(function (e) {
+        loadingEl.remove();
+        addMessage('agent', t('error') + ': ' + (e.message || String(e)));
+      })
+      .finally(function () {
+        sendBtn.disabled = false;
+      });
+  });
+
+  inputTextEl.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' && !e.shiftKey) {
+      e.preventDefault();
+      sendBtn.click();
+    }
+  });
+})();
+  </script>
+</body>
+</html>

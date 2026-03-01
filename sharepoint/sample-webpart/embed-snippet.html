@@ -1,0 +1,39 @@
+<!-- Snippet để paste vào SharePoint Script Editor (phần body hoặc trong web part). Đổi API_BASE_URL cho đúng. -->
+<div id="pqa-agent-embed">
+  <label>API Base URL: <input type="text" id="pqa-api-base" value="https://your-backend.azurewebsites.net" style="width: 300px;" /></label><br/>
+  <label>Input chuẩn:<br/><textarea id="pqa-input" rows="12" style="width: 100%;"></textarea></label><br/>
+  <button id="pqa-run">Run PQA Check</button>
+  <div id="pqa-result" style="margin-top: 16px; padding: 12px; border: 1px solid #ccc;"></div>
+</div>
+<script>
+(function() {
+  var API_BASE_URL = document.getElementById('pqa-api-base');
+  var input = document.getElementById('pqa-input');
+  var runBtn = document.getElementById('pqa-run');
+  var result = document.getElementById('pqa-result');
+  runBtn.onclick = function() {
+    var base = (API_BASE_URL.value || '').trim().replace(/\/$/, '');
+    var text = (input.value || '').trim();
+    if (!base || !text) { result.innerHTML = '<p style="color:red;">Nhập API URL và input.</p>'; return; }
+    runBtn.disabled = true;
+    fetch(base + '/check-release', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ input_text: text })
+    })
+    .then(function(r) { return r.ok ? r.json() : r.json().then(function(j){ throw new Error(j.detail || r.statusText); }); })
+    .then(function(data) {
+      var html = '<p><strong>Overall: ' + (data.overall_status || '') + '</strong></p>';
+      html += '<p>DD: ' + (data.DD || '') + ' | Source: ' + (data.Source || '') + ' | IT/ST: ' + (data['IT/ST'] || '') + ' | User Guide: ' + (data.User_Guide || '') + ' | Release Note: ' + (data.Release_Note || '') + ' | Overview: ' + (data.Overview || '') + '</p>';
+      if (data.violations && data.violations.length) {
+        html += '<ul>';
+        data.violations.forEach(function(v) { html += '<li>' + (v.message || v.code || '') + '</li>'; });
+        html += '</ul>';
+      }
+      result.innerHTML = html;
+    })
+    .catch(function(e) { result.innerHTML = '<p style="color:red;">' + (e.message || e) + '</p>'; })
+    .finally(function() { runBtn.disabled = false; });
+  };
+})();
+</script>

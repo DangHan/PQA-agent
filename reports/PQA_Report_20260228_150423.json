@@ -1,0 +1,64 @@
+{
+  "overall_status": "PASS",
+  "DD": "PASS",
+  "Source": "N/A",
+  "IT/ST": "N/A",
+  "User_Guide": "N/A",
+  "Release_Note": "N/A",
+  "Overview": "PASS",
+  "violations": [],
+  "category_results": [
+    {
+      "category": "Overview",
+      "status": "PASS",
+      "violations": []
+    },
+    {
+      "category": "DD",
+      "status": "PASS",
+      "violations": []
+    },
+    {
+      "category": "Source",
+      "status": "N/A",
+      "violations": []
+    },
+    {
+      "category": "IT/ST",
+      "status": "N/A",
+      "violations": []
+    },
+    {
+      "category": "User Guide",
+      "status": "N/A",
+      "violations": []
+    },
+    {
+      "category": "Release Note",
+      "status": "N/A",
+      "violations": []
+    }
+  ],
+  "validation_summary": {
+    "total_checks": 2,
+    "passed_checks": 2,
+    "failed_checks": 0,
+    "release_readiness_status": "PASS",
+    "health_score": 100
+  },
+  "project_name": "DEMOPROJ",
+  "release_info": [
+    {
+      "name": "Release 1 – DD",
+      "release_date": "2026-03-02"
+    }
+  ],
+  "scope": "DD, Coding, UT, IT, ST",
+  "validated_successfully": [
+    "Overview: ĐẠT",
+    "DD: ĐẠT"
+  ],
+  "ai_assessment": "Release đáp ứng tiêu chí kiểm tra. Điểm sức khỏe: 100%. Tất cả sản phẩm bàn giao bắt buộc đã có và tuân thủ tiêu chuẩn.",
+  "enterprise_report": "==============================\nĐÁNH GIÁ SẴN SÀNG RELEASE\n==============================\n\nTên dự án: DEMOPROJ\nRelease: Release 1 – DD | Date: 2026-03-02\nPhạm vi: DD, Coding, UT, IT, ST\n\n--- Tổng quan kiểm tra ---\nTổng số kiểm tra: 2\nĐạt: 2\nKhông đạt: 0\nSẵn sàng release: ĐẠT\nĐiểm sức khỏe: 100%\n\nĐã kiểm tra thành công:\n  • Overview: ĐẠT\n  • DD: ĐẠT\n\nĐánh giá AI:\n  Release đáp ứng tiêu chí kiểm tra. Điểm sức khỏe: 100%. Tất cả sản phẩm bàn giao bắt buộc đã có và tuân thủ tiêu chuẩn.",
+  "lang": "vi"
+}

@@ -1,0 +1,73 @@
+{
+  "overall_status": "FAIL",
+  "DD": "FAIL",
+  "Source": "PASS",
+  "IT/ST": "FAIL",
+  "User_Guide": "N/A",
+  "Release_Note": "N/A",
+  "Overview": "PASS",
+  "violations": [
+    {
+      "category": "DD",
+      "code": "MISSING_FILE",
+      "message": "Missing DD file",
+      "file_paths": [],
+      "details": null
+    },
+    {
+      "category": "IT/ST",
+      "code": "MISSING_FILE",
+      "message": "ST report missing",
+      "file_paths": [],
+      "details": null
+    }
+  ],
+  "category_results": [
+    {
+      "category": "Overview",
+      "status": "PASS",
+      "violations": []
+    },
+    {
+      "category": "DD",
+      "status": "FAIL",
+      "violations": [
+        {
+          "category": "DD",
+          "code": "MISSING_FILE",
+          "message": "Missing DD file",
+          "file_paths": [],
+          "details": null
+        }
+      ]
+    },
+    {
+      "category": "Source",
+      "status": "PASS",
+      "violations": []
+    },
+    {
+      "category": "IT/ST",
+      "status": "FAIL",
+      "violations": [
+        {
+          "category": "IT/ST",
+          "code": "MISSING_FILE",
+          "message": "ST report missing",
+          "file_paths": [],
+          "details": null
+        }
+      ]
+    },
+    {
+      "category": "User Guide",
+      "status": "N/A",
+      "violations": []
+    },
+    {
+      "category": "Release Note",
+      "status": "N/A",
+      "violations": []
+    }
+  ]
+}

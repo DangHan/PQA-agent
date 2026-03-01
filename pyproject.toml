@@ -1,0 +1,44 @@
+[project]
+name = "pqa-agent"
+version = "0.1.0"
+description = "PQA SharePoint Agent - Tự động kiểm tra Deliverables trên SharePoint"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "fastapi>=0.109.0",
+    "uvicorn[standard]>=0.27.0",
+    "langchain-core>=0.1.0",
+    "langchain>=0.1.0",
+    "langchain-openai>=0.0.5",
+    "langgraph>=0.0.20",
+    "msal>=1.26.0",
+    "requests>=2.31.0",
+    "openpyxl>=3.1.2",
+    "python-docx>=1.0.0",
+    "pyzipper>=0.3.6",
+    "pydantic>=2.5.0",
+    "pydantic-settings>=2.1.0",
+    "python-dotenv>=1.0.0",
+    "python-multipart>=0.0.6",
+    "sqlalchemy>=2.0.0",
+    "apscheduler>=3.10.0",
+]
+
+[project.optional-dependencies]
+dev = []
+gradio = ["gradio>=4.0.0"]
+
+[project.scripts]
+pqa-agent = "agent.main:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/agent"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src/agent", "sharepoint", "config.example.env"]
+
+# Chạy: uv sync  rồi  uv run pqa-agent  hoặc  uv run python -m agent.main

@@ -1,0 +1,438 @@
+{
+  "overall_status": "FAIL",
+  "project_name": "Demo",
+  "evaluation_date": "28/02/2026 18:42",
+  "releases": [
+    {
+      "release_name": "Release 1 – DD",
+      "release_date": "2026-03-02",
+      "total_checks": 2,
+      "failed_checks": 2,
+      "health_score": 0,
+      "status": "FAIL",
+      "failed_items": [
+        {
+          "category": "Overview",
+          "severity": "Critical",
+          "description": "Không có sản phẩm bàn giao trong thư mục release"
+        },
+        {
+          "category": "DD",
+          "severity": "Critical",
+          "description": "Thiếu tài liệu bắt buộc"
+        }
+      ],
+      "violations": [
+        {
+          "category": "Overview",
+          "code": "NO_DELIVERABLES",
+          "message": "No deliverables found for release",
+          "file_paths": [],
+          "details": "Release has expected deliverables but no files in folder"
+        },
+        {
+          "category": "DD",
+          "code": "MISSING_FILE",
+          "message": "Missing DD file",
+          "file_paths": [],
+          "details": null
+        }
+      ]
+    },
+    {
+      "release_name": "Release 2 – Trước UAT",
+      "release_date": "2026-05-12",
+      "total_checks": 5,
+      "failed_checks": 4,
+      "health_score": 20,
+      "status": "FAIL",
+      "failed_items": [
+        {
+          "category": "Overview",
+          "severity": "Critical",
+          "description": "Không có sản phẩm bàn giao trong thư mục release"
+        },
+        {
+          "category": "Source",
+          "severity": "Critical",
+          "description": "Thiếu tài liệu bắt buộc"
+        },
+        {
+          "category": "IT/ST",
+          "severity": "Critical",
+          "description": "Thiếu tài liệu bắt buộc"
+        },
+        {
+          "category": "IT/ST",
+          "severity": "Critical",
+          "description": "Thiếu tài liệu bắt buộc"
+        },
+        {
+          "category": "IT/ST",
+          "severity": "Critical",
+          "description": "Thiếu tài liệu bắt buộc"
+        },
+        {
+          "category": "User Guide",
+          "severity": "Critical",
+          "description": "Thiếu tài liệu bắt buộc"
+        }
+      ],
+      "violations": [
+        {
+          "category": "Overview",
+          "code": "NO_DELIVERABLES",
+          "message": "No deliverables found for release",
+          "file_paths": [],
+          "details": "Release has expected deliverables but no files in folder"
+        },
+        {
+          "category": "Source",
+          "code": "MISSING_FILE",
+          "message": "No source code zip file found",
+          "file_paths": [],
+          "details": null
+        },
+        {
+          "category": "IT/ST",
+          "code": "MISSING_FILE",
+          "message": "IT report missing",
+          "file_paths": [],
+          "details": null
+        },
+        {
+          "category": "IT/ST",
+          "code": "MISSING_FILE",
+          "message": "ST report missing",
+          "file_paths": [],
+          "details": null
+        },
+        {
+          "category": "IT/ST",
+          "code": "MISSING_FILE",
+          "message": "Test evidence missing",
+          "file_paths": [],
+          "details": null
+        },
+        {
+          "category": "User Guide",
+          "code": "MISSING_FILE",
+          "message": "User guide / tài liệu hướng dẫn missing",
+          "file_paths": [],
+          "details": null
+        }
+      ]
+    },
+    {
+      "release_name": "Release 3 – Sau khi fix UAT",
+      "release_date": "2026-06-12",
+      "total_checks": 6,
+      "failed_checks": 5,
+      "health_score": 16,
+      "status": "FAIL",
+      "failed_items": [
+        {
+          "category": "Overview",
+          "severity": "Critical",
+          "description": "Không có sản phẩm bàn giao trong thư mục release"
+        },
+        {
+          "category": "Source",
+          "severity": "Critical",
+          "description": "Thiếu tài liệu bắt buộc"
+        },
+        {
+          "category": "IT/ST",
+          "severity": "Critical",
+          "description": "Thiếu tài liệu bắt buộc"
+        },
+        {
+          "category": "IT/ST",
+          "severity": "Critical",
+          "description": "Thiếu tài liệu bắt buộc"
+        },
+        {
+          "category": "IT/ST",
+          "severity": "Critical",
+          "description": "Thiếu tài liệu bắt buộc"
+        },
+        {
+          "category": "User Guide",
+          "severity": "Critical",
+          "description": "Thiếu tài liệu bắt buộc"
+        },
+        {
+          "category": "Release Note",
+          "severity": "Critical",
+          "description": "Thiếu tài liệu bắt buộc"
+        }
+      ],
+      "violations": [
+        {
+          "category": "Overview",
+          "code": "NO_DELIVERABLES",
+          "message": "No deliverables found for release",
+          "file_paths": [],
+          "details": "Release has expected deliverables but no files in folder"
+        },
+        {
+          "category": "Source",
+          "code": "MISSING_FILE",
+          "message": "No source code zip file found",
+          "file_paths": [],
+          "details": null
+        },
+        {
+          "category": "IT/ST",
+          "code": "MISSING_FILE",
+          "message": "IT report missing",
+          "file_paths": [],
+          "details": null
+        },
+        {
+          "category": "IT/ST",
+          "code": "MISSING_FILE",
+          "message": "ST report missing",
+          "file_paths": [],
+          "details": null
+        },
+        {
+          "category": "IT/ST",
+          "code": "MISSING_FILE",
+          "message": "Test evidence missing",
+          "file_paths": [],
+          "details": null
+        },
+        {
+          "category": "User Guide",
+          "code": "MISSING_FILE",
+          "message": "User guide / tài liệu hướng dẫn missing",
+          "file_paths": [],
+          "details": null
+        },
+        {
+          "category": "Release Note",
+          "code": "MISSING_FILE",
+          "message": "Release Note file missing",
+          "file_paths": [],
+          "details": null
+        }
+      ]
+    }
+  ],
+  "project_summary": {
+    "total_releases": 3,
+    "pass_count": 0,
+    "warning_count": 0,
+    "fail_count": 3
+  },
+  "scope": "DD, Coding, UT, IT, ST",
+  "violations": [
+    {
+      "category": "Overview",
+      "code": "NO_DELIVERABLES",
+      "message": "No deliverables found for release",
+      "file_paths": [],
+      "details": "Release has expected deliverables but no files in folder"
+    },
+    {
+      "category": "DD",
+      "code": "MISSING_FILE",
+      "message": "Missing DD file",
+      "file_paths": [],
+      "details": null
+    },
+    {
+      "category": "Overview",
+      "code": "NO_DELIVERABLES",
+      "message": "No deliverables found for release",
+      "file_paths": [],
+      "details": "Release has expected deliverables but no files in folder"
+    },
+    {
+      "category": "Source",
+      "code": "MISSING_FILE",
+      "message": "No source code zip file found",
+      "file_paths": [],
+      "details": null
+    },
+    {
+      "category": "IT/ST",
+      "code": "MISSING_FILE",
+      "message": "IT report missing",
+      "file_paths": [],
+      "details": null
+    },
+    {
+      "category": "IT/ST",
+      "code": "MISSING_FILE",
+      "message": "ST report missing",
+      "file_paths": [],
+      "details": null
+    },
+    {
+      "category": "IT/ST",
+      "code": "MISSING_FILE",
+      "message": "Test evidence missing",
+      "file_paths": [],
+      "details": null
+    },
+    {
+      "category": "User Guide",
+      "code": "MISSING_FILE",
+      "message": "User guide / tài liệu hướng dẫn missing",
+      "file_paths": [],
+      "details": null
+    },
+    {
+      "category": "Overview",
+      "code": "NO_DELIVERABLES",
+      "message": "No deliverables found for release",
+      "file_paths": [],
+      "details": "Release has expected deliverables but no files in folder"
+    },
+    {
+      "category": "Source",
+      "code": "MISSING_FILE",
+      "message": "No source code zip file found",
+      "file_paths": [],
+      "details": null
+    },
+    {
+      "category": "IT/ST",
+      "code": "MISSING_FILE",
+      "message": "IT report missing",
+      "file_paths": [],
+      "details": null
+    },
+    {
+      "category": "IT/ST",
+      "code": "MISSING_FILE",
+      "message": "ST report missing",
+      "file_paths": [],
+      "details": null
+    },
+    {
+      "category": "IT/ST",
+      "code": "MISSING_FILE",
+      "message": "Test evidence missing",
+      "file_paths": [],
+      "details": null
+    },
+    {
+      "category": "User Guide",
+      "code": "MISSING_FILE",
+      "message": "User guide / tài liệu hướng dẫn missing",
+      "file_paths": [],
+      "details": null
+    },
+    {
+      "category": "Release Note",
+      "code": "MISSING_FILE",
+      "message": "Release Note file missing",
+      "file_paths": [],
+      "details": null
+    }
+  ],
+  "enterprise_report": "==================================\nĐÁNH GIÁ SẴN SÀNG PHÁT HÀNH\n==================================\n\nTên dự án: Demo\nNgày đánh giá: 28/02/2026 18:42\n\n----------------------------------\n🔹 Release 1 – DD (2026-03-02)\n----------------------------------\nTrạng thái: Không đạt\nTỷ lệ hoàn thành tiêu chí: 0%\n\nLỗi theo hạng mục:\n- Tổng quan: Không có sản phẩm bàn giao trong thư mục release (Mức độ: Nghiêm trọng)\n- Tài liệu thiết kế (DD): Thiếu tài liệu bắt buộc (Mức độ: Nghiêm trọng)\n\n----------------------------------\n🔹 Release 2 – Trước UAT (2026-05-12)\n----------------------------------\nTrạng thái: Không đạt\nTỷ lệ hoàn thành tiêu chí: 20%\n\nLỗi theo hạng mục:\n- Tổng quan: Không có sản phẩm bàn giao trong thư mục release (Mức độ: Nghiêm trọng)\n- Mã nguồn: Thiếu tài liệu bắt buộc (Mức độ: Nghiêm trọng)\n- IT/ST: Thiếu tài liệu bắt buộc (Mức độ: Nghiêm trọng)\n- IT/ST: Thiếu tài liệu bắt buộc (Mức độ: Nghiêm trọng)\n- IT/ST: Thiếu tài liệu bắt buộc (Mức độ: Nghiêm trọng)\n- Tài liệu hướng dẫn: Thiếu tài liệu bắt buộc (Mức độ: Nghiêm trọng)\n\n----------------------------------\n🔹 Release 3 – Sau khi fix UAT (2026-06-12)\n----------------------------------\nTrạng thái: Không đạt\nTỷ lệ hoàn thành tiêu chí: 16%\n\nLỗi theo hạng mục:\n- Tổng quan: Không có sản phẩm bàn giao trong thư mục release (Mức độ: Nghiêm trọng)\n- Mã nguồn: Thiếu tài liệu bắt buộc (Mức độ: Nghiêm trọng)\n- IT/ST: Thiếu tài liệu bắt buộc (Mức độ: Nghiêm trọng)\n- IT/ST: Thiếu tài liệu bắt buộc (Mức độ: Nghiêm trọng)\n- IT/ST: Thiếu tài liệu bắt buộc (Mức độ: Nghiêm trọng)\n- Tài liệu hướng dẫn: Thiếu tài liệu bắt buộc (Mức độ: Nghiêm trọng)\n- Bản ghi phát hành: Thiếu tài liệu bắt buộc (Mức độ: Nghiêm trọng)\n\n==================================\nTỔNG QUAN DỰ ÁN\n==================================\nTổng số release: 3\nĐạt: 0\nCần bổ sung: 0\nKhông đạt: 3",
+  "release_info": [
+    {
+      "name": "Release 1 – DD",
+      "release_date": "2026-03-02"
+    },
+    {
+      "name": "Release 2 – Trước UAT",
+      "release_date": "2026-05-12"
+    },
+    {
+      "name": "Release 3 – Sau khi fix UAT",
+      "release_date": "2026-06-12"
+    }
+  ],
+  "DD": "FAIL",
+  "Source": "FAIL",
+  "IT/ST": "FAIL",
+  "User_Guide": "FAIL",
+  "Release_Note": "FAIL",
+  "Overview": "FAIL",
+  "validation_summary": {
+    "total_checks": 13,
+    "passed_checks": 2,
+    "failed_checks": 11,
+    "release_readiness_status": "FAIL",
+    "health_score": 12
+  },
+  "has_fail_or_warning": true,
+  "category_results": [],
+  "grouped_violations": [
+    {
+      "category": "DD",
+      "category_label": "Tài liệu thiết kế (DD)",
+      "items": [
+        {
+          "message": "Thiếu tài liệu thiết kế DD",
+          "severity": "Critical"
+        }
+      ]
+    },
+    {
+      "category": "IT/ST",
+      "category_label": "IT/ST",
+      "items": [
+        {
+          "message": "Thiếu báo cáo IT",
+          "severity": "Critical"
+        },
+        {
+          "message": "Thiếu báo cáo ST",
+          "severity": "Critical"
+        },
+        {
+          "message": "Thiếu Test Evidence",
+          "severity": "Critical"
+        }
+      ]
+    },
+    {
+      "category": "Overview",
+      "category_label": "Tổng quan",
+      "items": [
+        {
+          "message": "Không có sản phẩm bàn giao trong thư mục release",
+          "severity": "Critical"
+        }
+      ]
+    },
+    {
+      "category": "Release Note",
+      "category_label": "Ghi chú phát hành",
+      "items": [
+        {
+          "message": "Thiếu tài liệu bắt buộc",
+          "severity": "Critical"
+        }
+      ]
+    },
+    {
+      "category": "Source",
+      "category_label": "Mã nguồn",
+      "items": [
+        {
+          "message": "Thiếu tài liệu bắt buộc",
+          "severity": "Critical"
+        }
+      ]
+    },
+    {
+      "category": "User Guide",
+      "category_label": "Tài liệu hướng dẫn",
+      "items": [
+        {
+          "message": "Thiếu tài liệu bắt buộc",
+          "severity": "Critical"
+        }
+      ]
+    }
+  ],
+  "lang": "vi"
+}

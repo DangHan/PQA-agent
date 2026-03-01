@@ -1,0 +1,1252 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PQA Demo – SharePoint</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: "Segoe UI", system-ui, sans-serif; background: #f3f2f1; min-height: 100vh; }
+    .topbar {
+      background: linear-gradient(135deg, #0078d4 0%, #106ebe 100%);
+      color: #fff; height: 48px; display: flex; align-items: center; padding: 0 16px; gap: 12px;
+    }
+    .topbar svg { width: 24px; height: 24px; opacity: 0.95; }
+    .topbar h1 { margin: 0; font-size: 1rem; font-weight: 600; }
+    .topbar .badge { background: rgba(255,255,255,0.25); padding: 2px 8px; border-radius: 4px; font-size: 0.75rem; }
+    .layout { display: flex; min-height: calc(100vh - 48px); }
+    .left-rail {
+      width: 220px; background: #fff; border-right: 1px solid #edebe9; padding: 12px 0;
+    }
+    .left-rail a { display: flex; align-items: center; gap: 10px; padding: 8px 16px; color: #323130; text-decoration: none; font-size: 0.9rem; }
+    .left-rail a:hover { background: #f3f2f1; }
+    .left-rail a.active { background: #e1dfdd; font-weight: 600; }
+    .left-rail .icon { width: 20px; height: 20px; opacity: 0.8; }
+    .main {
+      flex: 1; padding: 20px 24px; overflow: auto;
+    }
+    .toolbar { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; flex-wrap: wrap; }
+    .toolbar .pqa-btn {
+      background: #0078d4; color: #fff; border: none; padding: 8px 16px; border-radius: 4px;
+      font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 8px;
+    }
+    .toolbar .pqa-btn:hover { background: #106ebe; }
+    .pqa-btn-secondary { background: #107c10 !important; }
+    .pqa-btn-secondary:hover { background: #0e6b0e !important; }
+    .pqa-btn-delete { background: #d13438 !important; padding: 4px 10px !important; font-size: 0.9rem; display: none !important; }
+    .actions-cell { display: none !important; }
+    .pqa-btn-delete:hover { background: #a4262c !important; }
+    .actions-cell { width: 80px; text-align: center; }
+    .breadcrumb { color: #605e5c; font-size: 0.9rem; margin-bottom: 12px; }
+    .breadcrumb a { color: #0078d4; text-decoration: none; }
+    .breadcrumb a:hover { text-decoration: underline; }
+    .breadcrumb span { color: #323130; }
+    .doc-list {
+      background: #fff; border: 1px solid #edebe9; border-radius: 4px; overflow: hidden;
+    }
+    .doc-list table { width: 100%; border-collapse: collapse; }
+    .doc-list th { text-align: left; padding: 10px 16px; background: #faf9f8; border-bottom: 1px solid #edebe9; font-weight: 600; font-size: 0.85rem; color: #323130; }
+    .doc-list td { padding: 10px 16px; border-bottom: 1px solid #edebe9; font-size: 0.9rem; }
+    .doc-list tr:hover { background: #faf9f8; }
+    .doc-list tr.clickable { cursor: pointer; }
+    .doc-list .icon-cell { width: 40px; }
+    .doc-list .icon-folder { color: #f5c542; }
+    .doc-list .icon-file { color: #0078d4; }
+    .doc-list .name { font-weight: 500; color: #0078d4; }
+    .doc-list tr.clickable .name { cursor: pointer; }
+    .doc-list .type { color: #605e5c; font-size: 0.85rem; }
+    .doc-list .modified { color: #605e5c; font-size: 0.85rem; }
+    .empty { padding: 40px; text-align: center; color: #605e5c; }
+    .upload-zone {
+      border: 2px dashed #0078d4; background: #f0f7ff; border-radius: 8px;
+      padding: 24px; text-align: center; margin-bottom: 16px; cursor: pointer;
+      transition: background 0.2s, border-color 0.2s;
+      display: none !important;
+    }
+    .upload-zone:hover, .upload-zone.dragover { background: #e0efff; border-color: #106ebe; }
+    .upload-zone .upload-text { color: #0078d4; font-weight: 500; margin-bottom: 4px; }
+    .upload-zone .upload-hint { color: #605e5c; font-size: 0.85rem; }
+    .upload-zone input[type="file"] { display: none; }
+    .upload-status { font-size: 0.9rem; margin-top: 8px; }
+    .upload-status.success { color: #107c10; }
+    .upload-status.error { color: #d13438; }
+    .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.4); display: none; align-items: center; justify-content: center; z-index: 1000; }
+    .modal-overlay.show { display: flex; }
+    .modal { background: #fff; padding: 24px; border-radius: 8px; min-width: 320px; box-shadow: 0 4px 20px rgba(0,0,0,0.15); }
+    .modal h3 { margin: 0 0 16px; font-size: 1.1rem; }
+    .modal input { width: 100%; padding: 8px 12px; border: 1px solid #ccc; border-radius: 4px; font-size: 0.95rem; box-sizing: border-box; }
+    .modal-actions { margin-top: 16px; display: flex; gap: 8px; justify-content: flex-end; }
+    .modal-actions button { padding: 8px 16px; border-radius: 4px; cursor: pointer; font-weight: 600; }
+    .modal-actions .btn-primary { background: #0078d4; color: #fff; border: none; }
+    .modal-actions .btn-secondary { background: #f3f2f1; color: #323130; border: none; }
+    .chat-lang-btn { background: rgba(255,255,255,0.25); border: 1px solid rgba(255,255,255,0.5); color: #fff; padding: 4px 10px; border-radius: 4px; cursor: pointer; font-size: 0.8rem; }
+    .chat-lang-btn.active { background: rgba(255,255,255,0.5); font-weight: 600; }
+    .chat-expand-btn { background: rgba(255,255,255,0.25); border: 1px solid rgba(255,255,255,0.5); color: #fff; padding: 4px 10px; border-radius: 4px; cursor: pointer; font-size: 1rem; }
+    /* Floating AI Button */
+    .ai-fab-wrap { position: fixed; bottom: 24px; right: 24px; z-index: 900; }
+    .ai-fab {
+      display: flex; align-items: center; gap: 8px; padding: 12px 20px; border-radius: 28px;
+      background: #0078d4; color: #fff; border: none; font-weight: 600; font-size: 0.95rem;
+      cursor: pointer; box-shadow: 0 4px 12px rgba(0,120,212,0.4); transition: opacity 0.2s, transform 0.2s;
+    }
+    .ai-fab:hover { transform: translateY(-1px); }
+    .ai-fab.active { opacity: 1; }
+    .ai-fab.inactive { opacity: 0.5; cursor: not-allowed; pointer-events: none; }
+    .ai-fab.inactive:hover { transform: none; }
+    .ai-fab-wrap.inactive-wrap { cursor: help; }
+    .ai-fab-wrap.inactive-wrap .ai-fab { pointer-events: none; }
+    .ai-fab .fab-icon { width: 24px; height: 24px; }
+    .ai-fab .context-dot { width: 8px; height: 8px; border-radius: 50%; background: #107c10; flex-shrink: 0; }
+    .ai-fab .context-label { font-size: 0.75rem; opacity: 0.9; }
+    .ai-fab-tooltip {
+      position: absolute; bottom: 100%; left: 50%; transform: translateX(-50%); margin-bottom: 8px;
+      padding: 8px 12px; background: #323130; color: #fff; font-size: 0.8rem; border-radius: 4px;
+      white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity 0.2s;
+    }
+    .ai-fab-wrap.inactive-wrap .ai-fab-tooltip { display: block; }
+    .ai-fab-wrap.inactive-wrap:hover .ai-fab-tooltip { opacity: 1; }
+    .ai-fab-wrap:not(.inactive-wrap) .ai-fab-tooltip { display: none; }
+    /* Context hint banner */
+    .context-hint {
+      padding: 8px 16px; background: #e6f3ff; border-left: 4px solid #0078d4; border-radius: 4px;
+      font-size: 0.9rem; color: #323130; margin-bottom: 12px; display: none;
+    }
+    .context-hint.show { display: block; }
+    /* Side panel chat */
+    .chat-panel-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.2); z-index: 1000; display: none; }
+    .chat-panel-overlay.show { display: block; }
+    .chat-panel {
+      position: fixed; top: 0; right: 0; width: 420px; max-width: 100%; height: 100vh;
+      background: #fff; box-shadow: -4px 0 20px rgba(0,0,0,0.15); z-index: 1001;
+      display: flex; flex-direction: column; transform: translateX(100%); transition: width 0.3s ease, transform 0.3s ease;
+    }
+    .chat-panel.show { transform: translateX(0); }
+    .chat-panel.expanded { width: 65%; min-width: 500px; }
+    .chat-panel-header {
+      padding: 16px 20px; background: #0078d4; color: #fff; display: flex; align-items: center; justify-content: space-between;
+    }
+    .chat-panel-header h3 { margin: 0; font-size: 1rem; }
+    .chat-panel-close { background: none; border: none; color: #fff; cursor: pointer; padding: 4px; font-size: 1.2rem; }
+    .chat-panel-context { padding: 8px 16px; background: #f5f5f5; font-size: 0.8rem; color: #605e5c; }
+    .chat-panel-messages { flex: 1; overflow-y: auto; padding: 16px; }
+    .chat-panel-input { padding: 12px 16px; border-top: 1px solid #e0e0e0; display: flex; gap: 8px; }
+    .chat-panel-input textarea { flex: 1; min-height: 60px; padding: 10px; border: 1px solid #ccc; border-radius: 6px; resize: none; font-family: inherit; }
+    .chat-panel-input button { padding: 10px 20px; background: #0078d4; color: #fff; border: none; border-radius: 6px; cursor: pointer; font-weight: 600; }
+    .chat-msg { margin-bottom: 12px; padding: 10px 14px; border-radius: 8px; max-width: 95%; }
+    .chat-msg.user { background: #0078d4; color: #fff; margin-left: auto; white-space: pre-wrap; }
+    .chat-msg.agent { background: #f3f2f1; color: #323130; }
+    .chat-msg.agent pre { white-space: pre-wrap; font-size: 0.85rem; margin: 0; }
+    .chat-msg.agent.report { max-width: 100%; }
+    .chat-msg.agent .overall { font-size: 1.1rem; font-weight: 700; margin-bottom: 8px; }
+    .chat-msg.agent .overall.pass { color: #107c10; }
+    .chat-msg.agent .overall.warning { color: #f0ad4e; }
+    .chat-msg.agent .overall.fail { color: #d13438; }
+    .chat-msg.agent table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 0.9rem; }
+    .chat-msg.agent th, .chat-msg.agent td { border: 1px solid #ddd; padding: 6px 8px; text-align: left; }
+    .chat-msg.agent .violations { margin-top: 10px; }
+    .chat-msg.agent .violations ul { margin: 4px 0 0; padding-left: 20px; }
+    .chat-msg.agent .violations .severity-badge { font-size: 0.75rem; padding: 2px 6px; border-radius: 4px; margin-right: 6px; }
+    .chat-msg.agent .violations .severity-badge.critical { background: #d9534f; color: #fff; }
+    .chat-msg.agent .violations .severity-badge.major { background: #f0ad4e; color: #fff; }
+    .chat-msg.agent .violations .severity-badge.minor { background: #5bc0de; color: #333; }
+    .mock-history-collapsible.collapsed { display: none !important; }
+    .mock-history-toggle-icon { font-size: 0.75rem; transition: transform 0.2s; }
+    .mock-history-toggle.collapsed .mock-history-toggle-icon { transform: rotate(-90deg); }
+    .chat-msg.agent .report-actions { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 8px; }
+    .chat-msg.agent .btn-export { background: #107c10; color: #fff; border: none; padding: 8px 14px; border-radius: 6px; cursor: pointer; font-size: 0.85rem; }
+    .chat-msg.agent .btn-export:hover { background: #0d6b0d; }
+    .chat-msg.agent .btn-export-hidden { display: none !important; }
+    .toast-msg { position: fixed; bottom: 100px; left: 50%; transform: translateX(-50%); padding: 12px 20px; background: #323130; color: #fff; border-radius: 6px; font-size: 0.9rem; z-index: 1100; opacity: 0; transition: opacity 0.2s; pointer-events: none; }
+    .toast-msg.show { opacity: 1; }
+    /* Governance Action Panel - only when NOT_READY */
+    .governance-panel { background: #fff4f4; border-left: 5px solid #d9534f; padding: 20px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); margin-top: 20px; animation: governanceSlideDown 0.3s ease-out; }
+    @keyframes governanceSlideDown { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+    .governance-panel.hidden { display: none !important; }
+    .governance-section-a { margin-bottom: 20px; }
+    .governance-title { display: flex; align-items: center; gap: 10px; font-size: 1.15rem; font-weight: 700; color: #333; margin-bottom: 12px; }
+    .governance-title .icon { font-size: 1.4rem; }
+    .governance-meta { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+    .governance-risk-badge { padding: 4px 12px; border-radius: 6px; font-size: 0.85rem; font-weight: 600; }
+    .governance-risk-badge.critical { background: #d9534f; color: #fff; }
+    .governance-risk-badge.warning { background: #f0ad4e; color: #fff; }
+    .governance-risk-badge.minor { background: #f5c542; color: #333; }
+    .governance-health { font-size: 1.5rem; font-weight: 700; color: #d9534f; }
+    .governance-buttons { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 16px; }
+    .governance-btn { padding: 12px 24px; border-radius: 8px; font-weight: 600; font-size: 1rem; cursor: pointer; border: none; transition: opacity 0.2s, transform 0.1s; min-width: 180px; }
+    .governance-btn:hover { opacity: 0.9; transform: translateY(-1px); }
+    .governance-btn-primary { background: #d9534f; color: #fff; }
+    .governance-btn-secondary { background: #6c757d; color: #fff; }
+    .governance-email-form { max-height: 0; overflow: hidden; transition: max-height 0.3s ease-out; }
+    .governance-email-form.expanded { max-height: 500px; }
+    .governance-email-form .form-inner { padding-top: 20px; border-top: 1px solid rgba(217,83,79,0.3); margin-top: 16px; }
+    .governance-email-form label { display: block; margin-top: 12px; font-size: 0.9rem; font-weight: 500; color: #333; }
+    .governance-email-form input, .governance-email-form select { width: 100%; padding: 8px 12px; border: 1px solid #ccc; border-radius: 6px; font-size: 0.95rem; box-sizing: border-box; margin-top: 4px; }
+    .governance-email-form .form-row { margin-top: 12px; display: flex; align-items: center; gap: 8px; }
+    .governance-email-form .form-row input[type="checkbox"] { width: auto; margin: 0; }
+    .governance-email-form .form-actions { margin-top: 16px; display: flex; gap: 10px; }
+    .governance-email-form .btn-send { background: #d9534f; color: #fff; padding: 10px 20px; border: none; border-radius: 6px; font-weight: 600; cursor: pointer; }
+    .governance-email-form .btn-send:hover:not(:disabled) { opacity: 0.9; }
+    .governance-email-form .btn-send:disabled { opacity: 0.6; cursor: not-allowed; }
+    .governance-email-form .btn-cancel { background: #6c757d; color: #fff; padding: 10px 20px; border: none; border-radius: 6px; font-weight: 600; cursor: pointer; }
+    .governance-success { color: #107c10; font-weight: 600; margin-top: 12px; }
+    .governance-error { color: #d13438; font-size: 0.9rem; margin-top: 8px; }
+    .chat-dashboard { padding: 12px 16px; background: #f9f9f9; border-bottom: 1px solid #e0e0e0; font-size: 0.85rem; }
+    .chat-dashboard-cards { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 8px; }
+    .chat-dashboard-card { padding: 8px 12px; background: #fff; border-radius: 4px; border: 1px solid #e0e0e0; }
+    .chat-history-table { width: 100%; border-collapse: collapse; font-size: 0.8rem; }
+    .chat-history-table th, .chat-history-table td { padding: 4px 8px; border: 1px solid #e0e0e0; }
+    .chat-history-table th { background: #f5f5f5; }
+    .btn-stats-global { background: #6c757d; color: #fff; border: none; padding: 8px 14px; border-radius: 6px; cursor: pointer; font-size: 0.9rem; margin-top: 12px; display: none !important; }
+    .btn-stats-global:hover { background: #5a6268; }
+    .stats-modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.4); display: none; align-items: center; justify-content: center; z-index: 2000; }
+    .stats-modal-overlay.show { display: flex; }
+    .stats-modal { background: #fff; padding: 24px; border-radius: 8px; min-width: 480px; max-width: 90vw; max-height: 85vh; overflow-y: auto; box-shadow: 0 4px 20px rgba(0,0,0,0.15); }
+    .stats-modal h3 { margin: 0 0 16px; font-size: 1.1rem; color: #323130; }
+    .stats-summary { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 20px; padding: 12px; background: #f5f5f5; border-radius: 6px; }
+    .stats-summary-item { min-width: 140px; }
+    .stats-summary-item .label { font-size: 0.85rem; color: #605e5c; }
+    .stats-summary-item .value { font-size: 1.1rem; font-weight: 700; }
+    .stats-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    .stats-table th, .stats-table td { border: 1px solid #e0e0e0; padding: 8px 12px; text-align: left; }
+    .stats-table th { background: #f5f5f5; font-weight: 600; }
+    .stats-modal-close { margin-top: 16px; padding: 8px 16px; background: #6c757d; color: #fff; border: none; border-radius: 6px; cursor: pointer; }
+    .stats-modal-close:hover { background: #5a6268; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 3h8v8H3V3zm10 0h8v8h-8V3zM3 13h8v8H3v-8zm10 0h8v8h-8v-8z"/></svg>
+    <h1>PQA Demo – SharePoint</h1>
+    <!-- <span class="badge"></span> -->
+  </header>
+  <div class="layout">
+    <nav class="left-rail">
+      <a href="#" data-path="" class="nav-link active">Tất cả tài liệu</a>
+    </nav>
+    <main class="main">
+      <div class="toolbar">
+        <button type="button" class="pqa-btn" id="newFolderBtn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M10 4H4c-1.11 0-2 .89-2 2v12c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V8c0-1.11-.89-2-2-2h-8l-2-2z"/><path d="M14 12h-4v-2h4v2zm0 2h-4v2h4v-2z"/></svg>
+          Tạo thư mục
+        </button>
+      </div>
+      <div class="modal-overlay" id="newFolderModal">
+        <div class="modal">
+          <h3>Tạo thư mục mới</h3>
+          <input type="text" id="newFolderInput" placeholder="Nhập tên thư mục (vd: DEMOPROJ, Release_1)" />
+          <div class="modal-actions">
+            <button type="button" class="btn-secondary" id="modalCancel">Hủy</button>
+            <button type="button" class="btn-primary" id="modalCreate">Tạo</button>
+          </div>
+        </div>
+      </div>
+      <div class="breadcrumb" id="breadcrumb">Tất cả tài liệu</div>
+      <div class="upload-zone" id="uploadZone">
+        <input type="file" id="fileInput" multiple />
+        <div class="upload-text">Kéo thả file vào đây hoặc nhấp để chọn</div>
+        <div class="upload-hint">Upload vào thư mục hiện tại. Cấu trúc: Tên dự án → Deliverables → Release_X (vd: DEMOPROJ/Deliverables/Release_1). Điều hướng đến thư mục Release trước khi upload để Agent dùng file khi kiểm tra.</div>
+        <div class="upload-status" id="uploadStatus"></div>
+      </div>
+      <div class="doc-list">
+        <table>
+          <thead>
+            <tr>
+              <th class="icon-cell"></th>
+              <th>Tên</th>
+              <th>Sửa đổi lúc</th>
+              <th>Loại</th>
+              <th class="actions-cell">Thao tác</th>
+            </tr>
+          </thead>
+          <tbody id="tbody"></tbody>
+        </table>
+        <div class="empty" id="empty" style="display: none;">Không có mục nào.</div>
+      </div>
+    </main>
+  </div>
+
+  <div class="ai-fab-wrap inactive-wrap" id="aiFabWrap">
+    <button type="button" class="ai-fab inactive" id="aiFab" title="Assess Release Readiness">
+      <span class="fab-icon"><svg viewBox="0 0 24 24" fill="currentColor" width="24" height="24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg></span>
+      <span class="context-dot" id="contextDot" style="display:none;"></span>
+      <span id="aiFabLabel">Assess Release Readiness</span>
+      <span class="context-label" id="contextActiveLabel" style="display:none;"></span>
+    </button>
+    <span class="ai-fab-tooltip" id="aiFabTooltip">Release Validation is available inside Deliverables folders only.</span>
+  </div>
+
+  <div class="toast-msg" id="toastMsg">Release Validation is available inside Deliverables folders only.</div>
+  <div class="chat-panel-overlay" id="chatPanelOverlay"></div>
+  <div class="chat-panel" id="chatPanel">
+    <div class="chat-panel-header">
+      <h3>Package Release Validation Agent</h3>
+      <div class="chat-panel-actions" style="display:flex;align-items:center;gap:8px;">
+        <button type="button" class="chat-expand-btn" id="chatExpandBtn" title="Mở rộng / Thu nhỏ" aria-label="Expand">⛶</button>
+        <div class="chat-panel-lang" style="display:flex;gap:6px;">
+          <button type="button" data-lang="vi" class="chat-lang-btn">VI</button>
+          <button type="button" data-lang="en" class="chat-lang-btn">EN</button>
+        </div>
+      </div>
+      <button type="button" class="chat-panel-close" id="chatPanelClose" aria-label="Close">&times;</button>
+    </div>
+    <div class="chat-panel-context" id="chatPanelContext"></div>
+    <div class="chat-dashboard" id="chatDashboard">
+      <div class="chat-dashboard-cards">
+        <span><span id="mockDashLabelTotal">Tổng</span>: <strong id="mockDashTotal">0</strong></span>
+        <span><span id="mockDashLabelPass">Đạt</span>: <strong id="mockDashPass">0</strong></span>
+        <span><span id="mockDashLabelFail">Không đạt</span>: <strong id="mockDashFail">0</strong></span>
+        <span><span id="mockDashLabelFailRate">Tỷ lệ không đạt</span>: <strong id="mockDashFailRate">0%</strong></span>
+      </div>
+      <div class="mock-history-toggle" style="cursor:pointer;user-select:none;display:flex;align-items:center;gap:8px;margin-bottom:8px;" title="Thu gọn / Mở rộng">
+        <span class="mock-history-toggle-icon">▼</span> <strong id="mockHistoryTitle">Lịch sử kiểm tra</strong>
+      </div>
+      <div class="mock-history-collapsible">
+        <table class="chat-history-table"><thead><tr><th id="mockHistoryThTime">Thời gian</th><th id="mockHistoryThStatus">Trạng thái</th><th id="mockHistoryThRate">Điểm</th></tr></thead><tbody id="mockHistoryBody"></tbody></table>
+      </div>
+      <button type="button" class="btn-stats-global" id="btnStatsGlobal">🔍 Xem thống kê toàn dự án</button>
+    </div>
+    <div class="stats-modal-overlay" id="statsModalOverlay">
+      <div class="stats-modal">
+        <h3>THỐNG KÊ TOÀN DỰ ÁN</h3>
+        <div class="stats-summary" id="statsSummary">
+          <div class="stats-summary-item"><span class="label">Tổng số dự án</span><div class="value" id="statsTotalProjects">0</div></div>
+          <div class="stats-summary-item"><span class="label">Tổng số release đã kiểm tra</span><div class="value" id="statsTotalReleases">0</div></div>
+          <div class="stats-summary-item"><span class="label">Tổng số lần không đạt</span><div class="value" id="statsTotalFail">0</div></div>
+          <div class="stats-summary-item"><span class="label">Tỷ lệ không đạt trung bình (%)</span><div class="value" id="statsGlobalFailRate">0</div></div>
+        </div>
+        <table class="stats-table">
+          <thead><tr><th>Dự án</th><th>Số Release</th><th>Số lần kiểm tra</th><th>Tỷ lệ không đạt</th></tr></thead>
+          <tbody id="statsTableBody"></tbody>
+        </table>
+        <button type="button" class="stats-modal-close" id="statsModalClose">Đóng</button>
+      </div>
+    </div>
+    <div class="chat-panel-messages" id="chatPanelMessages"></div>
+    <div class="chat-panel-input">
+      <textarea id="chatInput" placeholder=""></textarea>
+      <button type="button" id="chatSendBtn"></button>
+    </div>
+  </div>
+
+  <script>
+(function () {
+  var baseUrl = window.location.origin;
+
+  function getLang() {
+    var lang = (sessionStorage.getItem('pqa_agent_lang') || 'vi').toLowerCase();
+    return lang === 'en' ? 'en' : 'vi';
+  }
+  var CHAT_STRINGS = {
+    vi: {
+      placeholder: "Nhập đầy đủ nội dung(Tên dự án, MỐC RELEASE, Ngày release, Sản phẩm bàn giao...) rồi gửi.",
+      send: "Gửi",
+      loading: "Đang kiểm tra...",
+      overall: "Trạng thái tổng thể",
+      category: "Hạng mục",
+      status: "Trạng thái",
+      pass: "ĐẠT",
+      fail: "KHÔNG ĐẠT",
+      passQualified: "ĐẠT – Đủ điều kiện triển khai",
+      failNotQualified: "KHÔNG ĐẠT – Chưa đủ điều kiện triển khai",
+      violationDetail: "Chi tiết lỗi",
+      categoryOverview: "Tổng quan",
+      categoryDD: "Tài liệu thiết kế (DD)",
+      categorySource: "Mã nguồn",
+      categoryITST: "IT/ST",
+      categoryUserGuide: "Tài liệu hướng dẫn",
+      categoryReleaseNote: "Ghi chú phát hành",
+      downloadExcel: "Tải báo cáo Excel",
+      downloadWord: "Tải báo cáo Word",
+      downloadHtml: "Tải HTML",
+      downloadTxt: "Tải TXT",
+      downloadJson: "Tải JSON",
+      expandTitle: "Mở rộng / Thu nhỏ",
+      time: "Thời gian",
+      infoRequired: "Thông tin chưa đủ. Vui lòng cung cấp thêm.",
+      downloadError: "Lỗi tải báo cáo: ",
+      error: "Lỗi",
+      governanceTitle: "Bản phát hành chưa sẵn sàng triển khai",
+      governanceNotify: "Gửi cảnh báo phát hành",
+      governanceReviewLater: "Đóng",
+      btnClose: "Đóng",
+      governanceTo: "Đến (email, phân cách bằng dấu phẩy)",
+      governanceCc: "CC (tùy chọn)",
+      governanceLanguage: "Ngôn ngữ",
+      governanceScheduleReminder: "Lên lịch nhắc nhở",
+      governanceReminderDays: "Sau bao nhiêu ngày",
+      governanceSendAlert: "Gửi cảnh báo",
+      governanceCancel: "Hủy",
+      governanceSuccess: "Đã gửi cảnh báo thành công.",
+      governanceSent: "Đã gửi",
+      governanceError: "Lỗi gửi cảnh báo: ",
+      headerReady: "ĐỦ ĐIỀU KIỆN PHÁT HÀNH",
+      headerNotReady: "CHƯA ĐỦ ĐIỀU KIỆN PHÁT HÀNH",
+      headerWarning: "CẦN BỔ SUNG TRƯỚC KHI PHÁT HÀNH",
+      severity_critical: "Nghiêm trọng",
+      severity_major: "Cần lưu ý",
+      severity_minor: "Nhẹ",
+      status_warning: "Cần lưu ý",
+      overallWarning: "CẦN BỔ SUNG TRƯỚC KHI PHÁT HÀNH",
+      projectLabel: "Dự án",
+      folderLabel: "Thư mục",
+      rootFolder: "(gốc)",
+      dashTotal: "Tổng",
+      dashPass: "Đạt",
+      dashFail: "Không đạt",
+      dashFailRate: "Tỷ lệ không đạt",
+      historyTitle: "Lịch sử kiểm tra",
+      historyTime: "Thời gian",
+      historyStatus: "Trạng thái",
+      historyCompletionRate: "Tỷ lệ hoàn thành",
+      historyEmpty: "Chưa có lịch sử"
+    },
+    en: {
+      placeholder: "Paste release input or type your request...",
+      send: "Send",
+      loading: "Validating...",
+      overall: "Overall Status",
+      category: "Category",
+      status: "Status",
+      pass: "Pass",
+      fail: "Fail",
+      passQualified: "Ready for Release",
+      failNotQualified: "Not Ready for Release",
+      headerReady: "READY FOR RELEASE",
+      headerNotReady: "NOT READY FOR RELEASE",
+      headerWarning: "NEEDS ATTENTION BEFORE RELEASE",
+      violationDetail: "Violation Details",
+      categoryOverview: "Overview",
+      categoryDD: "DD",
+      categorySource: "Source",
+      categoryITST: "IT/ST",
+      categoryUserGuide: "User Guide",
+      categoryReleaseNote: "Release Note",
+      downloadExcel: "Download Excel",
+      downloadWord: "Download Word",
+      downloadHtml: "Download HTML",
+      downloadTxt: "Download TXT",
+      downloadJson: "Download JSON",
+      expandTitle: "Expand / Collapse",
+      time: "Time",
+      infoRequired: "Additional information required. Please provide:",
+      downloadError: "Download error: ",
+      error: "Error",
+      governanceTitle: "Release Not Ready for Deployment",
+      governanceNotify: "Send Release Alert",
+      governanceReviewLater: "Dismiss",
+      btnClose: "Close",
+      governanceTo: "To (comma-separated emails)",
+      governanceCc: "Cc (optional)",
+      governanceLanguage: "Language",
+      governanceScheduleReminder: "Schedule reminder",
+      governanceReminderDays: "Reminder in",
+      governanceSendAlert: "Send Alert",
+      governanceCancel: "Cancel",
+      governanceSuccess: "Alert sent successfully.",
+      governanceSent: "Sent",
+      governanceError: "Alert error: ",
+      severity_critical: "Critical",
+      severity_major: "Major",
+      severity_minor: "Minor",
+      status_warning: "Warning",
+      overallWarning: "WARNING – Needs attention before release",
+      projectLabel: "Project",
+      folderLabel: "Folder",
+      rootFolder: "(root)",
+      dashTotal: "Total",
+      dashPass: "Pass",
+      dashFail: "Fail",
+      dashFailRate: "Fail rate",
+      historyTitle: "Validation History",
+      historyTime: "Time",
+      historyStatus: "Status",
+      historyCompletionRate: "Completion Rate",
+      historyEmpty: "No history yet"
+    }
+  };
+  function t(key) {
+    var d = CHAT_STRINGS[getLang()] || CHAT_STRINGS.en;
+    return d[key] || CHAT_STRINGS.en[key] || key;
+  }
+  function setLang(lang) {
+    lang = lang === 'en' ? 'en' : 'vi';
+    sessionStorage.setItem('pqa_agent_lang', lang);
+    document.querySelectorAll('.chat-lang-btn').forEach(function (b) {
+      b.classList.toggle('active', b.getAttribute('data-lang') === lang);
+    });
+    refreshChatUiStrings();
+  }
+  function refreshChatUiStrings() {
+    document.getElementById('chatInput').placeholder = t('placeholder');
+    document.getElementById('chatSendBtn').textContent = t('send');
+    var expandBtn = document.getElementById('chatExpandBtn');
+    if (expandBtn) { expandBtn.title = t('expandTitle'); expandBtn.setAttribute('aria-label', t('expandTitle')); }
+    var dashLabelTotal = document.getElementById('mockDashLabelTotal');
+    if (dashLabelTotal) dashLabelTotal.textContent = t('dashTotal');
+    var dashLabelPass = document.getElementById('mockDashLabelPass');
+    if (dashLabelPass) dashLabelPass.textContent = t('dashPass');
+    var dashLabelFail = document.getElementById('mockDashLabelFail');
+    if (dashLabelFail) dashLabelFail.textContent = t('dashFail');
+    var dashLabelFailRate = document.getElementById('mockDashLabelFailRate');
+    if (dashLabelFailRate) dashLabelFailRate.textContent = t('dashFailRate');
+    var mockHistoryTitle = document.getElementById('mockHistoryTitle');
+    if (mockHistoryTitle) mockHistoryTitle.textContent = t('historyTitle');
+    var mockHistoryThTime = document.getElementById('mockHistoryThTime');
+    if (mockHistoryThTime) mockHistoryThTime.textContent = t('historyTime');
+    var mockHistoryThStatus = document.getElementById('mockHistoryThStatus');
+    if (mockHistoryThStatus) mockHistoryThStatus.textContent = t('historyStatus');
+    var mockHistoryThRate = document.getElementById('mockHistoryThRate');
+    if (mockHistoryThRate) mockHistoryThRate.textContent = t('historyCompletionRate');
+    var ctx = document.getElementById('chatPanelContext');
+    if (ctx && document.getElementById('chatPanel').classList.contains('show')) {
+      var project = getProjectFromPath(currentPath);
+      ctx.textContent = t('projectLabel') + ': ' + project + ' | ' + t('folderLabel') + ': ' + (currentPath || t('rootFolder'));
+    }
+    loadMockDashboardAndHistory();
+  }
+  document.querySelectorAll('.chat-lang-btn').forEach(function (b) {
+    b.addEventListener('click', function () { setLang(b.getAttribute('data-lang')); });
+  });
+  setLang(getLang());
+  document.getElementById('chatExpandBtn').addEventListener('click', function () {
+    document.getElementById('chatPanel').classList.toggle('expanded');
+  });
+  var currentPath = "";
+  var tbody = document.getElementById("tbody");
+  var empty = document.getElementById("empty");
+  var breadcrumb = document.getElementById("breadcrumb");
+  var navLinks = document.querySelectorAll(".nav-link");
+
+  function fetchChildren(path, projectName) {
+    var url = baseUrl + "/api/mock/children?path=" + encodeURIComponent(path || "");
+    if (projectName) url += "&project_name=" + encodeURIComponent(projectName);
+    return fetch(url)
+      .then(function (r) { return r.json(); })
+      .then(function (data) { return data.children || []; });
+  }
+
+  function formatDate(iso) {
+    if (!iso) return "";
+    var d = new Date(iso);
+    return d.toLocaleDateString("vi-VN") + " " + d.toLocaleTimeString("vi-VN", { hour: "2-digit", minute: "2-digit" });
+  }
+
+  function renderBreadcrumb(path) {
+    var parts = (path || "").split("/").filter(Boolean);
+    if (parts.length === 0) {
+      breadcrumb.innerHTML = '<a href="#" data-path="">Tất cả tài liệu</a>';
+      breadcrumb.querySelector("a").addEventListener("click", function (e) { e.preventDefault(); loadPath(""); });
+      return;
+    }
+    var html = '<a href="#" data-path="">Tất cả tài liệu</a>';
+    for (var i = 0; i < parts.length; i++) {
+      var p = parts.slice(0, i + 1).join("/");
+      html += ' <span aria-hidden="true"> &gt; </span> ';
+      if (i === parts.length - 1) {
+        html += "<span>" + parts[i] + "</span>";
+      } else {
+        html += '<a href="#" data-path="' + p + '">' + parts[i] + "</a>";
+      }
+    }
+    breadcrumb.innerHTML = html;
+    breadcrumb.querySelectorAll("a").forEach(function (a) {
+      a.addEventListener("click", function (e) {
+        e.preventDefault();
+        loadPath(a.getAttribute("data-path") || "");
+      });
+    });
+  }
+
+  function loadPath(path) {
+    currentPath = path === undefined || path === null ? "" : path;
+    updateAiFabState();
+    renderBreadcrumb(currentPath);
+    navLinks.forEach(function (a) {
+      a.classList.toggle("active", (a.getAttribute("data-path") || "") === (path === undefined || path === null ? "" : path));
+    });
+    empty.style.display = "none";
+    tbody.innerHTML = "<tr><td colspan=\"5\" class=\"loading-cell\" style=\"text-align:center;padding:24px;color:#605e5c;\">Đang tải...</td></tr>";
+    var projectFromPath = currentPath ? currentPath.split("/")[0] : "";
+    var pathBeingLoaded = currentPath;
+    fetchChildren(currentPath, projectFromPath || "DEMOPROJ").then(function (children) {
+      if (pathBeingLoaded !== currentPath) return;
+      if (children.length === 0) {
+        tbody.innerHTML = "";
+        empty.style.display = "block";
+        empty.textContent = "Không có mục nào.";
+        return;
+      }
+      empty.style.display = "none";
+      tbody.innerHTML = children.map(function (item) {
+        var isFolder = item.type === "folder";
+        var icon = isFolder
+          ? '<span class="icon-folder" aria-hidden="true">📁</span>'
+          : '<span class="icon-file" aria-hidden="true">📄</span>';
+        var nameClass = isFolder ? "name clickable" : "name";
+        var rowClass = isFolder ? "clickable" : "";
+        var nextPath = (currentPath ? currentPath + "/" : "") + item.name;
+        var deleteBtn = '<button type="button" class="pqa-btn pqa-btn-delete" data-path="' + (currentPath || "").replace(/"/g, "&quot;") + '" data-name="' + (item.name || "").replace(/"/g, "&quot;") + '" title="Xóa">🗑</button>';
+        return (
+          "<tr class=\"" + rowClass + "\" data-next-path=\"" + (nextPath.replace(/"/g, "&quot;")) + "\">" +
+          "<td class=\"icon-cell\">" + icon + "</td>" +
+          "<td><span class=\"" + nameClass + "\">" + (item.name || "") + "</span></td>" +
+          "<td class=\"modified\">" + formatDate(item.lastModified) + "</td>" +
+          "<td class=\"type\">" + (isFolder ? "Thư mục" : "Tệp") + "</td>" +
+          "<td class=\"actions-cell\">" + deleteBtn + "</td>" +
+          "</tr>"
+        );
+      }).join("");
+      tbody.querySelectorAll("tr.clickable").forEach(function (tr) {
+        tr.addEventListener("click", function (e) {
+          if (e.target.closest(".pqa-btn-delete")) return;
+          var nextPath = tr.getAttribute("data-next-path") || "";
+          if (nextPath) loadPath(nextPath);
+        });
+      });
+      tbody.querySelectorAll(".pqa-btn-delete").forEach(function (btn) {
+        btn.addEventListener("click", function (e) {
+          e.stopPropagation();
+          var path = btn.getAttribute("data-path") || "";
+          var name = btn.getAttribute("data-name") || "";
+          if (!name) return;
+          var label = path ? path + "/" + name : name;
+          if (!confirm((getLang() === "vi" ? "Xóa " : "Delete ") + label + "?")) return;
+          fetch(baseUrl + "/api/mock/delete?path=" + encodeURIComponent(path) + "&name=" + encodeURIComponent(name), { method: "DELETE" })
+            .then(function (r) {
+              if (!r.ok) return r.json().then(function (j) { throw new Error(j.detail || r.statusText); });
+              return r.json();
+            })
+            .then(function () {
+              uploadStatus.textContent = getLang() === "vi" ? "Đã xóa: " + name : "Deleted: " + name;
+              uploadStatus.className = "upload-status success";
+              loadPath(currentPath);
+            })
+            .catch(function (e) {
+              uploadStatus.textContent = (getLang() === "vi" ? "Lỗi: " : "Error: ") + (e.message || String(e));
+              uploadStatus.className = "upload-status error";
+            });
+        });
+      });
+    }).catch(function (err) {
+      if (pathBeingLoaded !== currentPath) return;
+      tbody.innerHTML = "";
+      empty.style.display = "block";
+      empty.textContent = "Lỗi tải: " + (err.message || String(err));
+    });
+  }
+
+  window.mockSharePointNavigate = function (path) {
+    loadPath(path);
+  };
+
+  function isReleaseEligible(folderPath) {
+    if (!folderPath || typeof folderPath !== "string") return false;
+    var parts = folderPath.trim().split("/").filter(Boolean);
+    return parts.indexOf("Deliverables") >= 0;
+  }
+
+  function getProjectFromPath(folderPath) {
+    if (!folderPath || typeof folderPath !== "string") return "";
+    var parts = folderPath.trim().split("/").filter(Boolean);
+    return parts[0] || "";
+  }
+
+  function updateAiFabState() {
+    var eligible = isReleaseEligible(currentPath);
+    var fab = document.getElementById("aiFab");
+    var wrap = document.getElementById("aiFabWrap");
+    var dot = document.getElementById("contextDot");
+    var label = document.getElementById("contextActiveLabel");
+    if (eligible) {
+      fab.classList.remove("inactive");
+      fab.classList.add("active");
+      wrap.classList.remove("inactive-wrap");
+      dot.style.display = "inline-block";
+      label.style.display = "inline";
+    } else {
+      fab.classList.add("inactive");
+      fab.classList.remove("active");
+      wrap.classList.add("inactive-wrap");
+      dot.style.display = "none";
+      label.style.display = "none";
+    }
+  }
+
+  (function initMockHistoryToggle() {
+    var toggle = document.querySelector(".mock-history-toggle");
+    var section = document.querySelector(".mock-history-collapsible");
+    if (toggle && section) {
+      toggle.addEventListener("click", function () {
+        toggle.classList.toggle("collapsed");
+        section.classList.toggle("collapsed");
+      });
+    }
+  })();
+
+  function loadMockDashboardAndHistory() {
+    var project = getProjectFromPath(currentPath);
+    var projQ = project ? "?project_name=" + encodeURIComponent(project) : "";
+    var projA = project ? "&project_name=" + encodeURIComponent(project) : "";
+    fetch(baseUrl + "/api/governance/dashboard" + projQ).then(function (r) { return r.json(); }).then(function (dash) {
+      document.getElementById("mockDashTotal").textContent = dash.total_runs || 0;
+      document.getElementById("mockDashPass").textContent = dash.pass_count || 0;
+      document.getElementById("mockDashFail").textContent = dash.fail_count || 0;
+      document.getElementById("mockDashFailRate").textContent = (dash.fail_rate_pct || 0) + "%";
+    }).catch(function () {});
+    fetch(baseUrl + "/api/governance/history?limit=10" + projA).then(function (r) { return r.json(); }).then(function (res) {
+      var history = res.history || [];
+      var tbody = document.getElementById("mockHistoryBody");
+      var locale = getLang() === "en" ? "en-US" : "vi-VN";
+      tbody.innerHTML = history.map(function (h) {
+        var dt = h.executed_at ? new Date(h.executed_at).toLocaleString(locale) : "-";
+        var statusLabel = h.status === "PASS" ? t("pass") : (h.status === "FAIL" ? t("fail") : t("status_warning"));
+        return "<tr><td>" + dt + "</td><td>" + statusLabel + "</td><td>" + (h.health_score || 0) + "%</td></tr>";
+      }).join("") || "<tr><td colspan=\"3\">" + t("historyEmpty") + "</td></tr>";
+    }).catch(function () {});
+  }
+  function openChatPanel() {
+    if (!isReleaseEligible(currentPath)) return;
+    refreshChatUiStrings();
+    var panel = document.getElementById("chatPanel");
+    var overlay = document.getElementById("chatPanelOverlay");
+    var ctx = document.getElementById("chatPanelContext");
+    var project = getProjectFromPath(currentPath);
+    ctx.textContent = t("projectLabel") + ": " + project + " | " + t("folderLabel") + ": " + (currentPath || t("rootFolder"));
+    document.getElementById("chatInput").value = t("projectLabel") + ": " + project + "\n" + t("folderLabel") + ": " + currentPath + "\n\n";
+    var msgEl = document.getElementById("chatPanelMessages");
+    msgEl.innerHTML = "";
+    var sysMsg = document.createElement("div");
+    sysMsg.className = "chat-msg agent";
+    var sysText = getLang() === "vi"
+      ? "Bạn đang ở trong thư mục Deliverables.<br>Bạn có muốn kiểm tra gói phát hành mới nhất không?"
+      : "You are currently in a Deliverables directory.<br>Would you like to validate the latest release package?";
+    sysMsg.innerHTML = "<p>" + sysText + "</p>";
+    msgEl.appendChild(sysMsg);
+    panel.classList.add("show");
+    overlay.classList.add("show");
+    loadMockDashboardAndHistory();
+  }
+
+  function closeChatPanel() {
+    document.getElementById("chatPanel").classList.remove("show");
+    document.getElementById("chatPanelOverlay").classList.remove("show");
+  }
+
+  document.getElementById("aiFab").addEventListener("click", function () {
+    if (isReleaseEligible(currentPath)) openChatPanel();
+  });
+  document.getElementById("aiFabWrap").addEventListener("click", function (e) {
+    if (!isReleaseEligible(currentPath)) {
+      e.preventDefault();
+      e.stopPropagation();
+      var toast = document.getElementById("toastMsg");
+      toast.classList.add("show");
+      setTimeout(function () { toast.classList.remove("show"); }, 2500);
+    }
+  });
+  document.getElementById("chatPanelClose").addEventListener("click", closeChatPanel);
+
+  (function initStatsModal() {
+    var btn = document.getElementById("btnStatsGlobal");
+    var overlay = document.getElementById("statsModalOverlay");
+    var closeBtn = document.getElementById("statsModalClose");
+    if (!btn || !overlay) return;
+    btn.addEventListener("click", function () {
+      fetch(baseUrl + "/api/governance/statistics")
+        .then(function (r) { return r.json(); })
+        .then(function (d) {
+          document.getElementById("statsTotalProjects").textContent = d.total_projects || 0;
+          document.getElementById("statsTotalReleases").textContent = d.total_releases || 0;
+          document.getElementById("statsTotalFail").textContent = d.total_fail_count || 0;
+          document.getElementById("statsGlobalFailRate").textContent = (d.global_fail_rate || 0) + "%";
+          var tbody = document.getElementById("statsTableBody");
+          var rows = d.by_project || [];
+          tbody.innerHTML = rows.length ? rows.map(function (p) {
+            return "<tr><td>" + escapeHtml(p.project_name || "") + "</td><td>" + (p.total_releases || 0) + "</td><td>" + (p.total_runs || 0) + "</td><td>" + (p.fail_rate || 0) + "%</td></tr>";
+          }).join("") : "<tr><td colspan=\"4\">Chưa có dữ liệu</td></tr>";
+          overlay.classList.add("show");
+        })
+        .catch(function () {
+          document.getElementById("statsTableBody").innerHTML = "<tr><td colspan=\"4\">Lỗi tải dữ liệu</td></tr>";
+          overlay.classList.add("show");
+        });
+    });
+    function closeStatsModal() { overlay.classList.remove("show"); }
+    if (closeBtn) closeBtn.addEventListener("click", closeStatsModal);
+    overlay.addEventListener("click", function (e) { if (e.target === overlay) closeStatsModal(); });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && overlay.classList.contains("show")) closeStatsModal();
+    });
+  })();
+
+  function escapeHtml(s) {
+    if (!s) return "";
+    var d = document.createElement("div");
+    d.textContent = s;
+    return d.innerHTML;
+  }
+
+  function addChatMessage(role, content, isHtml) {
+    var el = document.getElementById("chatPanelMessages");
+    var div = document.createElement("div");
+    div.className = "chat-msg " + role;
+    if (isHtml) div.innerHTML = content;
+    else div.textContent = content;
+    el.appendChild(div);
+    el.scrollTop = el.scrollHeight;
+    return div;
+  }
+
+  function getReportTimestamp() {
+    return new Date().toISOString().slice(0, 19).replace(/[:-]/g, '');
+  }
+  function reportToHtml(data) {
+    var overall = (data.overall_status || "").toUpperCase();
+    var vs = data.validation_summary || {};
+    var healthScore = vs.health_score || 0;
+    var overallLabel = overall === 'PASS' ? (healthScore === 100 ? t('passQualified') : t('pass')) : t('failNotQualified');
+    var passClass = overall === 'PASS' ? 'pass' : 'fail';
+    var lang = getLang();
+    var html = '<!DOCTYPE html><html lang="' + lang + '"><head><meta charset="UTF-8"><title>PQA Report</title>' +
+      '<style>body{font-family:Segoe UI,sans-serif;max-width:800px;margin:24px auto;padding:0 16px;}' +
+      'h1{font-size:1.25rem;color:#333;}.overall{font-size:1.2rem;font-weight:700;margin:16px 0;}' +
+      '.overall.pass{color:#107c10;}.overall.fail{color:#d13438;}' +
+      'table{width:100%;border-collapse:collapse;margin:12px 0;}th,td{border:1px solid #ddd;padding:8px 12px;text-align:left;}' +
+      'th{background:#f5f5f5;}.violations{margin-top:16px;}.violations ul{padding-left:20px;}</style></head><body>';
+    html += '<h1>PQA Report</h1><p><strong>' + t('time') + ':</strong> ' + new Date().toLocaleString(lang === 'vi' ? 'vi-VN' : 'en-US') + '</p>';
+    html += '<div class="overall ' + passClass + '">' + t('overall') + ': ' + overallLabel + '</div>';
+    html += '<table><tr><th>' + t('category') + '</th><th>' + t('status') + '</th></tr>';
+    var catKeys = [
+      { key: 'Overview', labelKey: 'categoryOverview' },
+      { key: 'DD', labelKey: 'categoryDD' },
+      { key: 'Source', labelKey: 'categorySource' },
+      { key: 'IT/ST', labelKey: 'categoryITST' },
+      { key: 'User_Guide', labelKey: 'categoryUserGuide' },
+      { key: 'Release_Note', labelKey: 'categoryReleaseNote' }
+    ];
+    catKeys.forEach(function (c) {
+      var label = t(c.labelKey);
+      var st = data[c.key] || 'N/A';
+      var stDisplay = (st === 'PASS' ? t('pass') : (st === 'FAIL' ? t('fail') : st));
+      html += '<tr><td>' + label + '</td><td>' + stDisplay + '</td></tr>';
+    });
+    html += '</table>';
+    if (data.violations && data.violations.length) {
+      html += '<div class="violations"><strong>' + t('violationDetail') + ':</strong><ul>';
+      data.violations.forEach(function (v) {
+        html += '<li>[' + (v.category || '') + '] ' + (v.code || '') + ': ' + (v.message || '') + '</li>';
+      });
+      html += '</ul></div>';
+    }
+    html += '</body></html>';
+    return html;
+  }
+  function reportToTxt(data) {
+    var overall = (data.overall_status || "").toUpperCase();
+    var vs = data.validation_summary || {};
+    var healthScore = vs.health_score || 0;
+    var overallLabel = overall === 'PASS' ? (healthScore === 100 ? t('passQualified') : t('pass')) : t('failNotQualified');
+    var lines = ['PQA REPORT', t('time') + ': ' + new Date().toLocaleString(getLang() === 'vi' ? 'vi-VN' : 'en-US'), '', t('overall') + ': ' + overallLabel, ''];
+    var catKeys = [
+      { key: 'Overview', labelKey: 'categoryOverview' },
+      { key: 'DD', labelKey: 'categoryDD' },
+      { key: 'Source', labelKey: 'categorySource' },
+      { key: 'IT/ST', labelKey: 'categoryITST' },
+      { key: 'User_Guide', labelKey: 'categoryUserGuide' },
+      { key: 'Release_Note', labelKey: 'categoryReleaseNote' }
+    ];
+    catKeys.forEach(function (c) {
+      var label = t(c.labelKey);
+      var st = data[c.key] || 'N/A';
+      lines.push(label + ': ' + (st === 'PASS' ? t('pass') : (st === 'FAIL' ? t('fail') : st)));
+    });
+    if (data.violations && data.violations.length) {
+      lines.push('', t('violationDetail') + ':');
+      data.violations.forEach(function (v) { lines.push('  - [' + (v.category || '') + '] ' + (v.message || '')); });
+    }
+    return lines.join('\n');
+  }
+  function downloadReport(data, format) {
+    var ts = getReportTimestamp();
+    if (format === 'xlsx' || format === 'docx') {
+      fetch(baseUrl + '/api/report/export?format=' + format + '&lang=' + encodeURIComponent(getLang()), {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ report: data })
+      }).then(function (r) {
+        if (!r.ok) return r.json().then(function (j) { throw new Error(j.detail || r.statusText); });
+        return r.blob();
+      }).then(function (blob) {
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = url; a.download = 'PQA_Report_' + ts + '.' + format; a.click();
+        URL.revokeObjectURL(url);
+      }).catch(function (e) { alert(t('downloadError') + (e.message || String(e))); });
+      return;
+    }
+    var blob, filename;
+    if (format === 'html') { blob = new Blob([reportToHtml(data)], { type: 'text/html;charset=utf-8' }); filename = 'PQA_Report_' + ts + '.html'; }
+    else if (format === 'txt') { blob = new Blob([reportToTxt(data)], { type: 'text/plain;charset=utf-8' }); filename = 'PQA_Report_' + ts + '.txt'; }
+    else { blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }); filename = 'PQA_Report_' + ts + '.json'; }
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url; a.download = filename; a.click();
+    URL.revokeObjectURL(url);
+  }
+  function getRiskLevel(healthScore) {
+    if (healthScore < 60) return 'CRITICAL';
+    if (healthScore < 80) return 'WARNING';
+    return 'MINOR';
+  }
+  function buildGovernancePanelHTML(data) {
+    var vs = data.validation_summary || {};
+    var healthScore = vs.health_score || 0;
+    var riskLevel = getRiskLevel(healthScore);
+    var riskClass = riskLevel.toLowerCase();
+    var riskLabel = t('severity_' + riskClass) || riskLevel;
+    var projectName = data.project_name || 'Unknown';
+    var releaseInfo = data.release_info || [];
+    var releaseName = releaseInfo.length ? (releaseInfo[0].name || 'Release') : 'Release';
+    var lang = getLang();
+    return '<div class="governance-panel" data-report>' +
+      '<div class="governance-section-a">' +
+      '<div class="governance-title"><span class="icon">⚠</span> ' + t('governanceTitle') + '</div>' +
+      '<div class="governance-meta">' +
+      '<span class="governance-risk-badge ' + riskClass + '">' + riskLabel + '</span>' +
+      '<span class="governance-health">' + healthScore + '%</span>' +
+      '</div></div>' +
+      '<div class="governance-section-b">' +
+      '<div class="governance-buttons">' +
+      '<button type="button" class="governance-btn governance-btn-primary" data-action="notify">' + t('governanceNotify') + '</button>' +
+      '<button type="button" class="governance-btn governance-btn-secondary" data-action="review-later">' + t('governanceReviewLater') + '</button>' +
+      '</div>' +
+      '<div class="governance-email-form">' +
+      '<div class="form-inner">' +
+      '<label>' + t('governanceTo') + '</label><input type="text" class="gov-to" placeholder="email1@example.com, email2@example.com">' +
+      '<label>' + t('governanceCc') + '</label><input type="text" class="gov-cc" placeholder="">' +
+      '<label>' + t('governanceLanguage') + '</label>' +
+      '<select class="gov-lang"><option value="vi"' + (lang === 'vi' ? ' selected' : '') + '>Tiếng Việt</option><option value="en"' + (lang === 'en' ? ' selected' : '') + '>English</option></select>' +
+      '<div class="form-row"><input type="checkbox" class="gov-schedule-reminder"> <label style="margin:0;display:inline">' + t('governanceScheduleReminder') + '</label></div>' +
+      '<div class="form-row gov-reminder-days-wrap" style="display:none">' +
+      '<label style="margin:0;display:inline">' + t('governanceReminderDays') + ':</label> ' +
+      '<select class="gov-reminder-days"><option value="1">1 ' + (lang === 'vi' ? 'ngày' : 'day') + '</option><option value="3">3 ' + (lang === 'vi' ? 'ngày' : 'days') + '</option><option value="7">7 ' + (lang === 'vi' ? 'ngày' : 'days') + '</option></select>' +
+      '</div>' +
+      '<div class="form-actions">' +
+      '<button type="button" class="btn-send gov-send-alert">' + t('governanceSendAlert') + '</button>' +
+      '<button type="button" class="btn-cancel gov-cancel">' + t('governanceCancel') + '</button>' +
+      '</div>' +
+      '<div class="governance-success gov-success-msg" style="display:none"></div>' +
+      '<div class="governance-error gov-error-msg" style="display:none"></div>' +
+      '</div></div></div>';
+  }
+  function attachGovernancePanelHandlers(containerEl, data) {
+    var panel = containerEl.querySelector('.governance-panel');
+    if (!panel) return;
+    var formWrap = panel.querySelector('.governance-email-form');
+    var reminderWrap = panel.querySelector('.gov-reminder-days-wrap');
+    var scheduleCb = panel.querySelector('.gov-schedule-reminder');
+    scheduleCb.addEventListener('change', function () { reminderWrap.style.display = scheduleCb.checked ? 'flex' : 'none'; });
+    panel.querySelector('[data-action="notify"]').addEventListener('click', function () { formWrap.classList.add('expanded'); });
+    panel.querySelector('[data-action="review-later"]').addEventListener('click', function () {
+      panel.classList.add('hidden');
+      console.log('[Governance] Review Later clicked');
+    });
+    panel.querySelector('.gov-cancel').addEventListener('click', function () {
+      formWrap.classList.remove('expanded');
+      panel.querySelector('.gov-error-msg').style.display = 'none';
+    });
+    panel.querySelector('.gov-send-alert').addEventListener('click', function () {
+      var toInput = panel.querySelector('.gov-to');
+      var toEmails = (toInput.value || '').split(',').map(function (e) { return e.trim(); }).filter(Boolean);
+      if (!toEmails.length) {
+        panel.querySelector('.gov-error-msg').textContent = 'Please enter at least one recipient.';
+        panel.querySelector('.gov-error-msg').style.display = 'block';
+        return;
+      }
+      var emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      var invalid = toEmails.filter(function (e) { return !emailRe.test(e); });
+      if (invalid.length) {
+        panel.querySelector('.gov-error-msg').textContent = 'Invalid email(s): ' + invalid.join(', ');
+        panel.querySelector('.gov-error-msg').style.display = 'block';
+        return;
+      }
+      var ccInput = panel.querySelector('.gov-cc');
+      var ccEmails = (ccInput.value || '').split(',').map(function (e) { return e.trim(); }).filter(Boolean);
+      var vs = data.validation_summary || {};
+      var healthScore = vs.health_score || 0;
+      var releaseInfo = data.release_info || [];
+      var releaseName = releaseInfo.length ? (releaseInfo[0].name || 'Release') : 'Release';
+      var failedItems = (data.violations || []).map(function (v) { return { category: v.category, code: v.code, message: v.message }; });
+      var btn = panel.querySelector('.gov-send-alert');
+      var successMsg = panel.querySelector('.gov-success-msg');
+      var errorMsg = panel.querySelector('.gov-error-msg');
+      btn.disabled = true;
+      btn.textContent = (getLang() === 'vi' ? 'Đang gửi...' : 'Sending...');
+      errorMsg.style.display = 'none';
+      successMsg.style.display = 'none';
+      var payload = {
+        project_name: data.project_name || 'Unknown',
+        release_name: releaseName,
+        health_score: healthScore,
+        failed_items: failedItems,
+        full_report: data.releases ? data : null,
+        recipients: toEmails,
+        cc: ccEmails.length ? ccEmails : null,
+        language: panel.querySelector('.gov-lang').value,
+        schedule_reminder: scheduleCb.checked,
+        reminder_days: parseInt(panel.querySelector('.gov-reminder-days').value, 10),
+        sent_by: 'mock-sharepoint-ui'
+      };
+      fetch(baseUrl + '/api/release/send-alert', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      })
+        .then(function (r) { return r.json().then(function (j) { return r.ok ? j : Promise.reject(new Error(j.detail || r.statusText)); }); })
+        .then(function () {
+          successMsg.textContent = t('governanceSuccess');
+          successMsg.style.display = 'block';
+          errorMsg.style.display = 'none';
+          btn.textContent = t('governanceSent');
+        })
+        .catch(function (e) {
+          errorMsg.textContent = t('governanceError') + (e.message || String(e));
+          errorMsg.style.display = 'block';
+          btn.disabled = false;
+          btn.textContent = t('governanceSendAlert');
+        });
+    });
+  }
+  function formatReportForChat(data) {
+    var html = '';
+    if (data.enterprise_report) {
+      html += '<pre class="enterprise-report" style="white-space:pre-wrap;font-size:0.9rem;margin:0 0 12px 0;padding:12px;background:#fafafa;border-radius:4px;border:1px solid #e0e0e0;">' + escapeHtml(data.enterprise_report) + '</pre>';
+    }
+    if (!data.overall_status && !data.enterprise_report) {
+      return html || "<pre></pre>";
+    }
+    var overall = (data.overall_status || "").toUpperCase();
+    var vs = data.validation_summary || {};
+    var healthScore = vs.health_score || 0;
+    var headerText = overall === 'PASS' ? t('headerReady') : (overall === 'WARNING' || (healthScore >= 60 && healthScore < 80) ? t('headerWarning') : t('headerNotReady'));
+    html += '<div class="overall ' + (overall === 'PASS' ? 'pass' : (overall === 'WARNING' ? 'warning' : 'fail')) + '" style="font-size:1.2rem;font-weight:700;margin-bottom:12px;">' + headerText + '</div>';
+    html += '<div class="summary-card" style="background:#f9f9f9;padding:12px;border-radius:6px;margin-bottom:12px;">';
+    html += '<p style="margin:4px 0;">Hệ thống đã thực hiện tổng cộng ' + (vs.total_checks || 0) + ' hạng mục kiểm tra.</p>';
+    html += '<p style="margin:4px 0;">Có ' + (vs.failed_checks || 0) + ' hạng mục chưa đạt yêu cầu.</p>';
+    html += '<p style="margin:4px 0;">Tỷ lệ hoàn thành tiêu chí: ' + (healthScore || 0) + '%</p></div>';
+    html += '<table><tr><th>' + t('category') + '</th><th>' + t('status') + '</th></tr>';
+    var catKeys = [
+      { key: 'Overview', labelKey: 'categoryOverview' },
+      { key: 'DD', labelKey: 'categoryDD' },
+      { key: 'Source', labelKey: 'categorySource' },
+      { key: 'IT/ST', labelKey: 'categoryITST' },
+      { key: 'User_Guide', labelKey: 'categoryUserGuide' },
+      { key: 'Release_Note', labelKey: 'categoryReleaseNote' }
+    ];
+    catKeys.forEach(function (c) {
+      var label = t(c.labelKey);
+      var st = data[c.key] || 'N/A';
+      var stDisplay = (st === 'PASS' ? t('pass') : (st === 'FAIL' ? t('fail') : (st === 'WARNING' ? t('status_warning') : st)));
+      html += '<tr><td>' + label + '</td><td>' + stDisplay + '</td></tr>';
+    });
+    html += '</table>';
+    var grouped = data.grouped_violations || [];
+    if (grouped.length) {
+      html += '<div class="violations" style="margin-top:12px;"><strong>Các hạng mục chưa đạt:</strong>';
+      grouped.forEach(function (g) {
+        html += '<div style="margin-top:8px;"><strong>' + (g.category_label || '').replace(/</g, '&lt;').replace(/>/g, '&gt;') + '</strong><ul style="margin:4px 0 0 20px;">';
+        (g.items || []).forEach(function (item) {
+          var itemHtml = typeof item === 'string' ? (item || '').replace(/</g, '&lt;').replace(/>/g, '&gt;') : ('<span class="severity-badge ' + ((item.severity || 'Major') + '').toLowerCase() + '">' + (t('severity_' + ((item.severity || 'Major') + '').toLowerCase()) || item.severity).replace(/</g, '&lt;').replace(/>/g, '&gt;') + '</span> ' + (item.message || '').replace(/</g, '&lt;').replace(/>/g, '&gt;'));
+          html += '<li>' + itemHtml + '</li>';
+        });
+        html += '</ul></div>';
+      });
+      html += '</div>';
+    } else if (data.violations && data.violations.length) {
+      html += '<div class="violations"><strong>' + t('violationDetail') + ':</strong><ul>';
+      data.violations.forEach(function (v) {
+        html += '<li>' + (v.message || v.code || '').replace(/</g, '&lt;').replace(/>/g, '&gt;') + '</li>';
+      });
+      html += '</ul></div>';
+    }
+    html += '<div class="report-actions">';
+    html +=
+      '<button type="button" class="btn-export" data-format="xlsx">' + t('downloadExcel') + '</button> ' +
+      '<button type="button" class="btn-export" data-format="docx">' + t('downloadWord') + '</button> ' +
+      '<button type="button" class="btn-export btn-export-hidden" data-format="html" title="' + t('downloadHtml') + '">' + t('downloadHtml') + '</button> ' +
+      '<button type="button" class="btn-export btn-export-hidden" data-format="txt" title="' + t('downloadTxt') + '">' + t('downloadTxt') + '</button> ' +
+      '<button type="button" class="btn-export btn-export-hidden" data-format="json" title="' + t('downloadJson') + '">' + t('downloadJson') + '</button>' +
+      '</div>';
+    if ((data.overall_status || '').toUpperCase() === 'FAIL' || (data.overall_status || '').toUpperCase() === 'WARNING') {
+      html += buildGovernancePanelHTML(data);
+    }
+    return html;
+  }
+
+  document.getElementById("chatInput").addEventListener("keydown", function (e) {
+    if (e.key === "Enter" && !e.shiftKey) {
+      e.preventDefault();
+      document.getElementById("chatSendBtn").click();
+    }
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && document.getElementById("chatPanel").classList.contains("show")) {
+      closeChatPanel();
+    }
+  });
+  var pendingPartialSpec = null;
+  var pendingPreviousInput = null;
+  document.getElementById("chatSendBtn").addEventListener("click", function () {
+    var input = document.getElementById("chatInput");
+    var text = (input.value || "").trim();
+    if (!text) return;
+    addChatMessage("user", text);
+    input.value = "";
+    var lang = (sessionStorage.getItem("pqa_agent_lang") || "vi").toLowerCase();
+    addChatMessage("agent", t('loading'), false);
+    var loadingIdx = document.getElementById("chatPanelMessages").children.length - 1;
+    var ctxProject = getProjectFromPath(currentPath);
+    var body = { input_text: text, lang: lang, executed_by: "mock-sharepoint-ui", context_project: ctxProject || undefined };
+    if (pendingPartialSpec) body.partial_spec = pendingPartialSpec;
+    if (pendingPreviousInput) body.previous_input = pendingPreviousInput;
+    fetch(baseUrl + "/check-release", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body)
+    })
+      .then(function (r) { return r.json(); })
+      .then(function (data) {
+        document.getElementById("chatPanelMessages").children[loadingIdx].remove();
+        if (data.status === "REQUEST_MORE_INFO" || (data.missing_fields && data.missing_fields.length > 0)) {
+          pendingPartialSpec = data.partial_spec || null;
+          pendingPreviousInput = data.input_used || null;
+          addChatMessage("agent", (data.prompt || t('infoRequired')).replace(/\n/g, "<br>"), true);
+          input.value = (data.input_used || data.prompt || "").trim();
+          input.placeholder = getLang() === "vi" ? "Bổ sung thông tin thiếu vào cuối rồi gửi lại" : "Add missing info at the end, then send";
+        } else if (data.overall_status || data.enterprise_report) {
+          pendingPartialSpec = null;
+          pendingPreviousInput = null;
+          input.placeholder = t('placeholder');
+          var reportHtml = formatReportForChat(data);
+          var reportEl = addChatMessage("agent", reportHtml, true);
+          reportEl.classList.add("report");
+          reportEl.querySelectorAll('.btn-export').forEach(function (btn) {
+            btn.addEventListener('click', function () { downloadReport(data, btn.getAttribute('data-format')); });
+          });
+          if ((data.overall_status || '').toUpperCase() === 'FAIL' || (data.overall_status || '').toUpperCase() === 'WARNING') attachGovernancePanelHandlers(reportEl, data);
+          loadMockDashboardAndHistory();
+        } else {
+          pendingPartialSpec = null;
+          pendingPreviousInput = null;
+          addChatMessage("agent", JSON.stringify(data, null, 2), false);
+        }
+      })
+      .catch(function (e) {
+        document.getElementById("chatPanelMessages").children[loadingIdx].remove();
+        addChatMessage("agent", t('error') + ": " + (e.message || String(e)), false);
+      });
+  });
+
+  var newFolderModal = document.getElementById("newFolderModal");
+  var newFolderInput = document.getElementById("newFolderInput");
+  document.getElementById("newFolderBtn").addEventListener("click", function () {
+    newFolderInput.value = "";
+    newFolderModal.classList.add("show");
+    newFolderInput.focus();
+  });
+  document.getElementById("modalCancel").addEventListener("click", function () {
+    newFolderModal.classList.remove("show");
+  });
+  document.getElementById("modalCreate").addEventListener("click", function () {
+    var name = (newFolderInput.value || "").trim();
+    if (!name) return;
+    var path = currentPath || "";
+    fetch(baseUrl + "/api/mock/create-folder?path=" + encodeURIComponent(path) + "&folder_name=" + encodeURIComponent(name), {
+      method: "POST"
+    })
+      .then(function (r) {
+        if (!r.ok) return r.json().then(function (j) { throw new Error(j.detail || r.statusText); });
+        return r.json();
+      })
+      .then(function (data) {
+        newFolderModal.classList.remove("show");
+        uploadStatus.textContent = "Đã tạo thư mục: " + (data.created || name);
+        uploadStatus.className = "upload-status success";
+        loadPath(currentPath);
+      })
+      .catch(function (e) {
+        uploadStatus.textContent = "Lỗi: " + (e.message || String(e));
+        uploadStatus.className = "upload-status error";
+      });
+  });
+  newFolderModal.addEventListener("click", function (e) {
+    if (e.target === newFolderModal) newFolderModal.classList.remove("show");
+  });
+
+  var uploadZone = document.getElementById("uploadZone");
+  var fileInput = document.getElementById("fileInput");
+  var uploadStatus = document.getElementById("uploadStatus");
+
+  uploadZone.addEventListener("click", function () { fileInput.click(); });
+  uploadZone.addEventListener("dragover", function (e) {
+    e.preventDefault();
+    e.stopPropagation();
+    uploadZone.classList.add("dragover");
+  });
+  uploadZone.addEventListener("dragleave", function (e) {
+    e.preventDefault();
+    e.stopPropagation();
+    uploadZone.classList.remove("dragover");
+  });
+  uploadZone.addEventListener("drop", function (e) {
+    e.preventDefault();
+    e.stopPropagation();
+    uploadZone.classList.remove("dragover");
+    var files = e.dataTransfer && e.dataTransfer.files;
+    if (files && files.length) doUpload(Array.from(files));
+  });
+  fileInput.addEventListener("change", function () {
+    var files = fileInput.files;
+    if (files && files.length) doUpload(Array.from(files));
+    fileInput.value = "";
+  });
+
+  function doUpload(files) {
+    if (!files.length) return;
+    uploadStatus.textContent = "Đang tải lên " + files.length + " file...";
+    uploadStatus.className = "upload-status";
+    var path = currentPath || "";
+    var formData = new FormData();
+    files.forEach(function (f) { formData.append("files", f); });
+    var proj = getProjectFromPath(path) || "DEMOPROJ";
+    var url = baseUrl + "/api/mock/upload?path=" + encodeURIComponent(path) + "&project_name=" + encodeURIComponent(proj);
+    fetch(url, {
+      method: "POST",
+      body: formData
+    })
+      .then(function (r) {
+        if (!r.ok) return r.json().then(function (j) { throw new Error(j.detail || r.statusText); });
+        return r.json();
+      })
+      .then(function (data) {
+        uploadStatus.textContent = "Đã tải lên: " + (data.saved && data.saved.length ? data.saved.join(", ") : "0 file");
+        uploadStatus.className = "upload-status success";
+        loadPath(currentPath);
+      })
+      .catch(function (e) {
+        uploadStatus.textContent = "Lỗi: " + (e.message || String(e));
+        uploadStatus.className = "upload-status error";
+      });
+  }
+
+  navLinks.forEach(function (a) {
+    a.addEventListener("click", function (e) {
+      e.preventDefault();
+      loadPath(a.getAttribute("data-path") || "");
+    });
+  });
+
+  loadPath("");
+})();
+  </script>
+</body>
+</html>

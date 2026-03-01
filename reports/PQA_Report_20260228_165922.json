@@ -1,0 +1,205 @@
+{
+  "overall_status": "FAIL",
+  "DD": "PASS",
+  "Source": "PASS",
+  "IT/ST": "FAIL",
+  "User_Guide": "FAIL",
+  "Release_Note": "N/A",
+  "Overview": "PASS",
+  "violations": [
+    {
+      "category": "IT/ST",
+      "code": "MISSING_FILE",
+      "message": "ST report missing",
+      "file_paths": [],
+      "details": null
+    },
+    {
+      "category": "IT/ST",
+      "code": "MISSING_FILE",
+      "message": "Test evidence missing",
+      "file_paths": [],
+      "details": null
+    },
+    {
+      "category": "User Guide",
+      "code": "MISSING_FILE",
+      "message": "User guide / tài liệu hướng dẫn missing",
+      "file_paths": [],
+      "details": null
+    },
+    {
+      "category": "IT/ST",
+      "code": "MISSING_FILE",
+      "message": "ST report missing",
+      "file_paths": [],
+      "details": null
+    },
+    {
+      "category": "IT/ST",
+      "code": "MISSING_FILE",
+      "message": "Test evidence missing",
+      "file_paths": [],
+      "details": null
+    },
+    {
+      "category": "User Guide",
+      "code": "MISSING_FILE",
+      "message": "User guide / tài liệu hướng dẫn missing",
+      "file_paths": [],
+      "details": null
+    }
+  ],
+  "category_results": [
+    {
+      "category": "Overview",
+      "status": "PASS",
+      "violations": []
+    },
+    {
+      "category": "DD",
+      "status": "PASS",
+      "violations": []
+    },
+    {
+      "category": "Source",
+      "status": "PASS",
+      "violations": []
+    },
+    {
+      "category": "IT/ST",
+      "status": "FAIL",
+      "violations": [
+        {
+          "category": "IT/ST",
+          "code": "MISSING_FILE",
+          "message": "ST report missing",
+          "file_paths": [],
+          "details": null
+        },
+        {
+          "category": "IT/ST",
+          "code": "MISSING_FILE",
+          "message": "Test evidence missing",
+          "file_paths": [],
+          "details": null
+        }
+      ]
+    },
+    {
+      "category": "User Guide",
+      "status": "FAIL",
+      "violations": [
+        {
+          "category": "User Guide",
+          "code": "MISSING_FILE",
+          "message": "User guide / tài liệu hướng dẫn missing",
+          "file_paths": [],
+          "details": null
+        }
+      ]
+    },
+    {
+      "category": "Release Note",
+      "status": "N/A",
+      "violations": []
+    }
+  ],
+  "validation_summary": {
+    "total_checks": 5,
+    "passed_checks": 3,
+    "failed_checks": 2,
+    "release_readiness_status": "FAIL",
+    "health_score": 60
+  },
+  "project_name": "DEMOPROJ",
+  "release_info": [
+    {
+      "name": "Release 1 – DD",
+      "release_date": "2026-03-02"
+    },
+    {
+      "name": "Release 2 – Trước UAT",
+      "release_date": "2026-05-12"
+    },
+    {
+      "name": "Release 3 – Sau khi fix UAT",
+      "release_date": "2026-06-12"
+    }
+  ],
+  "scope": "DD, Coding, UT, IT, ST",
+  "ai_assessment": "Kiểm tra đợt phát hành thất bại. 2 kiểm tra không đạt. Xử lý các hành động khuyến nghị trước khi phát hành.",
+  "errors_by_section": [
+    {
+      "category": "IT/ST",
+      "code": "MISSING_FILE",
+      "message": "Thiếu tài liệu bắt buộc",
+      "severity": "Critical",
+      "recommended_action": "Tải lên file bắt buộc vào thư mục Deliverables."
+    },
+    {
+      "category": "IT/ST",
+      "code": "MISSING_FILE",
+      "message": "Thiếu tài liệu bắt buộc",
+      "severity": "Critical",
+      "recommended_action": "Tải lên file bắt buộc vào thư mục Deliverables."
+    },
+    {
+      "category": "User Guide",
+      "code": "MISSING_FILE",
+      "message": "Thiếu tài liệu bắt buộc",
+      "severity": "Critical",
+      "recommended_action": "Tải lên file bắt buộc vào thư mục Deliverables."
+    },
+    {
+      "category": "IT/ST",
+      "code": "MISSING_FILE",
+      "message": "Thiếu tài liệu bắt buộc",
+      "severity": "Critical",
+      "recommended_action": "Tải lên file bắt buộc vào thư mục Deliverables."
+    },
+    {
+      "category": "IT/ST",
+      "code": "MISSING_FILE",
+      "message": "Thiếu tài liệu bắt buộc",
+      "severity": "Critical",
+      "recommended_action": "Tải lên file bắt buộc vào thư mục Deliverables."
+    },
+    {
+      "category": "User Guide",
+      "code": "MISSING_FILE",
+      "message": "Thiếu tài liệu bắt buộc",
+      "severity": "Critical",
+      "recommended_action": "Tải lên file bắt buộc vào thư mục Deliverables."
+    }
+  ],
+  "impact": "Đợt phát hành không thể tiến hành cho đến khi các vấn đề nghiêm trọng được xử lý.",
+  "enterprise_report": "==================================\nĐÁNH GIÁ SẴN SÀNG PHÁT HÀNH\n==================================\n\nTên dự án: DEMOPROJ\nĐợt phát hành: Release 1 – DD | Ngày phát hành: 2026-03-02\nĐợt phát hành: Release 2 – Trước UAT | Ngày phát hành: 2026-05-12\nĐợt phát hành: Release 3 – Sau khi fix UAT | Ngày phát hành: 2026-06-12\nNgày đánh giá: 28/02/2026 16:59\nPhạm vi: DD, Coding, UT, IT, ST\n\n--- CẦN BỔ SUNG TRƯỚC KHI PHÁT HÀNH ---\n\nHệ thống đã thực hiện tổng cộng 5 hạng mục kiểm tra.\nCó 2 hạng mục chưa đạt yêu cầu.\nTỷ lệ hoàn thành tiêu chí: 60%\n\nCăn cứ kết quả đánh giá, đợt phát hành cần bổ sung trước khi phát hành chính thức.\n\nCác hạng mục chưa đạt:\n\n1. IT/ST\n   - Thiếu báo cáo ST\n   - Thiếu Test Evidence\n\n2. Tài liệu hướng dẫn\n   - Thiếu tài liệu bắt buộc\n",
+  "lang": "vi",
+  "grouped_violations": [
+    {
+      "category": "IT/ST",
+      "category_label": "IT/ST",
+      "items": [
+        {
+          "message": "Thiếu báo cáo ST",
+          "severity": "Critical"
+        },
+        {
+          "message": "Thiếu Test Evidence",
+          "severity": "Critical"
+        }
+      ]
+    },
+    {
+      "category": "User Guide",
+      "category_label": "Tài liệu hướng dẫn",
+      "items": [
+        {
+          "message": "Thiếu tài liệu bắt buộc",
+          "severity": "Critical"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,173 @@
+{
+  "overall_status": "FAIL",
+  "project_name": "DEMOPROJ",
+  "evaluation_date": "28/02/2026 17:29",
+  "releases": [
+    {
+      "release_name": "Release 1 – DD",
+      "release_date": "2026-03-02",
+      "total_checks": 1,
+      "failed_checks": 0,
+      "health_score": 100,
+      "status": "PASS",
+      "failed_items": [],
+      "violations": []
+    },
+    {
+      "release_name": "Release 2 – Trước UAT",
+      "release_date": "2026-05-12",
+      "total_checks": 4,
+      "failed_checks": 2,
+      "health_score": 60,
+      "status": "FAIL",
+      "failed_items": [
+        {
+          "category": "IT/ST",
+          "severity": "Critical",
+          "description": "Thiếu tài liệu bắt buộc"
+        },
+        {
+          "category": "User Guide",
+          "severity": "Critical",
+          "description": "Thiếu tài liệu bắt buộc"
+        }
+      ],
+      "violations": [
+        {
+          "category": "IT/ST",
+          "code": "MISSING_FILE",
+          "message": "ST report missing",
+          "file_paths": [],
+          "details": null
+        },
+        {
+          "category": "User Guide",
+          "code": "MISSING_FILE",
+          "message": "User guide / tài liệu hướng dẫn missing",
+          "file_paths": [],
+          "details": null
+        }
+      ]
+    },
+    {
+      "release_name": "Release 3 – Sau khi fix UAT",
+      "release_date": "2026-06-12",
+      "total_checks": 4,
+      "failed_checks": 2,
+      "health_score": 60,
+      "status": "FAIL",
+      "failed_items": [
+        {
+          "category": "IT/ST",
+          "severity": "Critical",
+          "description": "Thiếu tài liệu bắt buộc"
+        },
+        {
+          "category": "User Guide",
+          "severity": "Critical",
+          "description": "Thiếu tài liệu bắt buộc"
+        }
+      ],
+      "violations": [
+        {
+          "category": "IT/ST",
+          "code": "MISSING_FILE",
+          "message": "ST report missing",
+          "file_paths": [],
+          "details": null
+        },
+        {
+          "category": "User Guide",
+          "code": "MISSING_FILE",
+          "message": "User guide / tài liệu hướng dẫn missing",
+          "file_paths": [],
+          "details": null
+        }
+      ]
+    }
+  ],
+  "project_summary": {
+    "total_releases": 3,
+    "pass_count": 1,
+    "warning_count": 0,
+    "fail_count": 2
+  },
+  "scope": "DD, Coding, UT, IT, ST",
+  "violations": [
+    {
+      "category": "IT/ST",
+      "code": "MISSING_FILE",
+      "message": "ST report missing",
+      "file_paths": [],
+      "details": null
+    },
+    {
+      "category": "User Guide",
+      "code": "MISSING_FILE",
+      "message": "User guide / tài liệu hướng dẫn missing",
+      "file_paths": [],
+      "details": null
+    },
+    {
+      "category": "IT/ST",
+      "code": "MISSING_FILE",
+      "message": "ST report missing",
+      "file_paths": [],
+      "details": null
+    },
+    {
+      "category": "User Guide",
+      "code": "MISSING_FILE",
+      "message": "User guide / tài liệu hướng dẫn missing",
+      "file_paths": [],
+      "details": null
+    }
+  ],
+  "enterprise_report": "==================================\nĐÁNH GIÁ SẴN SÀNG PHÁT HÀNH\n==================================\n\nTên dự án: DEMOPROJ\nNgày đánh giá: 28/02/2026 17:29\n\n----------------------------------\n🔹 Release 1 – DD (2026-03-02)\n----------------------------------\nTrạng thái: Đạt\nTỷ lệ hoàn thành tiêu chí: 100%\n\n----------------------------------\n🔹 Release 2 – Trước UAT (2026-05-12)\n----------------------------------\nTrạng thái: Không đạt\nTỷ lệ hoàn thành tiêu chí: 60%\n\nLỗi theo hạng mục:\n- IT/ST: Thiếu tài liệu bắt buộc (Mức độ: Nghiêm trọng)\n- Tài liệu hướng dẫn: Thiếu tài liệu bắt buộc (Mức độ: Nghiêm trọng)\n\n----------------------------------\n🔹 Release 3 – Sau khi fix UAT (2026-06-12)\n----------------------------------\nTrạng thái: Không đạt\nTỷ lệ hoàn thành tiêu chí: 60%\n\nLỗi theo hạng mục:\n- IT/ST: Thiếu tài liệu bắt buộc (Mức độ: Nghiêm trọng)\n- Tài liệu hướng dẫn: Thiếu tài liệu bắt buộc (Mức độ: Nghiêm trọng)\n\n==================================\nTỔNG QUAN DỰ ÁN\n==================================\nTổng số release: 3\nĐạt: 1\nCần bổ sung: 0\nKhông đạt: 2",
+  "release_info": [
+    {
+      "name": "Release 1 – DD",
+      "release_date": "2026-03-02"
+    },
+    {
+      "name": "Release 2 – Trước UAT",
+      "release_date": "2026-05-12"
+    },
+    {
+      "name": "Release 3 – Sau khi fix UAT",
+      "release_date": "2026-06-12"
+    }
+  ],
+  "validation_summary": {
+    "total_checks": 9,
+    "passed_checks": 5,
+    "failed_checks": 4,
+    "release_readiness_status": "FAIL",
+    "health_score": 73
+  },
+  "has_fail_or_warning": true,
+  "category_results": [],
+  "grouped_violations": [
+    {
+      "category": "IT/ST",
+      "category_label": "IT/ST",
+      "items": [
+        {
+          "message": "Thiếu báo cáo ST",
+          "severity": "Critical"
+        }
+      ]
+    },
+    {
+      "category": "User Guide",
+      "category_label": "Tài liệu hướng dẫn",
+      "items": [
+        {
+          "message": "Thiếu tài liệu bắt buộc",
+          "severity": "Critical"
+        }
+      ]
+    }
+  ],
+  "lang": "vi"
+}

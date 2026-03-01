@@ -1,0 +1,77 @@
+{
+  "overall_status": "PASS",
+  "project_name": "DEMO",
+  "evaluation_date": "28/02/2026 17:56",
+  "releases": [
+    {
+      "release_name": "Release 1 – DD",
+      "release_date": "2026-03-02",
+      "total_checks": 1,
+      "failed_checks": 0,
+      "health_score": 100,
+      "status": "PASS",
+      "failed_items": [],
+      "violations": []
+    },
+    {
+      "release_name": "Release 2 – Trước UAT",
+      "release_date": "2026-05-12",
+      "total_checks": 4,
+      "failed_checks": 0,
+      "health_score": 100,
+      "status": "PASS",
+      "failed_items": [],
+      "violations": []
+    },
+    {
+      "release_name": "Release 3 – Sau khi fix UAT",
+      "release_date": "2026-06-12",
+      "total_checks": 4,
+      "failed_checks": 0,
+      "health_score": 100,
+      "status": "PASS",
+      "failed_items": [],
+      "violations": []
+    }
+  ],
+  "project_summary": {
+    "total_releases": 3,
+    "pass_count": 3,
+    "warning_count": 0,
+    "fail_count": 0
+  },
+  "scope": "DD, Coding, UT, IT, ST",
+  "violations": [],
+  "enterprise_report": "==================================\nĐÁNH GIÁ SẴN SÀNG PHÁT HÀNH\n==================================\n\nTên dự án: DEMO\nNgày đánh giá: 28/02/2026 17:56\n\n----------------------------------\n🔹 Release 1 – DD (2026-03-02)\n----------------------------------\nTrạng thái: Đạt\nTỷ lệ hoàn thành tiêu chí: 100%\n\n----------------------------------\n🔹 Release 2 – Trước UAT (2026-05-12)\n----------------------------------\nTrạng thái: Đạt\nTỷ lệ hoàn thành tiêu chí: 100%\n\n----------------------------------\n🔹 Release 3 – Sau khi fix UAT (2026-06-12)\n----------------------------------\nTrạng thái: Đạt\nTỷ lệ hoàn thành tiêu chí: 100%\n\n==================================\nTỔNG QUAN DỰ ÁN\n==================================\nTổng số release: 3\nĐạt: 3\nCần bổ sung: 0\nKhông đạt: 0",
+  "release_info": [
+    {
+      "name": "Release 1 – DD",
+      "release_date": "2026-03-02"
+    },
+    {
+      "name": "Release 2 – Trước UAT",
+      "release_date": "2026-05-12"
+    },
+    {
+      "name": "Release 3 – Sau khi fix UAT",
+      "release_date": "2026-06-12"
+    }
+  ],
+  "DD": "PASS",
+  "Source": "PASS",
+  "IT/ST": "PASS",
+  "User_Guide": "PASS",
+  "Release_Note": "N/A",
+  "Overview": "PASS",
+  "validation_summary": {
+    "total_checks": 9,
+    "passed_checks": 9,
+    "failed_checks": 0,
+    "release_readiness_status": "PASS",
+    "health_score": 100
+  },
+  "has_fail_or_warning": false,
+  "category_results": [],
+  "grouped_violations": [],
+  "lang": "vi"
+}

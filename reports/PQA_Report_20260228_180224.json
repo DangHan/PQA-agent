@@ -1,0 +1,111 @@
+{
+  "overall_status": "FAIL",
+  "project_name": "DEMOPROJ",
+  "evaluation_date": "28/02/2026 18:02",
+  "releases": [
+    {
+      "release_name": "Release 1 – DD",
+      "release_date": "2026-03-02",
+      "total_checks": 2,
+      "failed_checks": 2,
+      "health_score": 0,
+      "status": "FAIL",
+      "failed_items": [
+        {
+          "category": "Overview",
+          "severity": "Critical",
+          "description": "Không có sản phẩm bàn giao trong thư mục release"
+        },
+        {
+          "category": "DD",
+          "severity": "Critical",
+          "description": "Thiếu tài liệu bắt buộc"
+        }
+      ],
+      "violations": [
+        {
+          "category": "Overview",
+          "code": "NO_DELIVERABLES",
+          "message": "No deliverables found for release",
+          "file_paths": [],
+          "details": "Release has expected deliverables but no files in folder"
+        },
+        {
+          "category": "DD",
+          "code": "MISSING_FILE",
+          "message": "Missing DD file",
+          "file_paths": [],
+          "details": null
+        }
+      ]
+    }
+  ],
+  "project_summary": {
+    "total_releases": 1,
+    "pass_count": 0,
+    "warning_count": 0,
+    "fail_count": 1
+  },
+  "scope": "DD, Coding, UT, IT, ST",
+  "violations": [
+    {
+      "category": "Overview",
+      "code": "NO_DELIVERABLES",
+      "message": "No deliverables found for release",
+      "file_paths": [],
+      "details": "Release has expected deliverables but no files in folder"
+    },
+    {
+      "category": "DD",
+      "code": "MISSING_FILE",
+      "message": "Missing DD file",
+      "file_paths": [],
+      "details": null
+    }
+  ],
+  "enterprise_report": "==================================\nĐÁNH GIÁ SẴN SÀNG PHÁT HÀNH\n==================================\n\nTên dự án: DEMOPROJ\nNgày đánh giá: 28/02/2026 18:02\n\n----------------------------------\n🔹 Release 1 – DD (2026-03-02)\n----------------------------------\nTrạng thái: Không đạt\nTỷ lệ hoàn thành tiêu chí: 0%\n\nLỗi theo hạng mục:\n- Tổng quan: Không có sản phẩm bàn giao trong thư mục release (Mức độ: Nghiêm trọng)\n- Tài liệu thiết kế (DD): Thiếu tài liệu bắt buộc (Mức độ: Nghiêm trọng)\n\n==================================\nTỔNG QUAN DỰ ÁN\n==================================\nTổng số release: 1\nĐạt: 0\nCần bổ sung: 0\nKhông đạt: 1",
+  "release_info": [
+    {
+      "name": "Release 1 – DD",
+      "release_date": "2026-03-02"
+    }
+  ],
+  "DD": "FAIL",
+  "Source": "N/A",
+  "IT/ST": "N/A",
+  "User_Guide": "N/A",
+  "Release_Note": "N/A",
+  "Overview": "FAIL",
+  "validation_summary": {
+    "total_checks": 2,
+    "passed_checks": 0,
+    "failed_checks": 2,
+    "release_readiness_status": "FAIL",
+    "health_score": 0
+  },
+  "has_fail_or_warning": true,
+  "category_results": [],
+  "grouped_violations": [
+    {
+      "category": "DD",
+      "category_label": "Tài liệu thiết kế (DD)",
+      "items": [
+        {
+          "message": "Thiếu tài liệu thiết kế DD",
+          "severity": "Critical"
+        }
+      ]
+    },
+    {
+      "category": "Overview",
+      "category_label": "Tổng quan",
+      "items": [
+        {
+          "message": "Không có sản phẩm bàn giao trong thư mục release",
+          "severity": "Critical"
+        }
+      ]
+    }
+  ],
+  "lang": "vi"
+}

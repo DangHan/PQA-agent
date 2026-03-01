@@ -1,0 +1,32 @@
+{
+  "overall_status": "FAIL",
+  "DD": "N/A",
+  "Source": "N/A",
+  "IT/ST": "N/A",
+  "User_Guide": "N/A",
+  "Release_Note": "N/A",
+  "Overview": "N/A",
+  "violations": [
+    {
+      "category": "System",
+      "code": "ERROR",
+      "message": "No project evaluation",
+      "file_paths": []
+    }
+  ],
+  "category_results": [],
+  "enterprise_report": "==================================\nĐÁNH GIÁ SẴN SÀNG PHÁT HÀNH\n==================================\n\nNgày đánh giá: 28/02/2026 17:25\n\n--- CHƯA ĐỦ ĐIỀU KIỆN PHÁT HÀNH ---\n\nHệ thống đã thực hiện tổng cộng 6 hạng mục kiểm tra.\nCó 0 hạng mục chưa đạt yêu cầu.\nTỷ lệ hoàn thành tiêu chí: 0%\n\nCăn cứ kết quả đánh giá, đợt phát hành hiện chưa đáp ứng đầy đủ điều kiện phát hành.\n\nCác hạng mục chưa đạt:\n\n1. System\n   - Lỗi hệ thống\n",
+  "lang": "vi",
+  "grouped_violations": [
+    {
+      "category": "System",
+      "category_label": "System",
+      "items": [
+        {
+          "message": "Lỗi hệ thống",
+          "severity": "Minor"
+        }
+      ]
+    }
+  ]
+}

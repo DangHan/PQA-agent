@@ -1,0 +1,86 @@
+{
+  "overall_status": "WARNING",
+  "project_name": "DEMOPROJECT",
+  "evaluation_date": "28/02/2026 18:30",
+  "releases": [
+    {
+      "release_name": "Release 1 – DD",
+      "release_date": "2026-03-02",
+      "total_checks": 1,
+      "failed_checks": 1,
+      "health_score": 50,
+      "status": "WARNING",
+      "failed_items": [
+        {
+          "category": "DD",
+          "severity": "Major",
+          "description": "Tên file không đúng quy ước"
+        }
+      ],
+      "violations": [
+        {
+          "category": "DD",
+          "code": "BAD_NAMING",
+          "message": "File name does not match pattern XXXXXXXX_TênTínhNăng_Version",
+          "file_paths": [
+            "DEMOPROJECT/Deliverables/Release_1/DEMOPROJECT_DetailDesign_DD_v1.0.xlsx"
+          ],
+          "details": null
+        }
+      ]
+    }
+  ],
+  "project_summary": {
+    "total_releases": 1,
+    "pass_count": 0,
+    "warning_count": 1,
+    "fail_count": 0
+  },
+  "scope": "DD, Coding, UT, IT, ST",
+  "violations": [
+    {
+      "category": "DD",
+      "code": "BAD_NAMING",
+      "message": "File name does not match pattern XXXXXXXX_TênTínhNăng_Version",
+      "file_paths": [
+        "DEMOPROJECT/Deliverables/Release_1/DEMOPROJECT_DetailDesign_DD_v1.0.xlsx"
+      ],
+      "details": null
+    }
+  ],
+  "enterprise_report": "==================================\nĐÁNH GIÁ SẴN SÀNG PHÁT HÀNH\n==================================\n\nTên dự án: DEMOPROJECT\nNgày đánh giá: 28/02/2026 18:30\n\n----------------------------------\n🔹 Release 1 – DD (2026-03-02)\n----------------------------------\nTrạng thái: Cần bổ sung\nTỷ lệ hoàn thành tiêu chí: 50%\n\nLỗi theo hạng mục:\n- Tài liệu thiết kế (DD): Tên file không đúng quy ước (Mức độ: Cần lưu ý)\n\n==================================\nTỔNG QUAN DỰ ÁN\n==================================\nTổng số release: 1\nĐạt: 0\nCần bổ sung: 1\nKhông đạt: 0",
+  "release_info": [
+    {
+      "name": "Release 1 – DD",
+      "release_date": "2026-03-02"
+    }
+  ],
+  "DD": "FAIL",
+  "Source": "N/A",
+  "IT/ST": "N/A",
+  "User_Guide": "N/A",
+  "Release_Note": "N/A",
+  "Overview": "PASS",
+  "validation_summary": {
+    "total_checks": 1,
+    "passed_checks": 0,
+    "failed_checks": 1,
+    "release_readiness_status": "WARNING",
+    "health_score": 50
+  },
+  "has_fail_or_warning": true,
+  "category_results": [],
+  "grouped_violations": [
+    {
+      "category": "DD",
+      "category_label": "Tài liệu thiết kế (DD)",
+      "items": [
+        {
+          "message": "Tên file không đúng quy ước",
+          "severity": "Major"
+        }
+      ]
+    }
+  ],
+  "lang": "vi"
+}

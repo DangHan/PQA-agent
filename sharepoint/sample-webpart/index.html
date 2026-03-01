@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PQA Agent – Check Release</title>
+  <style>
+    body { font-family: Segoe UI, sans-serif; max-width: 900px; margin: 24px auto; padding: 0 16px; }
+    label { display: block; margin-top: 12px; font-weight: 600; }
+    input[type="text"], textarea { width: 100%; padding: 8px; box-sizing: border-box; }
+    textarea { min-height: 200px; }
+    button { margin-top: 12px; padding: 10px 20px; background: #0078d4; color: #fff; border: none; cursor: pointer; }
+    button:disabled { opacity: 0.6; cursor: not-allowed; }
+    .result { margin-top: 24px; padding: 16px; border: 1px solid #ccc; border-radius: 4px; }
+    .overall { font-size: 1.2rem; font-weight: 700; margin-bottom: 12px; }
+    .overall.pass { color: #107c10; }
+    .overall.fail { color: #d13438; }
+    table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+    th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+    .violations { margin-top: 16px; }
+    .violations ul { margin: 0; padding-left: 20px; }
+    .violations li { margin: 6px 0; }
+    .error { color: #d13438; }
+  </style>
+</head>
+<body>
+  <h1>PQA Agent – Kiểm tra Release</h1>
+  <label for="apiBase">API Base URL</label>
+  <input type="text" id="apiBase" placeholder="https://your-api.azurewebsites.net hoặc http://localhost:8000" value="http://localhost:8000" />
+  <label for="inputText">Input chuẩn (mục 4)</label>
+  <textarea id="inputText" placeholder="Tên dự án: XXXXXXXX&#10;Thời gian thực hiện: ...&#10;MỐC RELEASE&#10;🔹 Release 1 – DD&#10;Ngày release: 02/03/2026&#10;Sản phẩm bàn giao: Detail Design (DD)&#10;..."></textarea>
+  <button id="runBtn">Run PQA Check</button>
+
+  <div id="output" class="result" style="display: none;"></div>
+
+  <script>
+    (function () {
+      var apiBase = document.getElementById('apiBase');
+      var inputText = document.getElementById('inputText');
+      var runBtn = document.getElementById('runBtn');
+      var output = document.getElementById('output');
+
+      function showResult(data) {
+        output.style.display = 'block';
+        var overall = (data.overall_status || '').toUpperCase();
+        var html = '<div class="overall ' + (overall === 'PASS' ? 'pass' : 'fail') + '">Overall: ' + overall + '</div>';
+        html += '<table><tr><th>Hạng mục</th><th>Status</th></tr>';
+        ['DD', 'Source', 'IT/ST', 'User_Guide', 'Release_Note', 'Overview'].forEach(function (key) {
+          var label = key === 'User_Guide' ? 'User Guide' : key;
+          html += '<tr><td>' + label + '</td><td>' + (data[key] || 'N/A') + '</td></tr>';
+        });
+        html += '</table>';
+        if (data.violations && data.violations.length) {
+          html += '<div class="violations"><strong>Chi tiết lỗi:</strong><ul>';
+          data.violations.forEach(function (v) {
+            html += '<li>[' + (v.category || '') + '] ' + (v.code || '') + ': ' + (v.message || '') + (v.file_paths && v.file_paths.length ? ' — ' + v.file_paths.join(', ') : '') + '</li>';
+          });
+          html += '</ul></div>';
+        }
+        output.innerHTML = html;
+      }
+
+      function showError(msg) {
+        output.style.display = 'block';
+        output.innerHTML = '<div class="error">' + (msg || 'Có lỗi xảy ra.') + '</div>';
+      }
+
+      runBtn.addEventListener('click', function () {
+        var base = (apiBase.value || '').trim().replace(/\/$/, '');
+        var text = (inputText.value || '').trim();
+        if (!base) {
+          showError('Nhập API Base URL.');
+          return;
+        }
+        if (!text) {
+          showError('Nhập nội dung input chuẩn.');
+          return;
+        }
+        runBtn.disabled = true;
+        output.style.display = 'none';
+        fetch(base + '/check-release', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ input_text: text })
+        })
+          .then(function (r) {
+            if (!r.ok) return r.json().then(function (j) { throw new Error(j.detail || r.statusText); });
+            return r.json();
+          })
+          .then(showResult)
+          .catch(function (e) {
+            showError(e.message || String(e));
+          })
+          .finally(function () {
+            runBtn.disabled = false;
+          });
+      });
+    })();
+  </script>
+</body>
+</html>

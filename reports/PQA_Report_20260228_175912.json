@@ -1,0 +1,82 @@
+{
+  "overall_status": "FAIL",
+  "project_name": "DEMOPROJ",
+  "evaluation_date": "28/02/2026 17:59",
+  "releases": [
+    {
+      "release_name": "Release 1 – DD",
+      "release_date": "2026-03-02",
+      "total_checks": 1,
+      "failed_checks": 1,
+      "health_score": 50,
+      "status": "FAIL",
+      "failed_items": [
+        {
+          "category": "DD",
+          "severity": "Critical",
+          "description": "Thiếu tài liệu bắt buộc"
+        }
+      ],
+      "violations": [
+        {
+          "category": "DD",
+          "code": "MISSING_FILE",
+          "message": "Missing DD file",
+          "file_paths": [],
+          "details": null
+        }
+      ]
+    }
+  ],
+  "project_summary": {
+    "total_releases": 1,
+    "pass_count": 0,
+    "warning_count": 0,
+    "fail_count": 1
+  },
+  "scope": "DD, Coding, UT, IT, ST",
+  "violations": [
+    {
+      "category": "DD",
+      "code": "MISSING_FILE",
+      "message": "Missing DD file",
+      "file_paths": [],
+      "details": null
+    }
+  ],
+  "enterprise_report": "==================================\nĐÁNH GIÁ SẴN SÀNG PHÁT HÀNH\n==================================\n\nTên dự án: DEMOPROJ\nNgày đánh giá: 28/02/2026 17:59\n\n----------------------------------\n🔹 Release 1 – DD (2026-03-02)\n----------------------------------\nTrạng thái: Không đạt\nTỷ lệ hoàn thành tiêu chí: 50%\n\nLỗi theo hạng mục:\n- Tài liệu thiết kế (DD): Thiếu tài liệu bắt buộc (Mức độ: Nghiêm trọng)\n\n==================================\nTỔNG QUAN DỰ ÁN\n==================================\nTổng số release: 1\nĐạt: 0\nCần bổ sung: 0\nKhông đạt: 1",
+  "release_info": [
+    {
+      "name": "Release 1 – DD",
+      "release_date": "2026-03-02"
+    }
+  ],
+  "DD": "FAIL",
+  "Source": "N/A",
+  "IT/ST": "N/A",
+  "User_Guide": "N/A",
+  "Release_Note": "N/A",
+  "Overview": "PASS",
+  "validation_summary": {
+    "total_checks": 1,
+    "passed_checks": 0,
+    "failed_checks": 1,
+    "release_readiness_status": "FAIL",
+    "health_score": 50
+  },
+  "has_fail_or_warning": true,
+  "category_results": [],
+  "grouped_violations": [
+    {
+      "category": "DD",
+      "category_label": "Tài liệu thiết kế (DD)",
+      "items": [
+        {
+          "message": "Thiếu tài liệu thiết kế DD",
+          "severity": "Critical"
+        }
+      ]
+    }
+  ],
+  "lang": "vi"
+}

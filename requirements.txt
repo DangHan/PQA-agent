@@ -1,0 +1,31 @@
+# Web
+fastapi>=0.109.0
+uvicorn[standard]>=0.27.0
+
+# LangChain & LangGraph
+langchain-core>=0.1.0
+langchain>=0.1.0
+langchain-openai>=0.0.5
+langchain-anthropic>=0.1.0
+langgraph>=0.0.20
+
+# Microsoft Graph & Auth
+msal>=1.26.0
+requests>=2.31.0
+
+# Excel, Word & Zip
+openpyxl>=3.1.2
+python-docx>=1.0.0
+pyzipper>=0.3.6
+
+# Config & models
+pydantic>=2.5.0
+pydantic-settings>=2.1.0
+python-dotenv>=1.0.0
+
+# Database & Scheduler (Release Alert)
+sqlalchemy>=2.0.0
+apscheduler>=3.10.0
+
+# Optional (existing)
+gradio>=4.0.0

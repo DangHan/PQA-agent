@@ -1,0 +1,63 @@
+{
+  "overall_status": "PASS",
+  "DD": "PASS",
+  "Source": "N/A",
+  "IT/ST": "N/A",
+  "User_Guide": "N/A",
+  "Release_Note": "N/A",
+  "Overview": "PASS",
+  "violations": [],
+  "category_results": [
+    {
+      "category": "Overview",
+      "status": "PASS",
+      "violations": []
+    },
+    {
+      "category": "DD",
+      "status": "PASS",
+      "violations": []
+    },
+    {
+      "category": "Source",
+      "status": "N/A",
+      "violations": []
+    },
+    {
+      "category": "IT/ST",
+      "status": "N/A",
+      "violations": []
+    },
+    {
+      "category": "User Guide",
+      "status": "N/A",
+      "violations": []
+    },
+    {
+      "category": "Release Note",
+      "status": "N/A",
+      "violations": []
+    }
+  ],
+  "validation_summary": {
+    "total_checks": 2,
+    "passed_checks": 2,
+    "failed_checks": 0,
+    "release_readiness_status": "PASS",
+    "health_score": 100
+  },
+  "project_name": "DEMOPROJ",
+  "release_info": [
+    {
+      "name": "Release 1 – DD",
+      "release_date": "2026-03-02"
+    }
+  ],
+  "scope": "DD, Coding, UT, IT, ST MỐC RELEASE",
+  "validated_successfully": [
+    "Overview: PASS",
+    "DD: PASS"
+  ],
+  "ai_assessment": "Release meets validation criteria. Health Score: 100%. All required deliverables are present and comply with standards.",
+  "enterprise_report": "==============================\nRELEASE READINESS ASSESSMENT\n==============================\n\nProject Name: DEMOPROJ\nRelease: Release 1 – DD | Date: 2026-03-02\nScope: DD, Coding, UT, IT, ST MỐC RELEASE\n\n--- VALIDATION SUMMARY ---\nTotal Checks: 2\nPassed: 2\nFailed: 0\nRelease Readiness: PASS\nHealth Score: 100%\n\nValidated Successfully:\n  • Overview: PASS\n  • DD: PASS\n\nAI Assessment:\n  Release meets validation criteria. Health Score: 100%. All required deliverables are present and comply with standards."
+}
